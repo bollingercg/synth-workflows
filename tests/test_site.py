@@ -20,6 +20,7 @@ def test_build_writes_index_pages_and_offline_cache(tmp_path):
     index = (out / "index.html").read_text()
     assert 'href="box/01-start.html"' in index
     assert "Hidden" not in index
+    assert 'href="synth-workflows.pdf"' in index
 
     page = (out / "box" / "01-start.html").read_text()
     assert "<h1>Start here</h1>" in page

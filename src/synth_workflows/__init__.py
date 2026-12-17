@@ -23,3 +23,17 @@ def build_site() -> None:
 
     out = build(_root_from_args(), Path("site"))
     print(f"Site written to {out}")
+
+
+def build_pdf() -> None:
+    """Build the reMarkable Paper Pro PDF."""
+    from synth_workflows.pdf import build_pdf as _build
+    from synth_workflows.themes import DEFAULT_THEME
+
+    parser = argparse.ArgumentParser(description="Build the reMarkable PDF.")
+    parser.add_argument("--instruments", type=Path, default=None, help="instruments folder")
+    parser.add_argument("--theme", default=DEFAULT_THEME, help="watermark motif, e.g. two-tone")
+    parser.add_argument("--out", type=Path, default=Path("synth-workflows.pdf"))
+    args = parser.parse_args()
+    out = _build(args.instruments or default_root(), args.out, theme=args.theme)
+    print(f"PDF written to {out}")

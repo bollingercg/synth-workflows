@@ -25,6 +25,20 @@ without deleting it. A workflow's title is its first `# ` heading.
 Facts in each workflow come from the maker's manual, cited at the bottom.
 Anything the manual does not confirm is marked **Check:**.
 
+## reMarkable PDF
+
+```bash
+uv run synth-workflows-pdf                    # Sound System watermark
+uv run synth-workflows-pdf --theme two-tone   # any theme slug from themes.toml
+```
+
+Pages match the Paper Pro screen (1620 × 2160 px). The text is always black on
+white; the theme only adds a faint watermark. The contents page and the
+"‹ Contents" link on every page are tappable internal links, and the PDF's
+bookmarks list every instrument and workflow. The iPad site also links the
+latest PDF. Copy it to the tablet with the reMarkable desktop app or the USB
+web interface.
+
 ## Themes
 
 Ten themes live in `src/synth_workflows/themes.toml`; both front ends are generated

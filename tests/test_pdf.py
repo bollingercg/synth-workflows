@@ -21,8 +21,8 @@ def test_pdf_has_contents_links_bookmarks_and_paper_pro_pages(tmp_path):
     w_mm, h_mm = float(box.width) / 72 * 25.4, float(box.height) / 72 * 25.4
     assert abs(w_mm - PAGE_SIZE_MM[0]) < 0.5 and abs(h_mm - PAGE_SIZE_MM[1]) < 0.5
 
-    # Contents page links reach every workflow, and only internal destinations.
-    links = [a.get_object() for a in reader.pages[0].get("/Annots", [])]
+    # Contents links (which may span pages) reach every workflow, all internal.
+    links = [a.get_object() for page in reader.pages for a in page.get("/Annots", [])]
     dests = {str(a["/Dest"]) for a in links if "/Dest" in a}
     expected = {f"{i.slug}--{w.slug}" for i in load_catalog(default_root()) for w in i.workflows}
     assert {d for d in dests if d != "contents"} == expected

@@ -1,0 +1,6 @@
+# Set enabled = false to hide this instrument everywhere without deleting it.
+name = "minilogue"
+maker = "Korg"
+kind = "instrument"
+order = 5
+enabled = true

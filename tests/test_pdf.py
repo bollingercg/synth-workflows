@@ -1,6 +1,6 @@
 from pypdf import PdfReader
 
-from synth_workflows.catalog import default_root
+from synth_workflows.catalog import default_root, load_catalog
 from synth_workflows.pdf import PAGE_SIZE_MM, build_pdf
 
 
@@ -24,10 +24,8 @@ def test_pdf_has_contents_links_bookmarks_and_paper_pro_pages(tmp_path):
     # Contents page links reach every workflow, and only internal destinations.
     links = [a.get_object() for a in reader.pages[0].get("/Annots", [])]
     dests = {str(a["/Dest"]) for a in links if "/Dest" in a}
-    assert {d for d in dests if d != "contents"} == {
-        "ep-40-riddim--01-clear-bank", "ep-40-riddim--02-ska-4-bar",
-        "digitakt--01-clear-bank", "digitakt--02-ska-4-bar",
-    }
+    expected = {f"{i.slug}--{w.slug}" for i in load_catalog(default_root()) for w in i.workflows}
+    assert {d for d in dests if d != "contents"} == expected
     assert not any("/URI" in a.get("/A", {}) for a in links)
 
     titles = list(outline_titles(reader.outline))

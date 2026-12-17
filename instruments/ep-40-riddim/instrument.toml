@@ -1,5 +1,6 @@
 # Set enabled = false to hide this instrument everywhere without deleting it.
 name = "EP-40 Riddim"
 maker = "Teenage Engineering"
+kind = "instrument"
 order = 1
 enabled = true

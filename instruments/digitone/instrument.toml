@@ -1,0 +1,6 @@
+# Set enabled = false to hide this instrument everywhere without deleting it.
+name = "Digitone"
+maker = "Elektron"
+kind = "instrument"
+order = 3
+enabled = true

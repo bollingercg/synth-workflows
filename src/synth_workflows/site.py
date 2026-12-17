@@ -15,7 +15,7 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
-from synth_workflows.catalog import Instrument, load_catalog
+from synth_workflows.catalog import Instrument, group_by_kind, load_catalog
 from synth_workflows.themes import DEFAULT_THEME, load_themes, theme_css
 
 _md = MarkdownIt("commonmark", {"html": False}).enable("table")
@@ -43,6 +43,8 @@ code { font-size: .9em; }
 .topbar label { font-size: .85em; opacity: .8; }
 select { font: inherit; font-size: .9em; padding: .4rem .6rem; border-radius: 8px;
          background: var(--surface); color: var(--fg); border: 1px solid var(--secondary); }
+.kind { margin: 2.25rem 0 -.5rem; font-size: .8em; font-weight: 700; letter-spacing: .12em;
+        text-transform: uppercase; color: var(--secondary); }
 .instrument { margin: 1.5rem 0; }
 .instrument h2 { margin-bottom: .5rem; }
 .maker { font-weight: 400; opacity: .65; font-size: .8em; }
@@ -126,19 +128,26 @@ def _index(catalog: list[Instrument]) -> str:
         f"{options}</select></label>"
     )
     parts = [f'<div class="topbar"><h1>Synth Workflows</h1>{picker}</div>']
-    for instrument in catalog:
-        items = "".join(
-            f'<li><a href="{instrument.slug}/{w.slug}.html">{html.escape(w.title)}</a></li>'
-            for w in instrument.workflows
-        )
-        parts.append(
-            f'<section class="instrument"><h2>{html.escape(instrument.name)} '
-            f'<span class="maker">{html.escape(instrument.maker)}</span></h2><ul>{items}</ul></section>'
-        )
+    for label, instruments in group_by_kind(catalog):
+        if label:
+            parts.append(f'<p class="kind">{html.escape(label)}</p>')
+        for instrument in instruments:
+            parts.append(_instrument_card(instrument))
     parts.append(
         '<p class="download"><a href="synth-workflows.pdf">Download the PDF for reMarkable</a></p>'
     )
     return _page("Synth Workflows", "".join(parts), prefix="")
+
+
+def _instrument_card(instrument: Instrument) -> str:
+    items = "".join(
+        f'<li><a href="{instrument.slug}/{w.slug}.html">{html.escape(w.title)}</a></li>'
+        for w in instrument.workflows
+    )
+    return (
+        f'<section class="instrument"><h2>{html.escape(instrument.name)} '
+        f'<span class="maker">{html.escape(instrument.maker)}</span></h2><ul>{items}</ul></section>'
+    )
 
 
 def _page(title: str, body: str, prefix: str) -> str:

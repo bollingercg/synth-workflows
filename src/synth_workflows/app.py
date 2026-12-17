@@ -9,7 +9,7 @@ from textual.containers import Horizontal, VerticalScroll
 from textual.theme import Theme as TextualTheme
 from textual.widgets import Footer, Header, Markdown, Tree
 
-from synth_workflows.catalog import Instrument, Workflow, load_catalog
+from synth_workflows.catalog import Instrument, Workflow, group_by_kind, load_catalog
 from synth_workflows.themes import load_themes, save_theme, saved_theme, to_textual
 
 
@@ -46,10 +46,12 @@ class WorkflowsApp(App):
     def _build_tree(self) -> Tree[Workflow | None]:
         tree: Tree[Workflow | None] = Tree("Instruments", id="nav")
         tree.show_root = False
-        for instrument in self.catalog:
-            branch = tree.root.add(f"{instrument.name} [dim]{instrument.maker}[/]", expand=True)
-            for workflow in instrument.workflows:
-                branch.add_leaf(workflow.title, data=workflow)
+        for label, instruments in group_by_kind(self.catalog):
+            parent = tree.root if label is None else tree.root.add(f"[b]{label}[/]", expand=True)
+            for instrument in instruments:
+                branch = parent.add(f"{instrument.name} [dim]{instrument.maker}[/]", expand=True)
+                for workflow in instrument.workflows:
+                    branch.add_leaf(workflow.title, data=workflow)
         return tree
 
     def _welcome(self) -> str:
@@ -62,8 +64,9 @@ class WorkflowsApp(App):
         self._apply_boxy(self.theme)
         tree = self.query_one(Tree)
         tree.focus()
-        if self.catalog and self.catalog[0].workflows:
-            tree.move_cursor(tree.root.children[0].children[0])
+        first = next((n for n in _walk(tree.root) if n.data is not None), None)
+        if first is not None:
+            tree.move_cursor(first)
 
     def on_tree_node_highlighted(self, event: Tree.NodeHighlighted) -> None:
         self._show(event.node.data)
@@ -88,3 +91,9 @@ class WorkflowsApp(App):
     def _apply_boxy(self, slug: str) -> None:
         boxy = next((t.boxy for t in self._themes if t.slug == slug), False)
         self.set_class(boxy, "-boxy")
+
+
+def _walk(node):
+    for child in node.children:
+        yield child
+        yield from _walk(child)

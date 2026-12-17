@@ -1,0 +1,6 @@
+# Set enabled = false to hide this instrument everywhere without deleting it.
+name = "Airwave"
+maker = "ROLI"
+kind = "controller"
+order = 10
+enabled = true

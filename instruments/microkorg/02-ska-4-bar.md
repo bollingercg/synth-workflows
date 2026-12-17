@@ -1,4 +1,4 @@
-# Make a 4-bar ska skank with the arpeggiator
+# Make a 4-bar ska skank
 
 The microKORG has no sequencer, but its **arpeggiator** can play the skank for you. Set to **Trigger**, it plays the *whole chord you hold* on every step. Then switch off the on-beat steps and only the "and"s are left.
 

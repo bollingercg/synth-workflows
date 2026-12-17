@@ -1,0 +1,6 @@
+# Set enabled = false to hide this instrument everywhere without deleting it.
+name = "KeyStep 32"
+maker = "Arturia"
+kind = "controller"
+order = 8
+enabled = true

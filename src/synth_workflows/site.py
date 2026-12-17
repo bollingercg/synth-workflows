@@ -135,6 +135,9 @@ def _index(catalog: list[Instrument]) -> str:
             f'<section class="instrument"><h2>{html.escape(instrument.name)} '
             f'<span class="maker">{html.escape(instrument.maker)}</span></h2><ul>{items}</ul></section>'
         )
+    parts.append(
+        '<p class="download"><a href="synth-workflows.pdf">Download the PDF for reMarkable</a></p>'
+    )
     return _page("Synth Workflows", "".join(parts), prefix="")
 
 

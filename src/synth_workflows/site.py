@@ -1,0 +1,144 @@
+"""Static site for the iPad: plain HTML pages built from the same Markdown files.
+
+All links are relative, so the site works at a domain root (Cloudflare Pages)
+or under a subpath (GitHub Pages project sites). A small service worker caches
+every page so the site works offline after the first visit.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import shutil
+from pathlib import Path
+
+from markdown_it import MarkdownIt
+
+from synth_workflows.catalog import Instrument, load_catalog
+
+_md = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+STYLE = """\
+:root { color-scheme: light dark; --accent: #e8590c; }
+* { box-sizing: border-box; }
+body { font: 18px/1.55 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 46rem;
+       padding: max(1rem, env(safe-area-inset-top)) 1.25rem 4rem; }
+a { color: var(--accent); }
+nav.back { margin-bottom: 1rem; }
+nav.back a { display: inline-block; padding: .6rem 0; font-weight: 600; text-decoration: none; }
+h1 { line-height: 1.2; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #8884; padding-bottom: .25rem; }
+li { margin: .35rem 0; }
+table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+th, td { border: 1px solid #8886; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid var(--accent);
+             background: #e8590c14; border-radius: 0 6px 6px 0; }
+blockquote p { margin: .25rem 0; }
+code { font-size: .9em; }
+.instrument { margin: 1.5rem 0; }
+.instrument h2 { margin-bottom: .5rem; }
+.maker { font-weight: 400; opacity: .6; font-size: .8em; }
+.instrument ul { list-style: none; padding: 0; margin: 0; }
+.instrument li a { display: block; padding: .9rem 1rem; margin: .5rem 0; border-radius: 10px;
+                   background: #8881; text-decoration: none; font-weight: 600; }
+"""
+
+SERVICE_WORKER = """\
+// Network first so edits show up when online; cache fallback for offline use.
+const CACHE = "synth-workflows-%(version)s";
+const FILES = %(files)s;
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) =>
+    Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+  ).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return res; })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
+});
+"""
+
+MANIFEST = {
+    "name": "Synth Workflows",
+    "short_name": "Workflows",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#e8590c",
+}
+
+
+def build(instruments_root: Path, out: Path) -> Path:
+    """Render every enabled instrument's workflows into ``out``. Returns ``out``."""
+    catalog = load_catalog(instruments_root)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    pages = ["./", "index.html"]
+    (out / "index.html").write_text(_index(catalog), encoding="utf-8")
+    for instrument in catalog:
+        (out / instrument.slug).mkdir()
+        for workflow in instrument.workflows:
+            rel = f"{instrument.slug}/{workflow.slug}.html"
+            body = _md.render(workflow.markdown)
+            title = f"{workflow.title} · {instrument.name}"
+            back = f'<nav class="back"><a href="../index.html">‹ All workflows</a> · {html.escape(instrument.name)}</nav>'
+            (out / rel).write_text(_page(title, back + body, prefix="../"), encoding="utf-8")
+            pages.append(rel)
+
+    (out / "style.css").write_text(STYLE, encoding="utf-8")
+    (out / "manifest.webmanifest").write_text(json.dumps(MANIFEST, indent=2), encoding="utf-8")
+    pages += ["style.css", "manifest.webmanifest"]
+
+    version = hashlib.sha256(
+        "".join((out / p).read_text(encoding="utf-8") for p in pages[1:]).encode()
+    ).hexdigest()[:12]
+    (out / "sw.js").write_text(
+        SERVICE_WORKER % {"version": version, "files": json.dumps(pages)}, encoding="utf-8"
+    )
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    return out
+
+
+def _index(catalog: list[Instrument]) -> str:
+    parts = ["<h1>Synth Workflows</h1>"]
+    for instrument in catalog:
+        items = "".join(
+            f'<li><a href="{instrument.slug}/{w.slug}.html">{html.escape(w.title)}</a></li>'
+            for w in instrument.workflows
+        )
+        parts.append(
+            f'<section class="instrument"><h2>{html.escape(instrument.name)} '
+            f'<span class="maker">{html.escape(instrument.maker)}</span></h2><ul>{items}</ul></section>'
+        )
+    return _page("Synth Workflows", "".join(parts), prefix="")
+
+
+def _page(title: str, body: str, prefix: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e8590c">
+<title>{html.escape(title)}</title>
+<link rel="stylesheet" href="{prefix}style.css">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
+</head>
+<body>
+{body}
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{prefix}sw.js");</script>
+</body>
+</html>
+"""

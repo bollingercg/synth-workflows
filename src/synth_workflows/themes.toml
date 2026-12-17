@@ -1,0 +1,142 @@
+# One entry per theme. Both front ends are generated from this file:
+# the Textual TUI and the iPad site's CSS. The first theme is the default.
+#
+# Keys
+#   name        label shown in pickers
+#   dark        true for light text on a dark background
+#   background, surface, panel, foreground, primary, secondary, accent   colours
+#   font        sans | serif | mono   (web only; the terminal sets its own font)
+#   motif       none | checker | stripes | scanlines | hairline | blocks
+#               a band across the top of web pages, and a faint watermark in the PDF
+#   boxy        true for heavy square borders and blocky panels
+
+[sound-system]
+name = "Sound System"
+dark = false
+background = "#f6eedb"
+surface = "#efe3c4"
+panel = "#1f7a3a"
+foreground = "#2a1d12"
+primary = "#c8102e"
+secondary = "#1f7a3a"
+accent = "#e0a800"
+font = "sans"
+motif = "stripes"
+
+[two-tone]
+name = "2-Tone"
+dark = false
+background = "#ffffff"
+surface = "#f0f0f0"
+panel = "#000000"
+foreground = "#111111"
+primary = "#000000"
+secondary = "#555555"
+accent = "#c00000"
+font = "sans"
+motif = "checker"
+
+[orbital-steel]
+name = "Orbital Steel"
+dark = true
+background = "#1b1f24"
+surface = "#252a31"
+panel = "#323943"
+foreground = "#d5dbe1"
+primary = "#9fb2c6"
+secondary = "#5c6b7a"
+accent = "#4fa3ff"
+font = "sans"
+motif = "hairline"
+
+[terminal]
+name = "Terminal"
+dark = true
+background = "#050a05"
+surface = "#0b140b"
+panel = "#0f2410"
+foreground = "#33ff66"
+primary = "#33ff66"
+secondary = "#1a9e3a"
+accent = "#a6ff00"
+font = "mono"
+motif = "scanlines"
+
+[oxblood]
+name = "Oxblood"
+dark = true
+background = "#2a0608"
+surface = "#3d0a0e"
+panel = "#5a1016"
+foreground = "#f3d6d6"
+primary = "#c4262f"
+secondary = "#7a1218"
+accent = "#ff5a5a"
+font = "sans"
+motif = "blocks"
+boxy = true
+
+[eink-paper]
+name = "E-ink Paper"
+dark = false
+background = "#ffffff"
+surface = "#ffffff"
+panel = "#e6e6e6"
+foreground = "#000000"
+primary = "#000000"
+secondary = "#333333"
+accent = "#000000"
+font = "serif"
+motif = "none"
+
+[amber-crt]
+name = "Amber CRT"
+dark = true
+background = "#120a00"
+surface = "#1c1100"
+panel = "#2a1a00"
+foreground = "#ffb000"
+primary = "#ffb000"
+secondary = "#cc8400"
+accent = "#ffd27a"
+font = "mono"
+motif = "scanlines"
+
+[synthwave]
+name = "Synthwave"
+dark = true
+background = "#1a0b2e"
+surface = "#241040"
+panel = "#2f1650"
+foreground = "#f5e9ff"
+primary = "#ff2bd6"
+secondary = "#00e5ff"
+accent = "#ffcc00"
+font = "sans"
+motif = "stripes"
+
+[dub-echo]
+name = "Dub Echo"
+dark = true
+background = "#0d1026"
+surface = "#151a3a"
+panel = "#1e2450"
+foreground = "#d8e6ff"
+primary = "#7b8aff"
+secondary = "#1fb5a8"
+accent = "#7ff5e3"
+font = "sans"
+motif = "hairline"
+
+[walnut-cream]
+name = "Walnut & Cream"
+dark = false
+background = "#f4ecdc"
+surface = "#eadcc2"
+panel = "#5b3a1e"
+foreground = "#3a2615"
+primary = "#7a4a22"
+secondary = "#a0703f"
+accent = "#b5452f"
+font = "serif"
+motif = "stripes"

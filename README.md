@@ -25,6 +25,16 @@ without deleting it. A workflow's title is its first `# ` heading.
 Facts in each workflow come from the maker's manual, cited at the bottom.
 Anything the manual does not confirm is marked **Check:**.
 
+## Themes
+
+Ten themes live in `src/synth_workflows/themes.toml`; both front ends are generated
+from it. Sound System is the default. In the TUI press **t** to cycle (or Ctrl+P →
+theme); the choice is saved in `~/.config/synth-workflows/settings.toml`. On the iPad,
+use the picker on the home page; Safari remembers it.
+
+Add a theme by adding a table to `themes.toml`: colours, `font`, `motif` (the band
+across the top of web pages) and `boxy` for heavy square borders.
+
 ## Develop
 
 ```bash

@@ -16,32 +16,39 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 from synth_workflows.catalog import Instrument, load_catalog
+from synth_workflows.themes import DEFAULT_THEME, load_themes, theme_css
 
 _md = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 STYLE = """\
-:root { color-scheme: light dark; --accent: #e8590c; }
 * { box-sizing: border-box; }
-body { font: 18px/1.55 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 46rem;
-       padding: max(1rem, env(safe-area-inset-top)) 1.25rem 4rem; }
-a { color: var(--accent); }
+html { background: var(--bg); color: var(--fg); }
+body { font: 18px/1.55 var(--font); margin: 0; padding: 0 0 4rem; }
+body::before { content: ""; display: block; height: var(--band-h); background: var(--band); }
+main { margin: 0 auto; max-width: 46rem; padding: max(1rem, env(safe-area-inset-top)) 1.25rem 0; }
+a { color: var(--primary); }
 nav.back { margin-bottom: 1rem; }
 nav.back a { display: inline-block; padding: .6rem 0; font-weight: 600; text-decoration: none; }
-h1 { line-height: 1.2; }
-h2 { margin-top: 2rem; border-bottom: 1px solid #8884; padding-bottom: .25rem; }
+h1 { line-height: 1.2; color: var(--primary); }
+h2 { margin-top: 2rem; border-bottom: 2px solid var(--secondary); padding-bottom: .25rem; }
 li { margin: .35rem 0; }
 table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
-th, td { border: 1px solid #8886; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--surface); }
+th, td { border: 1px solid var(--secondary); padding: .4rem .6rem; text-align: left; vertical-align: top; }
 blockquote { margin: 1rem 0; padding: .5rem 1rem; border-left: 4px solid var(--accent);
-             background: #e8590c14; border-radius: 0 6px 6px 0; }
+             background: var(--surface); border-radius: 0 6px 6px 0; }
 blockquote p { margin: .25rem 0; }
 code { font-size: .9em; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.topbar label { font-size: .85em; opacity: .8; }
+select { font: inherit; font-size: .9em; padding: .4rem .6rem; border-radius: 8px;
+         background: var(--surface); color: var(--fg); border: 1px solid var(--secondary); }
 .instrument { margin: 1.5rem 0; }
 .instrument h2 { margin-bottom: .5rem; }
-.maker { font-weight: 400; opacity: .6; font-size: .8em; }
+.maker { font-weight: 400; opacity: .65; font-size: .8em; }
 .instrument ul { list-style: none; padding: 0; margin: 0; }
 .instrument li a { display: block; padding: .9rem 1rem; margin: .5rem 0; border-radius: 10px;
-                   background: #8881; text-decoration: none; font-weight: 600; }
+                   background: var(--surface); text-decoration: none; font-weight: 600; }
 """
 
 SERVICE_WORKER = """\
@@ -96,7 +103,7 @@ def build(instruments_root: Path, out: Path) -> Path:
             (out / rel).write_text(_page(title, back + body, prefix="../"), encoding="utf-8")
             pages.append(rel)
 
-    (out / "style.css").write_text(STYLE, encoding="utf-8")
+    (out / "style.css").write_text(STYLE + theme_css(load_themes()), encoding="utf-8")
     (out / "manifest.webmanifest").write_text(json.dumps(MANIFEST, indent=2), encoding="utf-8")
     pages += ["style.css", "manifest.webmanifest"]
 
@@ -111,7 +118,14 @@ def build(instruments_root: Path, out: Path) -> Path:
 
 
 def _index(catalog: list[Instrument]) -> str:
-    parts = ["<h1>Synth Workflows</h1>"]
+    options = "".join(
+        f'<option value="{t.slug}">{html.escape(t.name)}</option>' for t in load_themes()
+    )
+    picker = (
+        '<label>Theme <select id="theme" onchange="setTheme(this.value)">'
+        f"{options}</select></label>"
+    )
+    parts = [f'<div class="topbar"><h1>Synth Workflows</h1>{picker}</div>']
     for instrument in catalog:
         items = "".join(
             f'<li><a href="{instrument.slug}/{w.slug}.html">{html.escape(w.title)}</a></li>'
@@ -133,12 +147,29 @@ def _page(title: str, body: str, prefix: str) -> str:
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e8590c">
 <title>{html.escape(title)}</title>
+<script>{_theme_boot()}</script>
 <link rel="stylesheet" href="{prefix}style.css">
 <link rel="manifest" href="{prefix}manifest.webmanifest">
 </head>
 <body>
+<main>
 {body}
+</main>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{prefix}sw.js");</script>
 </body>
 </html>
 """
+
+
+def _theme_boot() -> str:
+    """Apply the saved theme before first paint, so pages never flash the wrong colours."""
+    boxy = {t.slug: t.boxy for t in load_themes()}
+    return (
+        f"const THEMES={json.dumps(boxy)};"
+        "function setTheme(t){if(!(t in THEMES))t=" + json.dumps(DEFAULT_THEME) + ";"
+        "const d=document.documentElement;d.dataset.theme=t;d.dataset.boxy=THEMES[t];"
+        "try{localStorage.setItem('theme',t)}catch(e){}"
+        "const s=document.getElementById('theme');if(s)s.value=t;}"
+        "setTheme(localStorage.getItem('theme'));"
+        "addEventListener('DOMContentLoaded',()=>setTheme(document.documentElement.dataset.theme));"
+    )

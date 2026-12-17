@@ -6,9 +6,11 @@ from pathlib import Path
 
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal, VerticalScroll
+from textual.theme import Theme as TextualTheme
 from textual.widgets import Footer, Header, Markdown, Tree
 
 from synth_workflows.catalog import Instrument, Workflow, load_catalog
+from synth_workflows.themes import load_themes, save_theme, saved_theme, to_textual
 
 
 class WorkflowsApp(App):
@@ -16,12 +18,22 @@ class WorkflowsApp(App):
     CSS = """
     #nav { width: 40; border-right: solid $primary; }
     #page { padding: 0 2; }
+    WorkflowsApp.-boxy #nav { border-right: heavy $primary; background: $surface; }
+    WorkflowsApp.-boxy #page { border: heavy $primary; }
+    WorkflowsApp.-boxy Header { background: $primary; text-style: bold; }
     """
-    BINDINGS = [("q", "quit", "Quit")]
+    BINDINGS = [("t", "next_theme", "Theme"), ("q", "quit", "Quit")]
 
     def __init__(self, root: Path) -> None:
         super().__init__()
         self.catalog: list[Instrument] = load_catalog(root)
+        self._themes = load_themes()
+        for theme in self._themes:
+            self.register_theme(to_textual(theme))
+        self.theme = saved_theme()
+        ours = {t.slug for t in self._themes}
+        for name in [n for n in self.available_themes if n not in ours]:
+            self.unregister_theme(name)  # keep the picker to our themes only
 
     def compose(self) -> ComposeResult:
         yield Header()
@@ -46,6 +58,8 @@ class WorkflowsApp(App):
         return "# Synth Workflows\n\nPick a workflow on the left."
 
     def on_mount(self) -> None:
+        self.theme_changed_signal.subscribe(self, self._on_theme_changed)
+        self._apply_boxy(self.theme)
         tree = self.query_one(Tree)
         tree.focus()
         if self.catalog and self.catalog[0].workflows:
@@ -62,3 +76,15 @@ class WorkflowsApp(App):
             return
         self.query_one("#doc", Markdown).update(workflow.markdown)
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
+
+    def action_next_theme(self) -> None:
+        slugs = [t.slug for t in self._themes]
+        self.theme = slugs[(slugs.index(self.theme) + 1) % len(slugs)]
+
+    def _on_theme_changed(self, theme: TextualTheme) -> None:
+        save_theme(theme.name)
+        self._apply_boxy(theme.name)
+
+    def _apply_boxy(self, slug: str) -> None:
+        boxy = next((t.boxy for t in self._themes if t.slug == slug), False)
+        self.set_class(boxy, "-boxy")

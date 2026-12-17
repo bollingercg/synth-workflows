@@ -56,6 +56,7 @@ def _document(root: Path, theme: Theme) -> str:
 <html lang="en"><head><meta charset="utf-8"><title>Synth Workflows</title>
 <style>{_css(theme)}</style></head>
 <body>
+<div class="lines"></div>
 <a class="back" href="#contents">‹ Contents</a>
 <section id="contents"><h1>Synth Workflows</h1>{''.join(contents)}</section>
 {''.join(sections)}
@@ -76,7 +77,11 @@ def _contents_entry(instrument) -> str:
 def _css(theme: Theme) -> str:
     w, h = PAGE_SIZE_MM
     watermark = _watermark(theme)
-    background = f'background: url("{watermark}") repeat;' if watermark else ""
+    # A page background only covers the area inside the margins, so tapered
+    # lines go on a fixed element (repeated on every page) that reaches the edges.
+    background = f'background: url("{watermark}") repeat;' if watermark and theme.motif not in LINES else ""
+    lines = (f'background: url("{watermark}") no-repeat 0 0 / 100% 100%;'
+             if watermark and theme.motif in LINES else "display: none;")
     return f"""
 @page {{
   size: {w:.2f}mm {h:.2f}mm; margin: 16mm 12mm 12mm; {background}
@@ -85,6 +90,8 @@ def _css(theme: Theme) -> str:
 }}
 body {{ font: 11.5pt/1.45 Charter, "Iowan Old Style", Georgia, serif; color: #000; }}
 a {{ color: #000; }}
+.lines {{ position: fixed; top: -16mm; left: -12mm; width: {w:.2f}mm; height: {h:.2f}mm;
+          z-index: -1; {lines} }}
 .back {{ position: running(back); font: 10pt sans-serif; text-decoration: none; }}
 #contents h1 {{ bookmark-level: none; font-size: 22pt; }}
 #contents h2 {{ bookmark-level: none; font-size: 14pt; margin: .9em 0 .2em; }}
@@ -112,17 +119,42 @@ tr, blockquote, li {{ break-inside: avoid; }}
 """
 
 
+# Horizontal-line motifs: (spacing in px, [(line thickness px, colour key, opacity)]).
+# They are drawn once per page, 5x thick at the top and thinning to nothing
+# two-thirds of the way down, instead of as a repeating tile.
+LINES = {
+    "stripes": (18, [(1.2, "primary", .22), (1.2, "accent", .22), (1.2, "secondary", .22)]),
+    "scanlines": (6, [(1, "primary", .07)]),
+    "hairline": (72, [(.8, "accent", .25)]),
+}
+TOP_THICKNESS = 5
+FADE_AT = 2 / 3
+
+
+def _tapered_lines(theme: Theme) -> str:
+    """One page of horizontal lines, thickest at the top, gone two-thirds down."""
+    width, height = (mm / 25.4 * 96 for mm in PAGE_SIZE_MM)
+    spacing, cycle = LINES[theme.motif]
+    end = height * FADE_AT
+    rects, y, i = [], spacing / 2, 0
+    while y < end:
+        thickness, colour, opacity = cycle[i % len(cycle)]
+        h = TOP_THICKNESS * thickness * (1 - y / end)
+        rects.append(f'<rect y="{y:.2f}" width="{width:.2f}" height="{h:.3f}" '
+                     f'fill="{getattr(theme, colour)}" opacity="{opacity}"/>')
+        y, i = y + spacing, i + 1
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.2f} {height:.2f}" '
+            f'preserveAspectRatio="none">{"".join(rects)}</svg>')
+
+
 def _watermark(theme: Theme) -> str | None:
-    """A tiny SVG tile of the theme's motif, kept very faint."""
-    fg, p, s, a = theme.foreground, theme.primary, theme.secondary, theme.accent
+    """The theme's motif, kept very faint: tapered lines, or a tiny repeating tile."""
+    if theme.motif in LINES:
+        return "data:image/svg+xml," + quote(_tapered_lines(theme))
+    fg, p = theme.foreground, theme.primary
     tiles = {
         "checker": (24, 24, f'<g fill="{fg}" opacity=".035"><rect width="12" height="12"/>'
                             f'<rect x="12" y="12" width="12" height="12"/></g>'),
-        "stripes": (40, 54, f'<g opacity=".22"><rect y="8" width="40" height="1.2" fill="{p}"/>'
-                            f'<rect y="26" width="40" height="1.2" fill="{a}"/>'
-                            f'<rect y="44" width="40" height="1.2" fill="{s}"/></g>'),
-        "scanlines": (8, 6, f'<rect width="8" height="1" fill="{p}" opacity=".07"/>'),
-        "hairline": (40, 72, f'<rect width="40" height=".8" fill="{a}" opacity=".25"/>'),
         "blocks": (64, 64, f'<rect width="32" height="64" fill="{p}" opacity=".04"/>'),
     }
     if theme.motif not in tiles:

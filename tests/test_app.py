@@ -1,0 +1,24 @@
+from pathlib import Path
+
+from textual.widgets import Markdown, Tree
+
+from synth_workflows.app import WorkflowsApp
+
+INSTRUMENTS = Path(__file__).resolve().parents[1] / "instruments"
+
+
+async def test_tree_lists_instruments_and_shows_workflow():
+    app = WorkflowsApp(INSTRUMENTS)
+    async with app.run_test() as pilot:
+        tree = app.query_one(Tree)
+        names = [str(node.label) for node in tree.root.children]
+        assert names[0].startswith("EP-40 Riddim")
+        assert names[1].startswith("Digitakt")
+
+        await pilot.pause()
+        doc = app.query_one("#doc", Markdown)
+        assert "Find a clear bank" in doc.source  # opens on the first workflow
+
+        await pilot.press("down")
+        await pilot.pause()
+        assert "Make a 4-bar ska song" in doc.source

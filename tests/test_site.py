@@ -1,0 +1,43 @@
+from pathlib import Path
+
+from synth_workflows.site import build
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def test_build_writes_index_pages_and_offline_cache(tmp_path):
+    src = tmp_path / "instruments"
+    write(src / "box" / "instrument.toml", 'name = "Box"\nmaker = "Acme"\n')
+    write(src / "box" / "01-start.md", "# Start here\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")
+    write(src / "hidden" / "instrument.toml", 'name = "Hidden"\nmaker = "Acme"\nenabled = false\n')
+    write(src / "hidden" / "01-x.md", "# X\n")
+
+    out = build(src, tmp_path / "site")
+
+    index = (out / "index.html").read_text()
+    assert 'href="box/01-start.html"' in index
+    assert "Hidden" not in index
+
+    page = (out / "box" / "01-start.html").read_text()
+    assert "<h1>Start here</h1>" in page
+    assert "<table>" in page  # tables render, same as the TUI
+    assert 'href="../style.css"' in page  # relative links work under a GitHub Pages subpath
+
+    assert not (out / "hidden").exists()
+    sw = (out / "sw.js").read_text()
+    assert '"box/01-start.html"' in sw
+    assert (out / "manifest.webmanifest").exists()
+
+
+def test_rebuild_removes_stale_pages(tmp_path):
+    src = tmp_path / "instruments"
+    write(src / "box" / "instrument.toml", 'name = "Box"\nmaker = "Acme"\n')
+    out = tmp_path / "site"
+    write(out / "gone" / "old.html", "stale")
+
+    build(src, out)
+
+    assert not (out / "gone").exists()

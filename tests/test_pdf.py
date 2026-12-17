@@ -40,3 +40,23 @@ def test_pdf_has_contents_links_bookmarks_and_paper_pro_pages(tmp_path):
 
 def test_unknown_theme_falls_back_to_default(tmp_path):
     assert build_pdf(default_root(), tmp_path / "w.pdf", theme="nope").exists()
+
+
+def test_horizontal_lines_taper_from_five_times_to_nothing_two_thirds_down():
+    import re
+    from urllib.parse import unquote
+
+    from synth_workflows.pdf import _watermark
+    from synth_workflows.themes import load_themes
+
+    theme = next(t for t in load_themes() if t.slug == "sound-system")
+    svg = unquote(_watermark(theme).removeprefix("data:image/svg+xml,"))
+    rects = [(float(y), float(h)) for y, h in re.findall(r'<rect y="([\d.]+)" width="[\d.]+" height="([\d.]+)"', svg)]
+    page_h = PAGE_SIZE_MM[1] / 25.4 * 96  # the SVG is drawn in CSS pixels
+
+    assert rects, "stripes become full-page lines"
+    first_y, first_h = rects[0]
+    assert abs(first_h - 5 * 1.2 * (1 - first_y / (page_h * 2 / 3))) < 0.01  # 5x the old 1.2px line at the top
+    heights = [h for _, h in rects]
+    assert heights == sorted(heights, reverse=True)  # thinning all the way down
+    assert all(y < page_h * 2 / 3 for y, _ in rects)  # nothing below two-thirds

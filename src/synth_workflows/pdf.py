@@ -15,7 +15,7 @@ from urllib.parse import quote
 from markdown_it import MarkdownIt
 from weasyprint import HTML
 
-from synth_workflows.catalog import load_catalog
+from synth_workflows.catalog import group_by_kind, load_catalog
 from synth_workflows.themes import DEFAULT_THEME, Theme, load_themes
 
 # Paper Pro screen: 1620 x 2160 px at 229 ppi.
@@ -34,11 +34,16 @@ def build_pdf(instruments_root: Path, out: Path, theme: str = DEFAULT_THEME) -> 
 def _document(root: Path, theme: Theme) -> str:
     catalog = load_catalog(root)
     contents, sections = [], []
-    for instrument in catalog:
-        items = []
+    ordered = []
+    for label, instruments in group_by_kind(catalog):
+        if label:
+            contents.append(f'<p class="kind">{html.escape(label)}</p>')
+        ordered += instruments
+        for instrument in instruments:
+            contents.append(_contents_entry(instrument))
+    for instrument in ordered:
         for i, workflow in enumerate(instrument.workflows):
             anchor = f"{instrument.slug}--{workflow.slug}"
-            items.append(f'<li><a href="#{anchor}">{html.escape(workflow.title)}</a></li>')
             label_class = "instrument" if i == 0 else "instrument again"
             sections.append(
                 f'<section class="workflow" id="{anchor}">'
@@ -47,10 +52,6 @@ def _document(root: Path, theme: Theme) -> str:
                 f'<span class="maker">{html.escape(instrument.maker)}</span></p>'
                 f"{_md.render(workflow.markdown)}</section>"
             )
-        contents.append(
-            f"<h2>{html.escape(instrument.name)} <span class=\"maker\">"
-            f"{html.escape(instrument.maker)}</span></h2><ul>{''.join(items)}</ul>"
-        )
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Synth Workflows</title>
 <style>{_css(theme)}</style></head>
@@ -59,6 +60,17 @@ def _document(root: Path, theme: Theme) -> str:
 <section id="contents"><h1>Synth Workflows</h1>{''.join(contents)}</section>
 {''.join(sections)}
 </body></html>"""
+
+
+def _contents_entry(instrument) -> str:
+    items = "".join(
+        f'<li><a href="#{instrument.slug}--{w.slug}">{html.escape(w.title)}</a></li>'
+        for w in instrument.workflows
+    )
+    return (
+        f'<h2>{html.escape(instrument.name)} <span class="maker">'
+        f"{html.escape(instrument.maker)}</span></h2><ul>{items}</ul>"
+    )
 
 
 def _css(theme: Theme) -> str:
@@ -76,6 +88,8 @@ a {{ color: #000; }}
 .back {{ position: running(back); font: 10pt sans-serif; text-decoration: none; }}
 #contents h1 {{ bookmark-level: none; font-size: 22pt; }}
 #contents h2 {{ bookmark-level: none; font-size: 14pt; margin: 1.2em 0 .3em; }}
+#contents .kind {{ font: bold 9pt sans-serif; letter-spacing: .12em; text-transform: uppercase;
+                   margin: 1.6em 0 0; color: #444; }}
 #contents ul {{ list-style: none; padding: 0; }}
 #contents li {{ margin: .5em 0; font-size: 12.5pt; }}
 #contents li a {{ text-decoration: none; display: block; padding: .15em 0; }}

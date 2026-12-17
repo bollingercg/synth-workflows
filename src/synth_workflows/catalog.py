@@ -27,6 +27,10 @@ class Instrument:
     maker: str
     order: int
     workflows: list[Workflow] = field(default_factory=list)
+    kind: str = "instrument"
+
+
+KINDS = {"instrument": "Instruments", "controller": "MIDI controllers", "software": "Software"}
 
 
 def load_catalog(root: Path) -> list[Instrument]:
@@ -45,10 +49,30 @@ def load_catalog(root: Path) -> list[Instrument]:
                 name=meta["name"],
                 maker=meta.get("maker", ""),
                 order=meta.get("order", 100),
+                kind=meta.get("kind", "instrument"),
                 workflows=[_load_workflow(f) for f in sorted(folder.glob("*.md"))],
             )
         )
     return sorted(instruments, key=lambda i: (i.order, i.name))
+
+
+def group_by_kind(catalog: list[Instrument]) -> list[tuple[str | None, list[Instrument]]]:
+    """Group instruments under headings, in KINDS order.
+
+    With only one kind present the heading is None, so front ends can skip a
+    pointless extra level.
+    """
+    groups = [
+        (label, [i for i in catalog if i.kind == kind])
+        for kind, label in KINDS.items()
+    ]
+    groups = [(label, items) for label, items in groups if items]
+    unknown = [i for i in catalog if i.kind not in KINDS]
+    if unknown:
+        groups.append(("Other", unknown))
+    if len(groups) <= 1:
+        return [(None, catalog)]
+    return groups
 
 
 def default_root() -> Path:

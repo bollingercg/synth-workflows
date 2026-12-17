@@ -41,3 +41,19 @@ def test_rebuild_removes_stale_pages(tmp_path):
     build(src, out)
 
     assert not (out / "gone").exists()
+
+
+def test_site_offers_every_theme_with_sound_system_default(tmp_path):
+    from synth_workflows.themes import load_themes
+
+    src = tmp_path / "instruments"
+    write(src / "box" / "instrument.toml", 'name = "Box"\nmaker = "Acme"\n')
+    write(src / "box" / "01-start.md", "# Start\n")
+    out = build(src, tmp_path / "site")
+
+    index = (out / "index.html").read_text()
+    assert index.count("<option ") == len(load_themes())
+    page = (out / "box" / "01-start.html").read_text()
+    assert '"sound-system"' in page  # default applied before first paint
+    css = (out / "style.css").read_text()
+    assert '[data-theme="oxblood"]' in css

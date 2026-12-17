@@ -1,0 +1,6 @@
+# Set enabled = false to hide this instrument everywhere without deleting it.
+name = "monologue"
+maker = "Korg"
+kind = "instrument"
+order = 6
+enabled = true

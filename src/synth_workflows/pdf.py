@@ -87,11 +87,11 @@ body {{ font: 11.5pt/1.45 Charter, "Iowan Old Style", Georgia, serif; color: #00
 a {{ color: #000; }}
 .back {{ position: running(back); font: 10pt sans-serif; text-decoration: none; }}
 #contents h1 {{ bookmark-level: none; font-size: 22pt; }}
-#contents h2 {{ bookmark-level: none; font-size: 14pt; margin: 1.2em 0 .3em; }}
+#contents h2 {{ bookmark-level: none; font-size: 14pt; margin: .9em 0 .2em; }}
 #contents .kind {{ font: bold 9pt sans-serif; letter-spacing: .12em; text-transform: uppercase;
                    margin: 1.6em 0 0; color: #444; }}
 #contents ul {{ list-style: none; padding: 0; }}
-#contents li {{ margin: .5em 0; font-size: 12.5pt; }}
+#contents li {{ margin: .25em 0; font-size: 12.5pt; }}
 #contents li a {{ text-decoration: none; display: block; padding: .15em 0; }}
 #contents li a::after {{ content: leader('.') target-counter(attr(href), page); }}
 .workflow {{ break-before: page; }}

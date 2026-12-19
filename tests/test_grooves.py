@@ -33,14 +33,14 @@ def test_groove_block_becomes_a_step_grid(tmp_path):
     lines = out.splitlines()
     assert lines[0] == "Before"
     assert lines[-1] == "After"
-    header = next(line for line in lines if line.startswith("|"))
-    assert header.split("|")[2:6] == [" 1 ", " e ", " & ", " a "]
-    snare = next(line for line in lines if line.startswith("| snare"))
-    cells = [c.strip() for c in snare.split("|")[2:-1]]
-    assert cells[4] == "◉" and cells[12] == "◉"
-    assert cells[0] == "·"
-    hat = next(line for line in lines if line.startswith("| hat"))
-    assert [c.strip() for c in hat.split("|")[2:-1]][:2] == ["●", "·"]
+    assert "1 e & a  2 e & a  3 e & a  4 e & a" in out
+    cells = lambda name: next(l for l in lines if l.startswith(name)).split()[1:]
+    snare = cells("snare")
+    assert len(snare) == 16
+    assert snare[4] == "◉" and snare[12] == "◉" and snare[0] == "·"
+    assert cells("hat")[:2] == ["●", "·"]
+    width = max(len(l) for l in lines if l.startswith(("hat", "snare", "kick")))
+    assert width <= 48  # fits a narrow TUI pane
 
 
 def test_two_bar_lane_renders_one_table_per_bar(tmp_path):
@@ -51,7 +51,7 @@ def test_two_bar_lane_renders_one_table_per_bar(tmp_path):
     )
     out = expand("```groove\ntoms\n```", load_grooves(tmp_path))
 
-    assert out.count("| tom") == 2
+    assert sum(l.startswith("tom") for l in out.splitlines()) == 2
     assert "Bar 1" in out and "Bar 2" in out
 
 

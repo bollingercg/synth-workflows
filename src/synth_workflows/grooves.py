@@ -45,25 +45,32 @@ class Groove:
         return self.steps_per_beat * self.beats_per_bar
 
     def grid(self) -> str:
-        """The lanes as Markdown tables, one per bar."""
+        """The lanes as a monospaced text block, one row of steps per drum.
+
+        A code block rather than a table: a 17-column table is too wide for
+        the TUI's workflow pane, which drops cells it can't fit.
+        """
         bars = len(next(iter(self.lanes.values()))) // self.bar_length
-        tables = []
+        label_width = max(len(lane) for lane in [*self.lanes, "Bar 1"]) + 2
+        counts = "  ".join(
+            " ".join(label.format(n=beat + 1) for label in _COUNTS[self.steps_per_beat])
+            for beat in range(self.beats_per_bar)
+        )
+        lines = []
         for bar in range(bars):
-            lo, hi = bar * self.bar_length, (bar + 1) * self.bar_length
-            counts = [
-                label.format(n=beat + 1)
-                for beat in range(self.beats_per_bar)
-                for label in _COUNTS[self.steps_per_beat]
-            ]
-            rows = [
-                "| " + (f"Bar {bar + 1}" if bars > 1 else "") + " | " + " | ".join(counts) + " |",
-                "|---|" + "---|" * len(counts),
-            ]
+            lo = bar * self.bar_length
+            label = f"Bar {bar + 1}" if bars > 1 else "count"
+            if bar:
+                lines.append("")
+            lines.append(label.ljust(label_width) + counts)
             for lane, pattern in self.lanes.items():
-                cells = " | ".join(_CELL[c] for c in pattern[lo:hi])
-                rows.append(f"| {lane} | {cells} |")
-            tables.append("\n".join(rows))
-        return "\n\n".join(tables)
+                steps = pattern[lo : lo + self.bar_length]
+                beats = [
+                    " ".join(_CELL[c] for c in steps[i : i + self.steps_per_beat])
+                    for i in range(0, self.bar_length, self.steps_per_beat)
+                ]
+                lines.append(lane.ljust(label_width) + "  ".join(beats))
+        return "```\n" + "\n".join(lines) + "\n```"
 
     def page(self) -> str:
         """A full page for the Grooves section."""

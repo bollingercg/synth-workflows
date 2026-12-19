@@ -4,10 +4,16 @@ This is the same 4-bar, 140 BPM ska loop as on the Riddim and Digitakt. The Digi
 
 | Track | Part | Steps in each bar (16 steps) |
 |---|---|---|
-| T1 | Kick, with the snare Sound-locked on 5 and 13 | kick 1, 9 · snare 5, 13 |
-| T2 | Hi-hat | 3, 7, 11, 15 (every "and") |
+| T1 | Kick, with the snare Sound-locked onto its steps | kick and snare rows of the grid below |
+| T2 | Hi-hat | the grid below |
 | T3 | Bass | 1, 5, 9, 13 (one note per beat) |
 | T4 | Keys skank (chord) | 3, 7, 11, 15 (every "and") |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+ska
+```
 
 The chords are **I – IV – V – I**, one per bar.
 

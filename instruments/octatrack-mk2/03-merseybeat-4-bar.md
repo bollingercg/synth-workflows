@@ -6,11 +6,17 @@ This builds a 4-bar loop at **140 BPM** in the early-1960s Liverpool "beat" styl
 
 | Track | Part | Steps in each bar (16 steps) |
 |---|---|---|
-| 1 | Kick | 1, 9 |
-| 2 | Snare | 5, 13 |
-| 3 | Hi-hat | 1, 3, 5, 7, 9, 11, 13, 15 (every eighth) |
+| 1 | Kick | the grid below |
+| 2 | Snare | the grid below (step 7 is optional) |
+| 3 | Hi-hat | the grid below |
 | 4 | Bass | 1, 3, 5, 7, 9, 11, 13, 15 (root on every eighth) |
 | 5, 6, 7 | Chord: low, middle, high note | 1, 5, 9, 13 (every beat) |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+merseybeat
+```
 
 **PTCH** (knob A on the SRC page) for each bar, in semitones. The manual gives PTCH a range of one octave up or down.
 

@@ -8,11 +8,17 @@ The chords are **I – vi – IV – V**, one per bar: **C – Am – F – G**.
 
 | Track | Part | Steps in each bar (16 steps) |
 |---|---|---|
-| 1 | Kick | 1, 9 (beats 1 and 3) |
-| 2 | Snare | 5, 13 (beats 2 and 4) |
-| 3 | Hi-hat | 1, 3, 5, 7, 9, 11, 13, 15 (every eighth) |
+| 1 | Kick | the grid below |
+| 2 | Snare | the grid below (step 7 is optional) |
+| 3 | Hi-hat | the grid below |
 | 4 | Bass | 1, 3, 5, 7, 9, 11, 13, 15 (root on every eighth) |
 | 5, 6, 7 | Chord: low, middle, high note | 1, 5, 9, 13 (every beat) |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+merseybeat
+```
 
 **NOTE** values for each bar, in semitones (set as parameter locks):
 

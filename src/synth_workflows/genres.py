@@ -52,6 +52,10 @@ class Match:
     workflows: list[WorkflowLink] = field(default_factory=list)
 
     @property
+    def slug(self) -> str:
+        return re.sub(r"[^a-z0-9]+", "-", self.name.casefold()).strip("-")
+
+    @property
     def has_content(self) -> bool:
         return bool(self.grooves or self.workflows)
 

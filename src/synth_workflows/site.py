@@ -16,11 +16,13 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 from synth_workflows.catalog import Instrument, group_by_kind, load_catalog
+from synth_workflows.genres import Match, load_genre_index
 from synth_workflows.themes import DEFAULT_THEME, load_themes, theme_css
 
 _md = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 STYLE = """\
+#genre-filter { width: 100%; box-sizing: border-box; font-size: 1.1rem; padding: .6rem .8rem; margin: .4rem 0 .8rem; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; }
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); }
 body { font: 18px/1.55 var(--font); margin: 0; padding: 0 0 4rem; }
@@ -93,8 +95,17 @@ def build(instruments_root: Path, out: Path) -> Path:
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
+    genres = load_genre_index(instruments_root, catalog, with_book=False)
     pages = ["./", "index.html"]
-    (out / "index.html").write_text(_index(catalog), encoding="utf-8")
+    (out / "index.html").write_text(_index(catalog, genres), encoding="utf-8")
+    if genres:
+        (out / "genres").mkdir()
+    for genre in genres:
+        rel = f"genres/{genre.slug}.html"
+        body = _md.render(genre.markdown(lambda i, w: f"../{i}/{w}.html"))
+        back = '<nav class="back"><a href="../index.html#genres">‹ All genres</a></nav>'
+        (out / rel).write_text(_page(f"{genre.name} · Genres", back + body, prefix="../"), encoding="utf-8")
+        pages.append(rel)
     for instrument in catalog:
         (out / instrument.slug).mkdir()
         for workflow in instrument.workflows:
@@ -119,7 +130,7 @@ def build(instruments_root: Path, out: Path) -> Path:
     return out
 
 
-def _index(catalog: list[Instrument]) -> str:
+def _index(catalog: list[Instrument], genres: list[Match]) -> str:
     options = "".join(
         f'<option value="{t.slug}">{html.escape(t.name)}</option>' for t in load_themes()
     )
@@ -133,10 +144,35 @@ def _index(catalog: list[Instrument]) -> str:
             parts.append(f'<p class="kind">{html.escape(label)}</p>')
         for instrument in instruments:
             parts.append(_instrument_card(instrument))
+    if genres:
+        parts.append(_genre_list(genres))
     parts.append(
         '<p class="download"><a href="synth-workflows.pdf">Download the PDF for reMarkable</a></p>'
     )
     return _page("Synth Workflows", "".join(parts), prefix="")
+
+
+def _genre_list(genres: list[Match]) -> str:
+    """Genres with a filter box. Like the TUI, a query matches the start of a word."""
+    items = "".join(
+        f'<li data-names="{html.escape("|".join(n.casefold() for n in (g.name, *g.aliases)))}">'
+        f'<a href="genres/{g.slug}.html">{html.escape(g.name)} '
+        f'<span class="maker">{html.escape(g.summary)}</span></a></li>'
+        for g in genres
+    )
+    script = (
+        "function filterGenres(q){q=q.trim().toLowerCase();"
+        "document.querySelectorAll('#genres li').forEach(li=>{"
+        "const re=new RegExp('(^|[\\\\s(/-])'+q.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&'));"
+        "const ok=!q||li.dataset.names.split('|').some(n=>re.test(n));"
+        "li.hidden=!ok;});}"
+    )
+    return (
+        '<section class="instrument" id="genres"><h2>Genres</h2>'
+        '<input id="genre-filter" type="search" placeholder="Filter: ska, 9/8, surf…" '
+        'oninput="filterGenres(this.value)" autocomplete="off">'
+        f"<ul>{items}</ul><script>{script}</script></section>"
+    )
 
 
 def _instrument_card(instrument: Instrument) -> str:

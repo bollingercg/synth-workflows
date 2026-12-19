@@ -4,11 +4,17 @@ This is the same 4-bar, 140 BPM ska loop as the other instruments. The Octatrack
 
 | Track | Part | Steps in each bar (16 steps) |
 |---|---|---|
-| 1 | Kick | 1, 9 |
-| 2 | Snare | 5, 13 |
-| 3 | Hi-hat | 3, 7, 11, 15 (every "and") |
+| 1 | Kick | the grid below |
+| 2 | Snare | the grid below |
+| 3 | Hi-hat | the grid below |
 | 4 | Bass (a single bass note) | 1, 5, 9, 13 |
 | 5 | Skank (a single chord stab) | 3, 7, 11, 15 |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+ska
+```
 
 The chords are **I – IV – V – I**, one per bar.
 

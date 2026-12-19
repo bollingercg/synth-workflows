@@ -1,0 +1,8 @@
+name = "Ska"
+bpm = "130-160"
+notes = "The hi-hat sits on every offbeat (\"and\"), with kick on beats 1 and 3 and snare on 2 and 4. This is the beat used in every *Make a 4-bar ska song* workflow."
+
+[lanes]
+hat   = "..x...x...x...x."
+snare = "....x.......x..."
+kick  = "x.......x......."

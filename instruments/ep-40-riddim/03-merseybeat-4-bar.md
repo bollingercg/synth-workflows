@@ -4,9 +4,15 @@ This builds a 4-bar loop at **140 BPM** in the early-1960s Liverpool "beat" styl
 
 | Group | Part | What it plays |
 |---|---|---|
-| A | Drums | kick on beats 1 and 3, snare on 2 and 4, hi-hat on **every eighth** (1 & 2 & 3 & 4 &) |
+| A | Drums | the grid below |
 | B | Bass | the chord's root on **every eighth**, a steady drive |
 | C | Keys | a full chord on **every beat** (1, 2, 3, 4), like a strummed guitar |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+merseybeat
+```
 
 The chords are **I – vi – IV – V**, one per bar: **C – Am – F – G**, the classic early-60s loop.
 
@@ -28,7 +34,7 @@ Start from an empty project. See *Find a clear bank*. Tempo, timing and length a
 1. Press **SOUND**, then group **A**. Load a kick on pad 1, a snare on pad 2 and a hi-hat on pad 3, as in the ska song.
 2. Press **RECORD**, then **PLAY**. Keep the loop going and add one part per pass:
    - kick on **1** and **3**;
-   - snare on **2** and **4**;
+   - snare on **2** and **4**, plus the **&** of 2 if you like (it's optional in the grid);
    - hi-hat on **every count**: 1 & 2 & 3 & 4 &.
 3. Press **PLAY** to stop.
 

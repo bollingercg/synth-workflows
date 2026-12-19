@@ -4,9 +4,15 @@ This workflow builds a 4-bar loop at **140 BPM** with the three core ska parts:
 
 | Group | Part | What it plays |
 |---|---|---|
-| A | Drums | kick on beats 1 and 3, snare on 2 and 4, hi-hat on every "and" |
+| A | Drums | the grid below |
 | B | Bass | one root note per beat, following the chords |
 | C | Keys | the **skank**: short chord stabs on every "and" (the offbeats) |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+ska
+```
 
 Count each bar as **1 & 2 & 3 & 4 &**. Ska lives on the **&**.
 

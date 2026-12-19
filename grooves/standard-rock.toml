@@ -1,0 +1,9 @@
+name = "Standard rock"
+bpm = "100-170"
+notes = "Hi-hat on every eighth, accented on the beat; snare on 2 and 4; kick on 1 and 3. Also used as a plainer surf beat."
+source = "The Drummer's Bible, 2nd ed., Surf chapter, p. 165 (variation 4)"
+
+[lanes]
+hat   = "X.x.X.x.X.x.X.x."
+snare = "....x.......x..."
+kick  = "x.......x......."

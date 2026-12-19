@@ -4,11 +4,17 @@ This workflow builds a 4-bar loop at **140 BPM** from the three core ska parts, 
 
 | Track | Part | Steps in each bar (16 steps) |
 |---|---|---|
-| 1 | Kick | 1, 9 (beats 1 and 3) |
-| 2 | Snare | 5, 13 (beats 2 and 4) |
-| 3 | Hi-hat | 3, 7, 11, 15 (every "and") |
+| 1 | Kick | the grid below |
+| 2 | Snare | the grid below |
+| 3 | Hi-hat | the grid below |
 | 4 | Bass | 1, 5, 9, 13 (one note per beat) |
 | 5 | Keys skank | 3, 7, 11, 15 (every "and") |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+ska
+```
 
 Each Digitakt step is a 16th note, so beat 1 is step 1 and the **&** of 1 is step 3.
 

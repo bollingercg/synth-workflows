@@ -4,10 +4,16 @@ This builds a 4-bar loop at **140 BPM** in the early-1960s Liverpool "beat" styl
 
 | Track | Part | Steps in each bar (16 steps) |
 |---|---|---|
-| T1 | Kick, with the snare Sound-locked on 5 and 13 | kick 1, 9 · snare 5, 13 |
-| T2 | Hi-hat | 1, 3, 5, 7, 9, 11, 13, 15 (every eighth) |
+| T1 | Kick, with the snare Sound-locked onto its steps | kick and snare rows of the grid below |
+| T2 | Hi-hat | the grid below |
 | T3 | Bass | 1, 3, 5, 7, 9, 11, 13, 15 (root on every eighth) |
 | T4 | Chord (POLY) | 1, 5, 9, 13 (every beat) |
+
+**The beat** (16 steps, one bar; see also *Drum grooves*):
+
+```groove
+merseybeat
+```
 
 | Bar (page) | Chord | T3 bass ROOT | T4 chord ROOT | T4 chord shape |
 |---|---|---|---|---|
@@ -23,7 +29,7 @@ Select an empty pattern, set the tempo to **140**, load the Sounds, and copy a s
 ## 1. Program bar 1
 
 1. Press **[RECORD]** for GRID RECORDING mode.
-2. **T1:** kick on 1, 5, 9, 13, then Sound-lock steps 5 and 13 to the snare, as in the ska song.
+2. **T1:** kick on 1, 5, 9, 13, then Sound-lock steps 5 and 13 to the snare, as in the ska song. For the optional snare on the "and" of 2, also tap step 7 and Sound-lock it to the snare.
 3. **T2** and **T3:** tap every odd step, 1 to 15.
 4. **T4:** tap 1, 5, 9 and 13. Make step 1 a major chord with the quick-note method (hold the trig, **[UP]**, **[YES]** to add notes at **+4** and **+7**), then copy it to steps 5, 9 and 13.
 

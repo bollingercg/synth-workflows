@@ -35,6 +35,12 @@ On the minilogue, use a POLY strum sound such as the one from *Make a Merseybeat
 
 For a bigger sound, add the bass note with your left hand on beat 1: C, then A, then F, then G, an octave below.
 
+## Optional: swing
+
+The chords land on the beats, so **the swing comes from the drums**, not from this part. Use a shuffled drum pattern, such as the Digitakt or Riddim *Make a Merseybeat song* with its optional swing.
+
+Play each chord exactly on the beat. Your ear will pull the strum into the drums' lilt. If you add left-hand bass notes, keep them on the beat as well.
+
 ---
 
 *Source: ROLI Piano FAQs, roli.com. Korg minilogue Owner's Manual (E5), "Voice modes".*

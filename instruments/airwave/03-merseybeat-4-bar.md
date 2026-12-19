@@ -38,6 +38,17 @@ Glide starts at 64 wherever your hand first appears, so begin with the hand in t
 2. Right hand: each chord **on every beat**, four per bar.
 3. Left hand: low and still for bars 1–2, then lift and slide toward the high keys through bar 4. The filter opens and rings into the loop's turnaround.
 
+## Optional: swing
+
+Bitwig can shuffle the whole project with its **groove** settings: a shuffle amount, and a rate (eighths for this song).
+
+1. Turn on the project groove, and set the shuffle **rate to 1/8**.
+2. Raise the **shuffle amount** until the hi-hat lilts. Recorded clips play back with the shuffle; your notes aren't moved.
+
+The strummed chords land on the beats, so they don't move. The groove only shifts offbeat notes, such as a drum part's "and"s.
+
+> **Check:** Bitwig's groove controls sit in the transport bar or the Groove panel, depending on the version.
+
 ---
 
 *Source: the airwave project README and GLOSSARY (`~/git/airwave`).*

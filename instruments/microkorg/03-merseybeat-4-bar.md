@@ -32,6 +32,17 @@ Hold each chord and let go; latch keeps it strumming until the next one.
 
 Press **[WRITE]**, select your slot, and press **[WRITE]** again. The arpeggiator settings are saved with the program.
 
+## Optional: swing
+
+Merseybeat is mostly played straight, but some songs have a light **shuffle**: each offbeat eighth (the "and") lands a little late, at the third note of a triplet. The arpeggiator can shuffle the strum if it plays **eighths** instead of quarters:
+
+1. **ARPEG.A:** RESOLUTION **1/8**.
+2. **ARPEG.B:** LAST STEP **8**, and make sure step keys **[1]–[8]** are all lit. Now it strums on every eighth.
+3. **ARPEG.B:** turn **SWING** (knob 2) up. The manual says it delays the even-numbered notes, so every "and" lands late.
+4. Lower GATE to about **50**, so the extra strums don't blur.
+
+> **Check:** the manual gives SWING a range of −100 to 100 but doesn't say which value is a triplet. Start around **+30** and listen.
+
 ---
 
 *Source: Korg microKORG Owner's Manual (E2). "Using the arpeggiator" (p. 11), "ARPEG. A" (p. 44), "ARPEG. B" (p. 45) and "Saving a program" (p. 58).*

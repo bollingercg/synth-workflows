@@ -46,6 +46,18 @@ Press **[PAGE]** to move between pages. On each page, for tracks 4–7: press **
 
 Press **[FUNC] + [PROJ]** for a quick SAVE, and save the part, as in the ska song.
 
+## Optional: swing
+
+Merseybeat is mostly played straight, but some songs have a light **shuffle**: each offbeat eighth (the "and") lands a little late, at the third note of a triplet. The Octatrack does this neatly with **swing trigs**: you choose exactly which steps swing.
+
+1. In GRID RECORDING mode, press **[TRACK 3]** (hi-hat), then **[FUNC] + [BANK]** to open the TRACK TRIG EDIT menu.
+2. Choose **SWING**. Press **[TRIG 3]**, **[TRIG 7]**, **[TRIG 11]** and **[TRIG 15]** to place swing trigs. They light green.
+3. Press **[PAGE]** and repeat on pages 2–4.
+4. Turn **LEVEL** to set the amount. **50** is no swing; higher is more.
+5. Repeat for **[TRACK 4]** (bass). **[FUNC] + LEVEL** sets the amount for all tracks at once.
+
+> **Check:** the manual doesn't say which LEVEL value gives a triplet feel. Raise it until the hats lilt, then stop before they sound like a gallop.
+
 ---
 
 *Source: Elektron Octatrack MKII User Manual, OS 1.40C. Sections 8.6.6, 10.2.2, 12.3 and 12.7 (Flex machine PTCH range).*

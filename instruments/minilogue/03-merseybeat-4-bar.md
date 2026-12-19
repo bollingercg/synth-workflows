@@ -43,6 +43,14 @@ The minilogue has 4 voices, so three-note chords fit with one to spare.
 
 Press **[WRITE]**, choose your user slot (101–200), and press **[WRITE]** again.
 
+## Optional: swing
+
+This part has **no offbeats to swing**: every chord lands on a beat. The minilogue's **Swing** (SEQ EDIT → SEQ PARAMETER, −75% to +75%) shifts every other step, which at 1/4 means **beats 2 and 4**. That sounds lopsided, not shuffled.
+
+**For a shuffle:** leave Swing at **0%** and let the drums carry it. Shuffle the drum machine's hi-hat (see its *Make a Merseybeat song*), and these straight chords on the beat will sit inside the groove.
+
+> **Check:** the manual says only that Swing "adjusts the intensity of the swing", not which steps move. Try +25% to hear it for yourself.
+
 ---
 
 *Source: Korg minilogue Owner's Manual (E5). "Voice modes", "Sequencer" (step recording) and "SEQ EDIT mode".*

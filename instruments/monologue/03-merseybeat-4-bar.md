@@ -36,6 +36,16 @@ The monologue's keyboard is 25 keys. If the low F runs off the bottom, move the 
 
 Press **[WRITE]**, choose your user slot (81–100), and press **[WRITE]** again.
 
+## Optional: swing
+
+This bassline has **no offbeats to swing**: every note lands on a beat. The monologue's **Swing** (SEQ EDIT → SEQ PARAMETER, −75% to +75%) shifts every other step, which at 1/4 means **beats 2 and 4**. That sounds lopsided, not shuffled.
+
+**For a shuffle:**
+- leave Swing at **0%** and let the drum machine's shuffled hi-hat carry it; or
+- play the bass from the **KeyStep 32** instead, using its shuffled eighth-note version (see *Sequence the Merseybeat bass*). Sixteen steps at 1/8 would only hold 2 bars here.
+
+> **Check:** the manual says only that Swing "adjusts the intensity of the swing", not which steps move.
+
 ---
 
 *Source: Korg monologue Owner's Manual (E3). "Sequencer" (step recording) and "SEQ EDIT mode".*

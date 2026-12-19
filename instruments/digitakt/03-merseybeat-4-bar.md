@@ -53,7 +53,18 @@ Still in GRID RECORDING mode, press **[PAGE]** to move between pages. On each pa
 
 Leave grid mode, press **[PLAY]**, and save as in the ska song (**[FUNC] + [SETTINGS]** for SAVE PROJECT AS).
 
-**About shuffle:** the Digitakt's **SWING** (on **[TEMPO]**, knob E, 51–80%) delays every second 16th step. These parts all sit on odd steps, so swing won't change them. Merseybeat is usually played straight anyway.
+## Optional: swing
+
+Merseybeat is mostly played straight, but some songs have a light **shuffle**: each offbeat eighth (the "and") lands a little late, at the third note of a triplet. **SWING doesn't work here:** the Digitakt's SWING delays every second 16th step (2, 4, 6…), and every part in this song sits on odd steps. Instead, nudge the offbeat trigs late with **micro timing**:
+
+1. In GRID RECORDING mode, select **T3** (hi-hat).
+2. On each page, **hold the trigs on steps 3, 7, 11 and 15** together, and press **[RIGHT]**. The micro timing pop-up shows the offset; it applies to all the held trigs.
+3. Nudge them about **two-thirds of the way** toward the next step, then release.
+4. Do the same for **T4** (bass), on all four pages.
+
+The kick, snare and chords sit on the beats, so they stay put.
+
+> **Check:** the Digitakt manual doesn't give the micro-timing units. On the Octatrack's 1/384-note grid, a triplet shuffle is **+16** (a sixth of a beat). Use your ears: the offbeat should land two-thirds of the way to the next 16th step.
 
 ---
 

@@ -54,6 +54,16 @@ Start from an empty project. See *Find a clear bank*. Tempo, timing and length a
 
 The Riddim saves as you go. Press **SHIFT + MAIN** to snapshot the loop as a scene.
 
+## Optional: swing
+
+Merseybeat is mostly played straight, but some songs have a light **shuffle**: each offbeat eighth (the "and") lands a little late, at the third note of a triplet. The Riddim has a swing setting for the **1/8** interval this song uses.
+
+1. **Before recording:** press **TIMING** and turn **knob Y**. Swing only works at the 1/8 and 1/16 intervals. New notes snap to the swung grid.
+2. **Notes already recorded:** press **SHIFT + TIMING** (timing correct) and turn **knob Y** to swing them.
+3. Start small and raise it until the hi-hat lilts rather than gallops.
+
+> **Check:** the guide gives no range or display value for swing, and doesn't say whether it's stored per project or per pattern. Write down the setting you like.
+
 ---
 
 *Source: Teenage Engineering EP-40 guide v2.6: get started, play and record, functions (timing), modes.*

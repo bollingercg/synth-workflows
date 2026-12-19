@@ -43,6 +43,17 @@ Select an empty pattern, set the tempo to **140**, load the Sounds, and copy a s
 
 Leave grid mode, press **[PLAY]**, and save with **[SETTINGS] → PATTERN → SAVE TO PROJ**, as in the ska song.
 
+## Optional: swing
+
+Merseybeat is mostly played straight, but some songs have a light **shuffle**: each offbeat eighth (the "and") lands a little late, at the third note of a triplet. **SWING doesn't work here:** the Digitone's SWING (51–80%) delays every second 16th step, and every part in this song sits on odd steps. Instead, nudge the offbeat trigs late with **micro timing**:
+
+1. In GRID RECORDING mode, select **T2** (hi-hat).
+2. On each page, **hold the trigs on steps 3, 7, 11 and 15** together, and press **[RIGHT]**. The offset applies to all the held trigs.
+3. Nudge them about **two-thirds of the way** toward the next step, then release.
+4. Do the same for **T3** (bass), on all four pages.
+
+> **Check:** the manual doesn't give the micro-timing units. A triplet shuffle is a sixth of a beat late, which is +16 on a 1/384-note grid. Use your ears.
+
 ---
 
 *Source: Elektron Digitone User Manual, OS 1.44. Sections 9.5.6, 10.2.2, 10.7, 10.8 and 11.2.1.*

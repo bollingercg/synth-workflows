@@ -34,6 +34,14 @@ Follow *Build the 4-bar ska bass*, steps 1–4, with the notes from this table.
 
 > **Check:** MIDI note 29 (the low F) is very low. If your synth can't reach it, add 12 to every note.
 
+## Optional: swing
+
+This bassline has **no offbeats to swing**: every note lands on a beat, one grid square apart. Midinous has no swing setting; timing is distance.
+
+**For a shuffle:** keep the bass straight and send Midinous's clock to a drum machine with a shuffled hi-hat (see *Build the 4-bar ska bass*, "Optional: sync the drums"). A straight bass on the beat sits inside the shuffle.
+
+**To experiment:** the Toolbox's **triplet grid** button swaps the quarter-note grid for triplet spacing, so you can place Points on triplet positions.
+
 ---
 
 *Source: Midinous User Manual 1.2.1.0. Pages 16, 21, 23, 29–30, 40–41.*

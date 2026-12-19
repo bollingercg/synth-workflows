@@ -25,10 +25,10 @@ PAGE_SIZE_MM = (1620 / 229 * 25.4, 2160 / 229 * 25.4)
 _md = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
-def build_pdf(instruments_root: Path, out: Path, theme: str = DEFAULT_THEME) -> Path:
+def build_pdf(devices_root: Path, out: Path, theme: str = DEFAULT_THEME) -> Path:
     themes = {t.slug: t for t in load_themes()}
     chosen = themes.get(theme, themes[DEFAULT_THEME])
-    HTML(string=_document(instruments_root, chosen)).write_pdf(out)
+    HTML(string=_document(devices_root, chosen)).write_pdf(out)
     return out
 
 
@@ -39,21 +39,21 @@ def _document(root: Path, theme: Theme) -> str:
     if genres:
         contents.append('<p class="kind"><a href="#genres">Genre index</a></p>')
     ordered = []
-    for label, instruments in group_by_kind(catalog):
+    for label, devices in group_by_kind(catalog):
         if label:
             contents.append(f'<p class="kind">{html.escape(label)}</p>')
-        ordered += instruments
-        for instrument in instruments:
-            contents.append(_contents_entry(instrument))
-    for instrument in ordered:
-        for i, workflow in enumerate(instrument.workflows):
-            anchor = f"{instrument.slug}--{workflow.slug}"
-            label_class = "instrument" if i == 0 else "instrument again"
+        ordered += devices
+        for device in devices:
+            contents.append(_contents_entry(device))
+    for device in ordered:
+        for i, workflow in enumerate(device.workflows):
+            anchor = f"{device.slug}--{workflow.slug}"
+            label_class = "device" if i == 0 else "device again"
             sections.append(
                 f'<section class="workflow" id="{anchor}">'
-                f'<p class="{label_class}" data-name="{html.escape(instrument.name)}">'
-                f"{html.escape(instrument.name)} "
-                f'<span class="maker">{html.escape(instrument.maker)}</span></p>'
+                f'<p class="{label_class}" data-name="{html.escape(device.name)}">'
+                f"{html.escape(device.name)} "
+                f'<span class="maker">{html.escape(device.maker)}</span></p>'
                 f"{_md.render(workflow.markdown)}</section>"
             )
     return f"""<!DOCTYPE html>
@@ -76,7 +76,7 @@ def _genre_index(genres) -> str:
     for g in genres:
         grooves = [f'<a href="#grooves--{quote(s)}">{html.escape(t)}</a>' for s, t in g.grooves]
         devices = [
-            f'<a href="#{w.instrument_slug}--{w.slug}">{html.escape(w.instrument)}</a>'
+            f'<a href="#{w.device_slug}--{w.slug}">{html.escape(w.device)}</a>'
             for w in g.workflows
         ]
         lines = [f"<b>Grooves:</b> {' · '.join(grooves)}"] if grooves else []
@@ -85,14 +85,14 @@ def _genre_index(genres) -> str:
     return f'<section id="genres"><h1>Genre index</h1>{"".join(rows)}</section>'
 
 
-def _contents_entry(instrument) -> str:
+def _contents_entry(device) -> str:
     items = "".join(
-        f'<li><a href="#{instrument.slug}--{w.slug}">{html.escape(w.title)}</a></li>'
-        for w in instrument.workflows
+        f'<li><a href="#{device.slug}--{w.slug}">{html.escape(w.title)}</a></li>'
+        for w in device.workflows
     )
     return (
-        f'<h2>{html.escape(instrument.name)} <span class="maker">'
-        f"{html.escape(instrument.maker)}</span></h2><ul>{items}</ul>"
+        f'<h2>{html.escape(device.name)} <span class="maker">'
+        f"{html.escape(device.maker)}</span></h2><ul>{items}</ul>"
     )
 
 
@@ -129,9 +129,9 @@ a {{ color: #000; }}
 #contents li a {{ text-decoration: none; display: block; padding: .15em 0; }}
 #contents li a::after {{ content: leader('.') target-counter(attr(href), page); }}
 .workflow {{ break-before: page; }}
-.instrument {{ bookmark-level: 1; bookmark-label: attr(data-name); font: bold 10pt sans-serif;
+.device {{ bookmark-level: 1; bookmark-label: attr(data-name); font: bold 10pt sans-serif;
                text-transform: uppercase; letter-spacing: .08em; margin: 0; }}
-.instrument.again {{ bookmark-level: none; }}
+.device.again {{ bookmark-level: none; }}
 .maker {{ font-weight: normal; color: #555; }}
 .workflow h1 {{ bookmark-level: 2; font-size: 19pt; margin: .2em 0 .6em; }}
 .workflow h2 {{ bookmark-level: none; font-size: 13.5pt; border-bottom: 1px solid #000;

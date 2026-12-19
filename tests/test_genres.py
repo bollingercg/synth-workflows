@@ -47,7 +47,7 @@ def test_genre_links_its_grooves_and_matching_workflows(tmp_path):
     ska = index[0]
     assert ska.name == "Ska" and ska.page == 62
     assert ska.grooves == [("ska", "Ska")]
-    assert [(w.instrument, w.title) for w in ska.workflows] == [
+    assert [(w.device, w.title) for w in ska.workflows] == [
         ("Box", "Make a ska song"),
         ("Synth", "Make a ska song"),
     ]  # "Clear the skate park" is not matched: keys match whole words of the file name

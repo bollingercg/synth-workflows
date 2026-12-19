@@ -15,7 +15,7 @@ from pathlib import Path
 
 from markdown_it import MarkdownIt
 
-from synth_workflows.catalog import Instrument, group_by_kind, load_catalog
+from synth_workflows.catalog import Device, group_by_kind, load_catalog
 from synth_workflows.genres import Match, load_genre_index
 from synth_workflows.themes import DEFAULT_THEME, load_themes, theme_css
 
@@ -47,11 +47,11 @@ select { font: inherit; font-size: .9em; padding: .4rem .6rem; border-radius: 8p
          background: var(--surface); color: var(--fg); border: 1px solid var(--secondary); }
 .kind { margin: 2.25rem 0 -.5rem; font-size: .8em; font-weight: 700; letter-spacing: .12em;
         text-transform: uppercase; color: var(--secondary); }
-.instrument { margin: 1.5rem 0; }
-.instrument h2 { margin-bottom: .5rem; }
+.device { margin: 1.5rem 0; }
+.device h2 { margin-bottom: .5rem; }
 .maker { font-weight: 400; opacity: .65; font-size: .8em; }
-.instrument ul { list-style: none; padding: 0; margin: 0; }
-.instrument li a { display: block; padding: .9rem 1rem; margin: .5rem 0; border-radius: 10px;
+.device ul { list-style: none; padding: 0; margin: 0; }
+.device li a { display: block; padding: .9rem 1rem; margin: .5rem 0; border-radius: 10px;
                    background: var(--surface); text-decoration: none; font-weight: 600; }
 """
 
@@ -88,14 +88,14 @@ MANIFEST = {
 }
 
 
-def build(instruments_root: Path, out: Path) -> Path:
-    """Render every enabled instrument's workflows into ``out``. Returns ``out``."""
-    catalog = load_catalog(instruments_root)
+def build(devices_root: Path, out: Path) -> Path:
+    """Render every enabled device's workflows into ``out``. Returns ``out``."""
+    catalog = load_catalog(devices_root)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
-    genres = load_genre_index(instruments_root, catalog, with_book=False)
+    genres = load_genre_index(devices_root, catalog, with_book=False)
     pages = ["./", "index.html"]
     (out / "index.html").write_text(_index(catalog, genres), encoding="utf-8")
     if genres:
@@ -106,13 +106,13 @@ def build(instruments_root: Path, out: Path) -> Path:
         back = '<nav class="back"><a href="../index.html#genres">‹ All genres</a></nav>'
         (out / rel).write_text(_page(f"{genre.name} · Genres", back + body, prefix="../"), encoding="utf-8")
         pages.append(rel)
-    for instrument in catalog:
-        (out / instrument.slug).mkdir()
-        for workflow in instrument.workflows:
-            rel = f"{instrument.slug}/{workflow.slug}.html"
+    for device in catalog:
+        (out / device.slug).mkdir()
+        for workflow in device.workflows:
+            rel = f"{device.slug}/{workflow.slug}.html"
             body = _md.render(workflow.markdown)
-            title = f"{workflow.title} · {instrument.name}"
-            back = f'<nav class="back"><a href="../index.html">‹ All workflows</a> · {html.escape(instrument.name)}</nav>'
+            title = f"{workflow.title} · {device.name}"
+            back = f'<nav class="back"><a href="../index.html">‹ All workflows</a> · {html.escape(device.name)}</nav>'
             (out / rel).write_text(_page(title, back + body, prefix="../"), encoding="utf-8")
             pages.append(rel)
 
@@ -130,7 +130,7 @@ def build(instruments_root: Path, out: Path) -> Path:
     return out
 
 
-def _index(catalog: list[Instrument], genres: list[Match]) -> str:
+def _index(catalog: list[Device], genres: list[Match]) -> str:
     options = "".join(
         f'<option value="{t.slug}">{html.escape(t.name)}</option>' for t in load_themes()
     )
@@ -139,11 +139,11 @@ def _index(catalog: list[Instrument], genres: list[Match]) -> str:
         f"{options}</select></label>"
     )
     parts = [f'<div class="topbar"><h1>Synth Workflows</h1>{picker}</div>']
-    for label, instruments in group_by_kind(catalog):
+    for label, devices in group_by_kind(catalog):
         if label:
             parts.append(f'<p class="kind">{html.escape(label)}</p>')
-        for instrument in instruments:
-            parts.append(_instrument_card(instrument))
+        for device in devices:
+            parts.append(_device_card(device))
     if genres:
         parts.append(_genre_list(genres))
     parts.append(
@@ -168,21 +168,21 @@ def _genre_list(genres: list[Match]) -> str:
         "li.hidden=!ok;});}"
     )
     return (
-        '<section class="instrument" id="genres"><h2>Genres</h2>'
+        '<section class="device" id="genres"><h2>Genres</h2>'
         '<input id="genre-filter" type="search" placeholder="Filter: ska, 9/8, surf…" '
         'oninput="filterGenres(this.value)" autocomplete="off">'
         f"<ul>{items}</ul><script>{script}</script></section>"
     )
 
 
-def _instrument_card(instrument: Instrument) -> str:
+def _device_card(device: Device) -> str:
     items = "".join(
-        f'<li><a href="{instrument.slug}/{w.slug}.html">{html.escape(w.title)}</a></li>'
-        for w in instrument.workflows
+        f'<li><a href="{device.slug}/{w.slug}.html">{html.escape(w.title)}</a></li>'
+        for w in device.workflows
     )
     return (
-        f'<section class="instrument"><h2>{html.escape(instrument.name)} '
-        f'<span class="maker">{html.escape(instrument.maker)}</span></h2><ul>{items}</ul></section>'
+        f'<section class="device"><h2>{html.escape(device.name)} '
+        f'<span class="maker">{html.escape(device.maker)}</span></h2><ul>{items}</ul></section>'
     )
 
 

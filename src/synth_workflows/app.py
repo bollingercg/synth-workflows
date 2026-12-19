@@ -1,4 +1,4 @@
-"""Terminal front end: instrument/workflow tree on the left, workflow on the right."""
+"""Terminal front end: device/workflow tree on the left, workflow on the right."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from textual.theme import Theme as TextualTheme
 from textual.widgets import Footer, Header, Input, Markdown, OptionList, Tree
 from textual.widgets.option_list import Option
 
-from synth_workflows.catalog import Instrument, Workflow, group_by_kind, load_catalog
+from synth_workflows.catalog import Device, Workflow, group_by_kind, load_catalog
 from synth_workflows.genres import Match, load_genre_index, search
 from synth_workflows.themes import load_themes, save_theme, saved_theme, to_textual
 
@@ -29,7 +29,7 @@ class WorkflowsApp(App):
 
     def __init__(self, root: Path) -> None:
         super().__init__()
-        self.catalog: list[Instrument] = load_catalog(root)
+        self.catalog: list[Device] = load_catalog(root)
         self.genres: list[Match] = load_genre_index(root, self.catalog)
         self._themes = load_themes()
         for theme in self._themes:
@@ -48,19 +48,19 @@ class WorkflowsApp(App):
         yield Footer()
 
     def _build_tree(self) -> Tree[Workflow | None]:
-        tree: Tree[Workflow | None] = Tree("Instruments", id="nav")
+        tree: Tree[Workflow | None] = Tree("Devices", id="nav")
         tree.show_root = False
-        for label, instruments in group_by_kind(self.catalog):
+        for label, devices in group_by_kind(self.catalog):
             parent = tree.root if label is None else tree.root.add(f"[b]{label}[/]", expand=True)
-            for instrument in instruments:
-                branch = parent.add(f"{instrument.name} [dim]{instrument.maker}[/]", expand=True)
-                for workflow in instrument.workflows:
+            for device in devices:
+                branch = parent.add(f"{device.name} [dim]{device.maker}[/]", expand=True)
+                for workflow in device.workflows:
                     branch.add_leaf(workflow.title, data=workflow)
         return tree
 
     def _welcome(self) -> str:
         if not self.catalog:
-            return "# No instruments\n\nAdd a folder with an `instrument.toml` under `instruments/`."
+            return "# No devices\n\nAdd a folder with an `instrument.toml` under `instruments/`."
         return "# Synth Workflows\n\nPick a workflow on the left."
 
     def on_mount(self) -> None:
@@ -94,12 +94,12 @@ class WorkflowsApp(App):
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
 
     def on_markdown_link_clicked(self, event: Markdown.LinkClicked) -> None:
-        """Genre pages link to workflows as ``wf:<instrument>/<workflow>``."""
+        """Genre pages link to workflows as ``wf:<device>/<workflow>``."""
         if not event.href.startswith("wf:"):
             return
-        instrument, _, slug = event.href[3:].partition("/")
+        device_slug, _, slug = event.href[3:].partition("/")
         for item in self.catalog:
-            if item.slug == instrument:
+            if item.slug == device_slug:
                 self._show(next((w for w in item.workflows if w.slug == slug), None))
 
     def action_next_theme(self) -> None:

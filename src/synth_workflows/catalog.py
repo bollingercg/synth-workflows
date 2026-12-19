@@ -1,7 +1,7 @@
-"""Load instruments and their workflows from the instruments/ folder.
+"""Load devices and their workflows from the instruments/ folder.
 
-Each instrument is a folder holding an ``instrument.toml`` and one Markdown
-file per workflow. Set ``enabled = false`` in the toml to hide an instrument
+Each device is a folder holding an ``instrument.toml`` and one Markdown
+file per workflow. Set ``enabled = false`` in the toml to hide a device
 from every front end without deleting it.
 """
 
@@ -23,7 +23,7 @@ class Workflow:
 
 
 @dataclass(frozen=True)
-class Instrument:
+class Device:
     slug: str
     name: str
     maker: str
@@ -40,15 +40,15 @@ KINDS = {
 }
 
 
-def load_catalog(root: Path) -> list[Instrument]:
-    """Return the enabled instruments under ``root``, sorted by order then name.
+def load_catalog(root: Path) -> list[Device]:
+    """Return the enabled devices under ``root``, sorted by order then name.
 
     Groove blocks in workflows are expanded from the ``grooves/`` folder next
     to ``root``, and the grooves themselves come last as one extra entry of
     kind "groove", so every front end lists them with no code of its own.
     """
     grooves = load_grooves(root.parent / "grooves")
-    instruments = []
+    devices = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir()):
         meta_file = folder / "instrument.toml"
         if not meta_file.exists():
@@ -56,8 +56,8 @@ def load_catalog(root: Path) -> list[Instrument]:
         meta = tomllib.loads(meta_file.read_text(encoding="utf-8"))
         if not meta.get("enabled", True):
             continue
-        instruments.append(
-            Instrument(
+        devices.append(
+            Device(
                 slug=folder.name,
                 name=meta["name"],
                 maker=meta.get("maker", ""),
@@ -66,18 +66,18 @@ def load_catalog(root: Path) -> list[Instrument]:
                 workflows=[_load_workflow(f, grooves) for f in sorted(folder.glob("*.md"))],
             )
         )
-    instruments.sort(key=lambda i: (i.order, i.name))
+    devices.sort(key=lambda i: (i.order, i.name))
     if grooves:
         pages = [Workflow(slug=g.slug, title=g.name, markdown=g.page()) for g in grooves.values()]
-        instruments.append(
-            Instrument(slug="grooves", name="Drum grooves", maker="", order=10_000,
+        devices.append(
+            Device(slug="grooves", name="Drum grooves", maker="", order=10_000,
                        workflows=sorted(pages, key=lambda w: w.title), kind="groove")
         )
-    return instruments
+    return devices
 
 
-def group_by_kind(catalog: list[Instrument]) -> list[tuple[str | None, list[Instrument]]]:
-    """Group instruments under headings, in KINDS order.
+def group_by_kind(catalog: list[Device]) -> list[tuple[str | None, list[Device]]]:
+    """Group devices under headings, in KINDS order.
 
     With only one kind present the heading is None, so front ends can skip a
     pointless extra level.

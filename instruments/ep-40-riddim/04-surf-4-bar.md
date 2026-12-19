@@ -1,6 +1,6 @@
 # Make a 4-bar surf song
 
-Surf is early-1960s instrumental rock: trebly guitar drenched in **spring reverb**, fast **tremolo picking** (the same chord repeated as quick as possible) and a driving beat. Its drum beat is the **Mersey Beat**, played brisk: this loop runs at **160 BPM**.
+Surf is early-1960s instrumental rock: trebly guitar drenched in **spring reverb**, fast **tremolo picking** (the same chord repeated as quick as possible) and a driving beat. Its drum beat is the **Merseybeat** groove, played brisk: this loop runs at **160 BPM**.
 
 The chords walk down **Am – G – F – E**, one per bar. The last chord is E **major** (with G♯), which pulls hard back to Am. Every voice steps down together, so the chords slide like a guitar moving down the neck.
 
@@ -13,7 +13,7 @@ The chords walk down **Am – G – F – E**, one per bar. The last chord is E 
 
 | Group | Part | What it plays |
 |---|---|---|
-| A | Drums | the Mersey Beat below, **with** the snare on the "and" of 2 |
+| A | Drums | the Merseybeat groove below, **with** the snare on the "and" of 2 |
 | B | Bass | the chord's root on every eighth: A, G, F, E |
 | C | Keys | the chord repeated on every eighth, with note repeat for a tremolo |
 

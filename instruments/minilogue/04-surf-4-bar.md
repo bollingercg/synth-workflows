@@ -26,9 +26,8 @@ Start from an initialized Program in a user slot. See *Init a program*.
 ## 2. The tremolo LFO
 
 1. **LFO WAVE:** square. **LFO TARGET:** CUTOFF.
-2. **RATE:** turn up until you hear about four pulses per beat at 160 BPM. **INT:** about halfway.
-
-> **Check:** the manual doesn't say whether the LFO can sync to the sequencer's tempo on this model. Set RATE by ear against the drums.
+2. **Sync it to the tempo:** in PROGRAM EDIT mode, set **LFO BPM Sync** to **On**. **RATE** now steps through note values (4, 2, 1 … 1/32, 1/64) instead of turning smoothly.
+3. **RATE:** **1/16**, four pulses per beat. **INT:** about halfway.
 
 ## 3. Set the sequencer and step-record
 
@@ -46,4 +45,4 @@ The minilogue has a **delay**, not a reverb. Set DELAY **TIME** short, **FEEDBAC
 
 ---
 
-*Source: Korg minilogue Owner's Manual (E5): "Voice modes", "LFO", "Delay", "Sequencer" and "SEQ EDIT mode".*
+*Source: Korg minilogue Owner's Manual (E5): "Voice modes", "LFO", "LFO BPM Sync", "Delay", "Sequencer" and "SEQ EDIT mode".*

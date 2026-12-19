@@ -8,7 +8,6 @@ from synth_workflows.grooves import GrooveError, expand, load_grooves
 BEAT = """\
 name = "Test beat"
 bpm = "120-140"
-steps_per_beat = 4
 notes = "A plain backbeat."
 source = "Somewhere, p. 1"
 
@@ -47,7 +46,7 @@ def test_two_bar_lane_renders_one_table_per_bar(tmp_path):
     write(
         tmp_path,
         "toms.toml",
-        'name = "Toms"\nsteps_per_beat = 4\n[lanes]\ntom = "' + "X" * 16 + "x" * 16 + '"\n',
+        'name = "Toms"\n[lanes]\ntom = "' + "X" * 16 + "x" * 16 + '"\n',
     )
     out = expand("```groove\ntoms\n```", load_grooves(tmp_path))
 
@@ -80,3 +79,25 @@ def test_catalog_expands_blocks_and_lists_grooves_last(tmp_path):
     page = groups[-1][1][0].workflows[0]
     assert page.title == "Test beat"
     assert "120-140" in page.markdown and "Somewhere, p. 1" in page.markdown
+
+
+def test_odd_meter_groove_counts_its_groups(tmp_path):
+    write(
+        tmp_path,
+        "nine.toml",
+        'name = "Nine"\nstep = 8\ngroups = [2, 2, 2, 3]\n'
+        '[lanes]\nhat = "XxXxXxXxx"\nkick = "x...x...."\n',
+    )
+    groove = load_grooves(tmp_path)["nine"]
+    lines = groove.grid().splitlines()
+
+    assert lines[1].split()[1:] == ["1", "&", "2", "&", "3", "&", "4", "&", "a"]
+    assert "& a" in lines[1] and "&  4" in lines[1]  # a gap marks each group
+    assert lines[2].split()[1:] == ["◉", "●", "◉", "●", "◉", "●", "◉", "●", "●"]
+    assert "eighth note" in groove.page()
+
+
+def test_lane_that_does_not_fill_the_groups_fails(tmp_path):
+    write(tmp_path, "odd.toml", 'name = "Odd"\nstep = 8\ngroups = [2, 2, 2, 3]\n[lanes]\nhat = "xxxxxxxx"\n')
+    with pytest.raises(GrooveError, match="9-step"):
+        load_grooves(tmp_path)

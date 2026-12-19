@@ -1,0 +1,11 @@
+name = "Karsilama variation (9/8)"
+bpm = "eighth note 192-320"
+step = 8
+groups = [2, 2, 2, 3]
+notes = "A busier 9/8: kick and accented hi-hat at the start of every group, snare on the second eighth of each group and on the last eighth too."
+source = "The Drummer's Bible, 2nd ed., Middle Eastern chapter, p. 137 (variation)"
+
+[lanes]
+hat   = "X.X.X.X.."
+snare = ".x.x.x.xx"
+kick  = "x.x.x.x.."

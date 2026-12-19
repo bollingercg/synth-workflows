@@ -1,0 +1,11 @@
+name = "Karsilama (9/8)"
+bpm = "eighth note 192-320"
+step = 8
+groups = [2, 2, 2, 3]
+notes = "A Turkish 9/8 rhythm from the Aqsaaq family. The nine eighth notes group as 2 + 2 + 2 + 3: quick, quick, quick, slow. Hi-hat on every eighth, accented at the start of each group; kick on the first and third groups, snare on the second and fourth."
+source = "The Drummer's Bible, 2nd ed., Middle Eastern chapter, p. 137"
+
+[lanes]
+hat   = "XxXxXxXxx"
+snare = "..x...x.."
+kick  = "x...x...."

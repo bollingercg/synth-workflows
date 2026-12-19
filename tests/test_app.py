@@ -12,7 +12,7 @@ async def test_tree_lists_instruments_and_shows_workflow():
     async with app.run_test() as pilot:
         tree = app.query_one(Tree)
         groups = [str(node.label) for node in tree.root.children]
-        assert groups == ["Instruments", "MIDI controllers", "Software"]
+        assert groups == ["Instruments", "MIDI controllers", "Software", "Grooves"]
         names = [str(node.label) for node in tree.root.children[0].children]
         assert names[0].startswith("EP-40 Riddim")
         assert names[1].startswith("Digitakt")

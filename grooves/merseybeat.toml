@@ -1,0 +1,9 @@
+name = "Mersey Beat"
+bpm = "130-170"
+notes = "Early-1960s Liverpool beat, and the main beat of surf music too. Hi-hat on every eighth; kick on 1 and 3; accented snare on 2, the \"and\" of 2, and 4. The snare on the \"and\" of 2 is optional: leave it out for a plainer beat."
+source = "The Drummer's Bible, 2nd ed., Surf chapter, p. 164"
+
+[lanes]
+hat   = "x.x.x.x.x.x.x.x."
+snare = "....X.X.....X..."
+kick  = "x.......x......."

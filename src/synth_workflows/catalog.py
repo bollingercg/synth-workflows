@@ -12,6 +12,8 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .grooves import expand, load_grooves
+
 
 @dataclass(frozen=True)
 class Workflow:
@@ -30,11 +32,22 @@ class Instrument:
     kind: str = "instrument"
 
 
-KINDS = {"instrument": "Instruments", "controller": "MIDI controllers", "software": "Software"}
+KINDS = {
+    "instrument": "Instruments",
+    "controller": "MIDI controllers",
+    "software": "Software",
+    "groove": "Grooves",
+}
 
 
 def load_catalog(root: Path) -> list[Instrument]:
-    """Return the enabled instruments under ``root``, sorted by order then name."""
+    """Return the enabled instruments under ``root``, sorted by order then name.
+
+    Groove blocks in workflows are expanded from the ``grooves/`` folder next
+    to ``root``, and the grooves themselves come last as one extra entry of
+    kind "groove", so every front end lists them with no code of its own.
+    """
+    grooves = load_grooves(root.parent / "grooves")
     instruments = []
     for folder in sorted(p for p in root.iterdir() if p.is_dir()):
         meta_file = folder / "instrument.toml"
@@ -50,10 +63,17 @@ def load_catalog(root: Path) -> list[Instrument]:
                 maker=meta.get("maker", ""),
                 order=meta.get("order", 100),
                 kind=meta.get("kind", "instrument"),
-                workflows=[_load_workflow(f) for f in sorted(folder.glob("*.md"))],
+                workflows=[_load_workflow(f, grooves) for f in sorted(folder.glob("*.md"))],
             )
         )
-    return sorted(instruments, key=lambda i: (i.order, i.name))
+    instruments.sort(key=lambda i: (i.order, i.name))
+    if grooves:
+        pages = [Workflow(slug=g.slug, title=g.name, markdown=g.page()) for g in grooves.values()]
+        instruments.append(
+            Instrument(slug="grooves", name="Drum grooves", maker="", order=10_000,
+                       workflows=sorted(pages, key=lambda w: w.title), kind="groove")
+        )
+    return instruments
 
 
 def group_by_kind(catalog: list[Instrument]) -> list[tuple[str | None, list[Instrument]]]:
@@ -83,8 +103,8 @@ def default_root() -> Path:
     return Path(__file__).resolve().parents[2] / "instruments"
 
 
-def _load_workflow(path: Path) -> Workflow:
-    markdown = path.read_text(encoding="utf-8")
+def _load_workflow(path: Path, grooves) -> Workflow:
+    markdown = expand(path.read_text(encoding="utf-8"), grooves)
     heading = re.search(r"^# (.+)$", markdown, re.MULTILINE)
     if heading:
         title = heading.group(1).strip()

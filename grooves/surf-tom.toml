@@ -1,0 +1,8 @@
+name = "Surf tom pattern"
+bpm = "160"
+notes = "Two bars of steady 16th notes on the floor tom, in the style of 1960s instrumental surf. Bar 1 accents every beat; bar 2 accents beat 1 and the \"and\" of beats 2, 3 and 4. The last accent is optional. The kick can add four on the floor underneath."
+source = "The Drummer's Bible, 2nd ed., Surf chapter, p. 166"
+
+[lanes]
+tom  = "XxxxXxxxXxxxXxxx XxxxxxXxxxXxxxXx"
+kick = "x...x...x...x... x...x...x...x..."

@@ -24,3 +24,22 @@ async def test_tree_lists_instruments_and_shows_workflow():
         await pilot.press("down")
         await pilot.pause()
         assert "Make a 4-bar ska song" in doc.source
+
+
+async def test_g_looks_up_a_genre_and_its_links_open_workflows():
+    app = WorkflowsApp(INSTRUMENTS)
+    async with app.run_test() as pilot:
+        await pilot.press("g")
+        await pilot.pause()
+        await pilot.press(*"2 tone")
+        await pilot.pause()
+        await pilot.press("enter")
+        await pilot.pause()
+
+        doc = app.query_one("#doc", Markdown)
+        assert doc.source.startswith("# Ska")
+        assert "Make a 4-bar ska song" in doc.source
+
+        doc.post_message(Markdown.LinkClicked(doc, "wf:digitakt/02-ska-4-bar"))
+        await pilot.pause()
+        assert "Each Digitakt step" in doc.source

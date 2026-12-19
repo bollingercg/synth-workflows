@@ -58,3 +58,21 @@ def test_site_offers_every_theme_with_sound_system_default(tmp_path):
     assert '"sound-system"' in page  # default applied before first paint
     css = (out / "style.css").read_text()
     assert '[data-theme="oxblood"]' in css
+
+
+def test_genres_get_a_filterable_list_and_pages_without_book_pages(tmp_path):
+    src = tmp_path / "instruments"
+    write(src / "box" / "instrument.toml", 'name = "Box"\n')
+    write(src / "box" / "02-ska-4-bar.md", "# Make a ska song\n")
+    write(tmp_path / "genres.toml", '[[genre]]\nname = "Ska"\naliases = ["2 Tone"]\nworkflows = "ska"\nbook = ["Ska"]\n')
+
+    out = build(src, tmp_path / "site")
+
+    index = (out / "index.html").read_text()
+    assert 'id="genre-filter"' in index
+    assert 'href="genres/ska.html"' in index
+    assert 'data-names="ska|2 tone"' in index
+    page = (out / "genres" / "ska.html").read_text()
+    assert 'href="../box/02-ska-4-bar.html"' in page
+    assert "p. " not in page  # the book's index never reaches the public site
+    assert '"genres/ska.html"' in (out / "sw.js").read_text()

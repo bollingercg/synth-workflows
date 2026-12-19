@@ -5,11 +5,14 @@ from __future__ import annotations
 from pathlib import Path
 
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, VerticalScroll
+from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.screen import ModalScreen
 from textual.theme import Theme as TextualTheme
-from textual.widgets import Footer, Header, Markdown, Tree
+from textual.widgets import Footer, Header, Input, Markdown, OptionList, Tree
+from textual.widgets.option_list import Option
 
 from synth_workflows.catalog import Instrument, Workflow, group_by_kind, load_catalog
+from synth_workflows.genres import Match, load_genre_index, search
 from synth_workflows.themes import load_themes, save_theme, saved_theme, to_textual
 
 
@@ -22,11 +25,12 @@ class WorkflowsApp(App):
     WorkflowsApp.-boxy #page { border: heavy $primary; }
     WorkflowsApp.-boxy Header { background: $primary; text-style: bold; }
     """
-    BINDINGS = [("t", "next_theme", "Theme"), ("q", "quit", "Quit")]
+    BINDINGS = [("g", "genres", "Genres"), ("t", "next_theme", "Theme"), ("q", "quit", "Quit")]
 
     def __init__(self, root: Path) -> None:
         super().__init__()
         self.catalog: list[Instrument] = load_catalog(root)
+        self.genres: list[Match] = load_genre_index(root, self.catalog)
         self._themes = load_themes()
         for theme in self._themes:
             self.register_theme(to_textual(theme))
@@ -40,7 +44,7 @@ class WorkflowsApp(App):
         with Horizontal():
             yield self._build_tree()
             with VerticalScroll(id="page"):
-                yield Markdown(self._welcome(), id="doc")
+                yield Markdown(self._welcome(), id="doc", open_links=False)
         yield Footer()
 
     def _build_tree(self) -> Tree[Workflow | None]:
@@ -80,6 +84,24 @@ class WorkflowsApp(App):
         self.query_one("#doc", Markdown).update(workflow.markdown)
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
 
+    def action_genres(self) -> None:
+        self.push_screen(GenreSearch(self.genres), self._show_genre)
+
+    def _show_genre(self, match: Match | None) -> None:
+        if match is None:
+            return
+        self.query_one("#doc", Markdown).update(match.markdown(lambda i, w: f"wf:{i}/{w}"))
+        self.query_one("#page", VerticalScroll).scroll_home(animate=False)
+
+    def on_markdown_link_clicked(self, event: Markdown.LinkClicked) -> None:
+        """Genre pages link to workflows as ``wf:<instrument>/<workflow>``."""
+        if not event.href.startswith("wf:"):
+            return
+        instrument, _, slug = event.href[3:].partition("/")
+        for item in self.catalog:
+            if item.slug == instrument:
+                self._show(next((w for w in item.workflows if w.slug == slug), None))
+
     def action_next_theme(self) -> None:
         slugs = [t.slug for t in self._themes]
         self.theme = slugs[(slugs.index(self.theme) + 1) % len(slugs)]
@@ -91,6 +113,59 @@ class WorkflowsApp(App):
     def _apply_boxy(self, slug: str) -> None:
         boxy = next((t.boxy for t in self._themes if t.slug == slug), False)
         self.set_class(boxy, "-boxy")
+
+
+class GenreSearch(ModalScreen[Match | None]):
+    """Type to filter genres; Enter opens the highlighted one, Esc closes."""
+
+    CSS = """
+    GenreSearch { align: center middle; }
+    GenreSearch > Vertical { width: 72; height: 24; border: heavy $primary; background: $surface; }
+    GenreSearch OptionList { height: 1fr; }
+    """
+    BINDINGS = [("escape", "dismiss(None)", "Close")]
+
+    def __init__(self, index: list[Match]) -> None:
+        super().__init__()
+        self.index = index
+        self.shown: list[Match] = []
+
+    def compose(self) -> ComposeResult:
+        with Vertical():
+            yield Input(placeholder="Search genres, e.g. ska, 9/8, zydeco")
+            yield OptionList()
+
+    def on_mount(self) -> None:
+        self._fill("")
+        self.query_one(Input).focus()
+
+    def on_input_changed(self, event: Input.Changed) -> None:
+        self._fill(event.value)
+
+    def on_input_submitted(self, event: Input.Submitted) -> None:
+        options = self.query_one(OptionList)
+        if self.shown:
+            self.dismiss(self.shown[options.highlighted or 0])
+
+    def on_key(self, event) -> None:
+        if event.key in ("down", "up") and self.query_one(Input).has_focus:
+            options = self.query_one(OptionList)
+            step = 1 if event.key == "down" else -1
+            options.highlighted = max(0, min(len(self.shown) - 1, (options.highlighted or 0) + step))
+            event.stop()
+
+    def on_option_list_option_selected(self, event: OptionList.OptionSelected) -> None:
+        self.dismiss(self.shown[event.option_index])
+
+    def _fill(self, query: str) -> None:
+        self.shown = search(self.index, query)
+        options = self.query_one(OptionList)
+        options.clear_options()
+        options.add_options(
+            Option(f"{m.name}  [dim]{m.summary}[/]") for m in self.shown
+        )
+        if self.shown:
+            options.highlighted = 0
 
 
 def _walk(node):

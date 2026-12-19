@@ -16,6 +16,7 @@ from markdown_it import MarkdownIt
 from weasyprint import HTML
 
 from synth_workflows.catalog import group_by_kind, load_catalog
+from synth_workflows.genres import load_genre_index
 from synth_workflows.themes import DEFAULT_THEME, Theme, load_themes
 
 # Paper Pro screen: 1620 x 2160 px at 229 ppi.
@@ -33,7 +34,10 @@ def build_pdf(instruments_root: Path, out: Path, theme: str = DEFAULT_THEME) -> 
 
 def _document(root: Path, theme: Theme) -> str:
     catalog = load_catalog(root)
+    genres = load_genre_index(root, catalog, with_book=False)
     contents, sections = [], []
+    if genres:
+        contents.append('<p class="kind"><a href="#genres">Genre index</a></p>')
     ordered = []
     for label, instruments in group_by_kind(catalog):
         if label:
@@ -59,8 +63,26 @@ def _document(root: Path, theme: Theme) -> str:
 <div class="lines"></div>
 <a class="back" href="#contents">‹ Contents</a>
 <section id="contents"><h1>Synth Workflows</h1>{''.join(contents)}</section>
+{_genre_index(genres)}
 {''.join(sections)}
 </body></html>"""
+
+
+def _genre_index(genres) -> str:
+    """One section listing each genre's grooves and workflows, all linked."""
+    if not genres:
+        return ""
+    rows = []
+    for g in genres:
+        grooves = [f'<a href="#grooves--{quote(s)}">{html.escape(t)}</a>' for s, t in g.grooves]
+        devices = [
+            f'<a href="#{w.instrument_slug}--{w.slug}">{html.escape(w.instrument)}</a>'
+            for w in g.workflows
+        ]
+        lines = [f"<b>Grooves:</b> {' · '.join(grooves)}"] if grooves else []
+        lines += [f"<b>Workflows:</b> {' · '.join(devices)}"] if devices else []
+        rows.append(f"<h2>{html.escape(g.name)}</h2><p>{'<br>'.join(lines)}</p>")
+    return f'<section id="genres"><h1>Genre index</h1>{"".join(rows)}</section>'
 
 
 def _contents_entry(instrument) -> str:
@@ -97,6 +119,11 @@ a {{ color: #000; }}
 #contents h2 {{ bookmark-level: none; font-size: 14pt; margin: .9em 0 .2em; }}
 #contents .kind {{ font: bold 9pt sans-serif; letter-spacing: .12em; text-transform: uppercase;
                    margin: 1.6em 0 0; color: #444; }}
+#genres {{ page-break-before: always; }}
+#genres h1 {{ bookmark-level: 1; font-size: 20pt; }}
+#genres h2 {{ bookmark-level: none; font-size: 13pt; margin: .8em 0 .2em; }}
+#genres p {{ font-size: 11pt; line-height: 1.6; }}
+#genres a, #contents .kind a {{ text-decoration: none; color: inherit; }}
 #contents ul {{ list-style: none; padding: 0; }}
 #contents li {{ margin: .25em 0; font-size: 12.5pt; }}
 #contents li a {{ text-decoration: none; display: block; padding: .15em 0; }}

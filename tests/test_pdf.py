@@ -25,7 +25,8 @@ def test_pdf_has_contents_links_bookmarks_and_paper_pro_pages(tmp_path):
     links = [a.get_object() for page in reader.pages for a in page.get("/Annots", [])]
     dests = {str(a["/Dest"]) for a in links if "/Dest" in a}
     expected = {f"{i.slug}--{w.slug}" for i in load_catalog(default_root()) for w in i.workflows}
-    assert {d for d in dests if d != "contents"} == expected
+    assert {d for d in dests if d not in ("contents", "genres")} == expected
+    assert "genres" in dests  # contents links to the genre index
     assert not any("/URI" in a.get("/A", {}) for a in links)
 
     titles = list(outline_titles(reader.outline))

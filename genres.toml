@@ -1,0 +1,38 @@
+# Genres this app has content for. Each entry links grooves (by file name in
+# grooves/) and workflows (by a word in the workflow's file name, matched on
+# every device). `book` names the style's entry in The Drummer's Bible's Quick
+# Reference; page numbers come from your own copy of the PDF, never this file.
+
+[[genre]]
+name = "Ska"
+aliases = ["2 Tone", "Two-Tone"]
+grooves = ["ska"]
+workflows = "ska"
+book = ["Ska"]
+
+[[genre]]
+name = "Mersey Beat"
+aliases = ["Merseybeat", "Beat music", "British Invasion"]
+grooves = ["merseybeat"]
+workflows = "merseybeat"
+book = ["Mersey Beat"]
+
+[[genre]]
+name = "Surf"
+aliases = ["Surf rock", "Wipeout"]
+grooves = ["merseybeat", "surf-tom", "standard-rock"]
+workflows = "surf"
+book = ["Surf"]
+
+[[genre]]
+name = "Karsilama"
+aliases = ["9/8", "Aqsaaq", "Odd time", "Middle Eastern", "Turkish"]
+grooves = ["karsilama", "karsilama-variation"]
+workflows = "karsilama"
+book = ["Middle Eastern (Traditional)", "Odd Time Beats"]
+
+[[genre]]
+name = "Rock"
+aliases = ["Standard rock", "Backbeat"]
+grooves = ["standard-rock"]
+book = ["Rock (Standard Rock Beat)"]

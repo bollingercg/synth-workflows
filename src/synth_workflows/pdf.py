@@ -17,6 +17,7 @@ from weasyprint import HTML
 
 from synth_workflows.catalog import group_by_kind, load_catalog
 from synth_workflows.genres import load_genre_index
+from synth_workflows.glossary import glossary_html, link_terms, load_glossary
 from synth_workflows.themes import DEFAULT_THEME, Theme, load_themes
 
 # Paper Pro screen: 1620 x 2160 px at 229 ppi.
@@ -35,9 +36,12 @@ def build_pdf(instruments_root: Path, out: Path, theme: str = DEFAULT_THEME) -> 
 def _document(root: Path, theme: Theme) -> str:
     catalog = load_catalog(root)
     genres = load_genre_index(root, catalog, with_book=False)
+    terms = load_glossary(root.parent / "GLOSSARY.md")
     contents, sections = [], []
     if genres:
         contents.append('<p class="kind"><a href="#genres">Genre index</a></p>')
+    if terms:
+        contents.append('<p class="kind"><a href="#glossary">Glossary</a></p>')
     ordered = []
     for label, instruments in group_by_kind(catalog):
         if label:
@@ -54,8 +58,12 @@ def _document(root: Path, theme: Theme) -> str:
                 f'<p class="{label_class}" data-name="{html.escape(instrument.name)}">'
                 f"{html.escape(instrument.name)} "
                 f'<span class="maker">{html.escape(instrument.maker)}</span></p>'
-                f"{_md.render(workflow.markdown)}</section>"
+                f"{_md.render(link_terms(workflow.markdown, terms, lambda t: f'#term-{t}'))}</section>"
             )
+    if terms:
+        sections.append(
+            f'<section id="glossary"><h1>Glossary</h1>{glossary_html(terms, "term-")}</section>'
+        )
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Synth Workflows</title>
 <style>{_css(theme)}</style></head>
@@ -119,7 +127,13 @@ a {{ color: #000; }}
 #contents h2 {{ bookmark-level: none; font-size: 14pt; margin: .9em 0 .2em; }}
 #contents .kind {{ font: bold 9pt sans-serif; letter-spacing: .12em; text-transform: uppercase;
                    margin: 1.6em 0 0; color: #444; }}
-#genres {{ page-break-before: always; }}
+#genres, #glossary {{ page-break-before: always; }}
+#glossary h1 {{ bookmark-level: 1; font-size: 20pt; }}
+#glossary h2 {{ bookmark-level: none; font-size: 13pt; margin: .9em 0 .2em; border-bottom: 1px solid #000; }}
+#glossary dt {{ font-weight: bold; margin-top: .5em; break-after: avoid; }}
+#glossary dd {{ margin: 0 0 0 1em; font-size: 11pt; break-inside: avoid; }}
+#glossary .avoid {{ font-style: italic; color: #555; }}
+.workflow a[href^="#term-"] {{ color: inherit; text-decoration: underline dotted; }}
 #genres h1 {{ bookmark-level: 1; font-size: 20pt; }}
 #genres h2 {{ bookmark-level: none; font-size: 13pt; margin: .8em 0 .2em; }}
 #genres p {{ font-size: 11pt; line-height: 1.6; }}

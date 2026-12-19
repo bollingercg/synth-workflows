@@ -117,3 +117,24 @@ def _link_first(line: str, pattern: re.Pattern[str], url: str) -> str | None:
         if protected:
             pos = protected.end()
     return None
+
+
+def glossary_html(terms: list[Term], id_prefix: str = "") -> str:
+    """The glossary as grouped definition lists, one anchor per term."""
+    from html import escape
+
+    out, group = [], None
+    for term in terms:
+        if term.group != group:
+            if group is not None:
+                out.append("</dl>")
+            group = term.group
+            out.append(f"<h2>{escape(group)}</h2><dl>")
+        avoid = f' <span class="avoid">Avoid: {escape(term.avoid)}</span>' if term.avoid else ""
+        out.append(
+            f'<dt id="{id_prefix}{term.slug}">{escape(term.name)}</dt>'
+            f"<dd>{escape(term.definition)}{avoid}</dd>"
+        )
+    if group is not None:
+        out.append("</dl>")
+    return "".join(out)

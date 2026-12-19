@@ -88,7 +88,7 @@ BOXY_CSS = """\
 [data-boxy="true"] body { letter-spacing: .01em; }
 [data-boxy="true"] h1, [data-boxy="true"] h2 { text-transform: uppercase; letter-spacing: .06em; }
 [data-boxy="true"] h2 { border: 3px solid var(--primary); border-width: 0 0 3px 12px; padding-left: .5rem; }
-[data-boxy="true"] .instrument li a, [data-boxy="true"] blockquote, [data-boxy="true"] select {
+[data-boxy="true"] .device li a, [data-boxy="true"] blockquote, [data-boxy="true"] select {
   border-radius: 0; border: 3px solid var(--primary); }
 [data-boxy="true"] th, [data-boxy="true"] td { border: 2px solid var(--primary); }
 """

@@ -20,7 +20,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .catalog import Instrument
+from .catalog import Device
 
 BOOK = "The Drummer's Bible"
 _ENTRY = re.compile(r"([A-Z][^.\n]*?[A-Za-z)])\s*(?:\.\s*){3,}(\d+)")
@@ -37,8 +37,8 @@ class Genre:
 
 @dataclass(frozen=True)
 class WorkflowLink:
-    instrument_slug: str
-    instrument: str
+    device_slug: str
+    device: str
     slug: str
     title: str
 
@@ -74,7 +74,7 @@ class Match:
         return " · ".join(parts)
 
     def markdown(self, link: Callable[[str, str], str]) -> str:
-        """A page for this genre; ``link(instrument_slug, workflow_slug)`` makes each href."""
+        """A page for this genre; ``link(device_slug, workflow_slug)`` makes each href."""
         lines = [f"# {self.name}", ""]
         if self.aliases:
             lines += [f"Also known as: {', '.join(self.aliases)}.", ""]
@@ -87,7 +87,7 @@ class Match:
         if self.workflows:
             lines += ["## Workflows", ""]
             lines += [
-                f"- {w.instrument}: [{w.title}]({link(w.instrument_slug, w.slug)})"
+                f"- {w.device}: [{w.title}]({link(w.device_slug, w.slug)})"
                 for w in self.workflows
             ]
             lines.append("")
@@ -135,7 +135,7 @@ def book_index(pdf: Path) -> dict[str, int]:
 
 
 def build_index(
-    genres: list[Genre], catalog: list[Instrument], book: dict[str, int]
+    genres: list[Genre], catalog: list[Device], book: dict[str, int]
 ) -> list[Match]:
     """Covered genres first, in file order; then book styles the app lacks, A–Z."""
     groove_titles = {
@@ -172,7 +172,7 @@ def search(index: list[Match], query: str) -> list[Match]:
     return [m for m in index if any(word.search(n) for n in (m.name, *m.aliases))]
 
 
-def _workflows(catalog: list[Instrument], key: str) -> list[WorkflowLink]:
+def _workflows(catalog: list[Device], key: str) -> list[WorkflowLink]:
     if not key:
         return []
     return [
@@ -185,11 +185,11 @@ def _workflows(catalog: list[Instrument], key: str) -> list[WorkflowLink]:
 
 
 def load_genre_index(
-    instruments_root: Path, catalog: list[Instrument], with_book: bool = True
+    devices_root: Path, catalog: list[Device], with_book: bool = True
 ) -> list[Match]:
     """The lookup for an instruments folder: ``genres.toml`` next to it, plus
     the book's index from ``manuals/`` when ``with_book`` and the PDF exists.
     Public builds (site, PDF) pass ``with_book=False``."""
-    base = instruments_root.parent
+    base = devices_root.parent
     book = book_index(base / "manuals" / "drummers-bible-excerpt.pdf") if with_book else {}
     return build_index(load_genres(base / "genres.toml"), catalog, book)

@@ -13,6 +13,7 @@ from textual.widgets.option_list import Option
 
 from synth_workflows.catalog import Device, Workflow, group_by_kind, load_catalog
 from synth_workflows.genres import Match, load_genre_index, search
+from synth_workflows.glossary import Term, glossary_markdown, link_terms, load_glossary
 from synth_workflows.themes import load_themes, save_theme, saved_theme, to_textual
 
 
@@ -31,6 +32,8 @@ class WorkflowsApp(App):
         super().__init__()
         self.catalog: list[Device] = load_catalog(root)
         self.genres: list[Match] = load_genre_index(root, self.catalog)
+        self.terms: list[Term] = load_glossary(root.parent / "GLOSSARY.md")
+        self.glossary = Workflow("glossary", "Glossary", glossary_markdown(self.terms))
         self._themes = load_themes()
         for theme in self._themes:
             self.register_theme(to_textual(theme))
@@ -56,6 +59,8 @@ class WorkflowsApp(App):
                 branch = parent.add(f"{device.name} [dim]{device.maker}[/]", expand=True)
                 for workflow in device.workflows:
                     branch.add_leaf(workflow.title, data=workflow)
+        if self.terms:
+            tree.root.add_leaf("[b]Glossary[/]", data=self.glossary)
         return tree
 
     def _welcome(self) -> str:
@@ -81,7 +86,13 @@ class WorkflowsApp(App):
     def _show(self, workflow: Workflow | None) -> None:
         if workflow is None:
             return
-        self.query_one("#doc", Markdown).update(workflow.markdown)
+        text = workflow.markdown
+        if workflow is not self.glossary:
+            text = link_terms(text, self.terms, lambda slug: f"term:{slug}")
+        self._page(text)
+
+    def _page(self, text: str) -> None:
+        self.query_one("#doc", Markdown).update(text)
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
 
     def action_genres(self) -> None:
@@ -90,11 +101,19 @@ class WorkflowsApp(App):
     def _show_genre(self, match: Match | None) -> None:
         if match is None:
             return
-        self.query_one("#doc", Markdown).update(match.markdown(lambda i, w: f"wf:{i}/{w}"))
-        self.query_one("#page", VerticalScroll).scroll_home(animate=False)
+        self._page(match.markdown(lambda i, w: f"wf:{i}/{w}"))
 
     def on_markdown_link_clicked(self, event: Markdown.LinkClicked) -> None:
-        """Genre pages link to workflows as ``wf:<device>/<workflow>``."""
+        """Links between pages: ``wf:<device>/<workflow>`` from genre pages,
+        ``term:<slug>`` from glossary terms, ``glossary:`` back to the glossary."""
+        if event.href == "glossary:":
+            self._show(self.glossary)
+            return
+        if event.href.startswith("term:"):
+            term = next((t for t in self.terms if t.slug == event.href[5:]), None)
+            if term:
+                self._page(term.markdown(back="glossary:"))
+            return
         if not event.href.startswith("wf:"):
             return
         device_slug, _, slug = event.href[3:].partition("/")

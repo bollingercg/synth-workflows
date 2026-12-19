@@ -12,7 +12,7 @@ async def test_tree_lists_devices_and_shows_workflow():
     async with app.run_test() as pilot:
         tree = app.query_one(Tree)
         groups = [str(node.label) for node in tree.root.children]
-        assert groups == ["Instruments", "MIDI controllers", "Software", "Grooves"]
+        assert groups == ["Instruments", "MIDI controllers", "Software", "Grooves", "Glossary"]
         names = [str(node.label) for node in tree.root.children[0].children]
         assert names[0].startswith("EP-40 Riddim")
         assert names[1].startswith("Digitakt")
@@ -43,3 +43,22 @@ async def test_g_looks_up_a_genre_and_its_links_open_workflows():
         doc.post_message(Markdown.LinkClicked(doc, "wf:digitakt/02-ska-4-bar"))
         await pilot.pause()
         assert "Each Digitakt step" in doc.source
+
+
+async def test_terms_link_to_their_definitions_and_the_glossary():
+    app = WorkflowsApp(INSTRUMENTS)
+    async with app.run_test() as pilot:
+        await pilot.pause()
+        await pilot.press("down")  # EP-40 ska song
+        await pilot.pause()
+        doc = app.query_one("#doc", Markdown)
+        assert "](term:skank)" in doc.source
+
+        doc.post_message(Markdown.LinkClicked(doc, "term:skank"))
+        await pilot.pause()
+        assert doc.source.startswith("# Skank")
+
+        doc.post_message(Markdown.LinkClicked(doc, "glossary:"))
+        await pilot.pause()
+        assert doc.source.startswith("# Glossary")
+        assert "**Trig**:" in doc.source

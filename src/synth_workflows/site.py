@@ -17,11 +17,13 @@ from markdown_it import MarkdownIt
 
 from synth_workflows.catalog import Device, group_by_kind, load_catalog
 from synth_workflows.genres import Match, load_genre_index
+from synth_workflows.glossary import glossary_html, link_terms, load_glossary
 from synth_workflows.themes import DEFAULT_THEME, load_themes, theme_css
 
 _md = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 STYLE = """\
+.glossary dt { font-weight: bold; margin-top: .9rem; scroll-margin-top: 1rem; } .glossary dd { margin: .2rem 0 0 0; } .glossary .avoid { display: block; opacity: .7; font-style: italic; font-size: .92em; } .glossary dt:target, .glossary dt:target + dd { background: color-mix(in srgb, currentColor 10%, transparent); }
 #genre-filter { width: 100%; box-sizing: border-box; font-size: 1.1rem; padding: .6rem .8rem; margin: .4rem 0 .8rem; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; }
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); }
@@ -96,8 +98,14 @@ def build(devices_root: Path, out: Path) -> Path:
     out.mkdir(parents=True)
 
     genres = load_genre_index(devices_root, catalog, with_book=False)
+    terms = load_glossary(devices_root.parent / "GLOSSARY.md")
     pages = ["./", "index.html"]
-    (out / "index.html").write_text(_index(catalog, genres), encoding="utf-8")
+    (out / "index.html").write_text(_index(catalog, genres, bool(terms)), encoding="utf-8")
+    if terms:
+        back = '<nav class="back"><a href="index.html">‹ All workflows</a></nav>'
+        body = f'<h1>Glossary</h1><div class="glossary">{glossary_html(terms)}</div>'
+        (out / "glossary.html").write_text(_page("Glossary", back + body, prefix=""), encoding="utf-8")
+        pages.append("glossary.html")
     if genres:
         (out / "genres").mkdir()
     for genre in genres:
@@ -110,7 +118,7 @@ def build(devices_root: Path, out: Path) -> Path:
         (out / device.slug).mkdir()
         for workflow in device.workflows:
             rel = f"{device.slug}/{workflow.slug}.html"
-            body = _md.render(workflow.markdown)
+            body = _md.render(link_terms(workflow.markdown, terms, lambda t: f"../glossary.html#{t}"))
             title = f"{workflow.title} · {device.name}"
             back = f'<nav class="back"><a href="../index.html">‹ All workflows</a> · {html.escape(device.name)}</nav>'
             (out / rel).write_text(_page(title, back + body, prefix="../"), encoding="utf-8")
@@ -130,7 +138,7 @@ def build(devices_root: Path, out: Path) -> Path:
     return out
 
 
-def _index(catalog: list[Device], genres: list[Match]) -> str:
+def _index(catalog: list[Device], genres: list[Match], glossary: bool = False) -> str:
     options = "".join(
         f'<option value="{t.slug}">{html.escape(t.name)}</option>' for t in load_themes()
     )
@@ -146,6 +154,8 @@ def _index(catalog: list[Device], genres: list[Match]) -> str:
             parts.append(_device_card(device))
     if genres:
         parts.append(_genre_list(genres))
+    if glossary:
+        parts.append('<p class="download"><a href="glossary.html">Glossary of terms</a></p>')
     parts.append(
         '<p class="download"><a href="synth-workflows.pdf">Download the PDF for reMarkable</a></p>'
     )

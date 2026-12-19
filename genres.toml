@@ -11,8 +11,8 @@ workflows = "ska"
 book = ["Ska"]
 
 [[genre]]
-name = "Mersey Beat"
-aliases = ["Merseybeat", "Beat music", "British Invasion"]
+name = "Merseybeat"
+aliases = ["Mersey Beat", "Beat music", "British Invasion"]
 grooves = ["merseybeat"]
 workflows = "merseybeat"
 book = ["Mersey Beat"]

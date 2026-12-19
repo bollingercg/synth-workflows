@@ -76,3 +76,19 @@ def test_genres_get_a_filterable_list_and_pages_without_book_pages(tmp_path):
     assert 'href="../box/02-ska-4-bar.html"' in page
     assert "p. " not in page  # the book's index never reaches the public site
     assert '"genres/ska.html"' in (out / "sw.js").read_text()
+
+
+def test_glossary_page_and_term_links(tmp_path):
+    src = tmp_path / "instruments"
+    write(src / "box" / "instrument.toml", 'name = "Box"\n')
+    write(src / "box" / "01-start.md", "# Start\n\nPlace a trig, then another trig.\n")
+    write(tmp_path / "GLOSSARY.md", "# Demo\n\n## Sequencers\n\n**Trig**:\nA step that holds a note.\n_Avoid_: hit\n")
+
+    out = build(src, tmp_path / "site")
+
+    page = (out / "box" / "01-start.html").read_text()
+    assert page.count('href="../glossary.html#trig"') == 1
+    glossary = (out / "glossary.html").read_text()
+    assert 'id="trig"' in glossary and "A step that holds a note." in glossary and "hit" in glossary
+    assert 'href="glossary.html"' in (out / "index.html").read_text()
+    assert '"glossary.html"' in (out / "sw.js").read_text()

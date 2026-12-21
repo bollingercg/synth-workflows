@@ -1,0 +1,14 @@
+name = "ROLI Piano to the minilogue, through the computer"
+
+# aconnect links the two USB ports on the computer.
+[[connection]]
+from = "roli-piano"
+to = "Computer"
+cable = "usb"
+flows = ["notes"]
+
+[[connection]]
+from = "Computer"
+to = "minilogue"
+cable = "usb"
+flows = ["notes"]

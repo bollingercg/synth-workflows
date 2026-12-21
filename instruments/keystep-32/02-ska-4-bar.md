@@ -11,6 +11,10 @@ The KeyStep plays the **walking bass** from the 4-bar, 140 BPM ska loop on the o
 
 ## 1. Connect the synth
 
+```routing
+keystep-32-to-monologue
+```
+
 1. Run a MIDI cable from the KeyStep's **MIDI Out** to the synth's **MIDI In**.
 2. Set the KeyStep's MIDI channel to match the synth. Hold **[Shift]** and press the key marked with the channel number, for example **1**.
 
@@ -41,6 +45,10 @@ Hold **[Shift]**, press **[Oct −]** to enter **Transpose** mode, and press a n
 ## Optional: lock the drums to it
 
 With the sync switches on Internal, the KeyStep is the **master clock**. It sends MIDI clock on MIDI Out and USB, and a clock pulse on Sync Out. A drum machine set to follow external clock stays in time with the bass.
+
+```routing
+keystep-32-master-clock
+```
 
 ---
 

@@ -1,0 +1,24 @@
+name = "KeyStep 32 as master clock"
+
+# With the sync switches on Internal the KeyStep leads: MIDI clock on
+# MIDI Out and USB, and an analog clock pulse on Sync Out.
+[[connection]]
+from = "keystep-32"
+to = "monologue"
+cable = "din"
+channel = 1
+flows = ["notes", "clock"]
+
+[[connection]]
+from = "keystep-32"
+to = "Computer"
+cable = "usb"
+flows = ["clock"]
+
+[[connection]]
+from = "keystep-32"
+from_port = "Sync Out"
+to = "Drum machine"
+to_port = "Sync In"
+cable = "cv"
+flows = ["clock"]

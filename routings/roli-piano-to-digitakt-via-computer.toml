@@ -1,0 +1,14 @@
+name = "ROLI Piano to the Digitakt, through the computer"
+
+# aconnect links the two USB ports on the computer.
+[[connection]]
+from = "roli-piano"
+to = "Computer"
+cable = "usb"
+flows = ["notes"]
+
+[[connection]]
+from = "Computer"
+to = "digitakt"
+cable = "usb"
+flows = ["notes"]

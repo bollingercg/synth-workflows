@@ -1,0 +1,26 @@
+name = "DIN rig audio: everything through the Octatrack"
+
+# The audio side of the DIN rig (see the DIN rig routing for MIDI). The
+# Digitakt's and Digitone's main outputs go into the Octatrack MKII's
+# audio inputs, and the Octatrack mixes them with its own tracks. Its
+# MIXER menu (AB DIR, CD DIR) or Thru machines set how they're heard.
+#
+# Which input pair (A/B or C/D) each device uses, and where the
+# Octatrack's main outputs go, aren't recorded yet. Add them as ports and
+# a final connection here.
+
+[[connection]]
+from = "digitakt"
+from_port = "Main out"
+to = "octatrack-mk2"
+to_port = "Inputs"
+cable = "audio"
+flows = ["audio"]
+
+[[connection]]
+from = "digitone"
+from_port = "Main out"
+to = "octatrack-mk2"
+to_port = "Inputs"
+cable = "audio"
+flows = ["audio"]

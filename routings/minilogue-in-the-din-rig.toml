@@ -1,0 +1,25 @@
+name = "minilogue in the DIN rig (theoretical)"
+
+# Not part of the current rig: a sketch of how the minilogue would join it.
+# One more splitter output feeds the minilogue's MIDI IN. An Octatrack MIDI
+# track set to channel 12 plays the minilogue, which listens on 12, while
+# clock and start/stop keep its sequencer and arpeggiator in time.
+#
+# Channel 12 avoids the Octatrack's own channels: its audio tracks use 1-8
+# for TRIG CHANNEL, and its AUTO CHANNEL is most likely 11. The other
+# devices on the splitter ignore channel 12 unless set to it.
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "minilogue"
+cable = "din"
+channel = 12
+flows = ["notes", "clock", "transport"]

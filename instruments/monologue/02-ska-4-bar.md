@@ -58,6 +58,27 @@ Starting from the init sound:
 2. Press button **[16]**: the last C slides into the first C of the next loop.
 3. Set the slide length in **PROGRAM EDIT → [5]** (PORTAMENTO) → **Slide Time**.
 
+## Optional: let the Octatrack play it (theoretical)
+
+The monologue isn't in the current rig. This is how it would join the DIN rig: the Octatrack plays the bassline from a MIDI track and keeps the tempo.
+
+```routing
+monologue-in-the-din-rig
+```
+
+1. Connect a spare splitter output to the monologue's **MIDI IN** with a 5-pin DIN cable.
+2. On the monologue, press **EDIT MODE** until the display shows **GLOBAL EDIT**, then press **button 6** (GLOBAL 4) and set:
+   - **MIDI Ch:** **13**.
+   - **Clock Source:** **Auto (MIDI)**, so it follows the Octatrack's clock whenever one arrives.
+   - **En Rx Transport:** **On**, so start and stop follow the Octatrack.
+   - **MIDI Route:** **USB+MIDI**, so the DIN port is used.
+
+   GLOBAL EDIT settings save themselves when you change page.
+3. On the Octatrack, give a free MIDI track channel **13**: press **[MIDI]**, then **[TRACK 3]**, double-press **[SRC]** for NOTE SETUP, set **CHAN** to **13** and press **[YES]**. Program the C–F–G–C bassline on that track.
+4. Press **[PLAY]** on the Octatrack.
+
+> **Check:** channel 13 is chosen to stay clear of the Octatrack's audio track channels (1–8), its AUTO CHANNEL and the theoretical minilogue on 12. Any free channel works if the two ends match.
+
 ---
 
-*Source: Korg monologue Owner's Manual (E3). "Playing the Sequencer", "Basic Parameter Editing", "Sequencer" (step recording and step edit) and "SEQ EDIT mode".*
+*Source: Korg monologue Owner's Manual (E3). "Playing the Sequencer", "Basic Parameter Editing", "Sequencer" (step recording and step edit), "SEQ EDIT mode", "How to enter the Edit mode" and "GLOBAL EDIT mode" (GLOBAL 4). Octatrack MKII User Manual, sections 8.7.2, 8.7.3, 15.1 and 15.4.2.*

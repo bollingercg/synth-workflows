@@ -157,6 +157,9 @@ th {{ background: #eee; }}
 blockquote {{ border-left: 3pt solid #000; margin: .8em 0; padding: .2em .8em; background: #f4f4f4; }}
 li {{ margin: .25em 0; }}
 tr, blockquote, li {{ break-inside: avoid; }}
+/* Groove grids and routing trees: small enough for ~85 columns, and wrapped
+   rather than cut off at the page edge if a line is longer still. */
+pre {{ font-size: 9.5pt; white-space: pre-wrap; break-inside: avoid; }}
 """
 
 

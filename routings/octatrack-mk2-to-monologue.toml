@@ -1,0 +1,11 @@
+name = "Octatrack MKII to the monologue"
+
+# The Octatrack leads: it sends notes, MIDI clock and start/stop from
+# MIDI OUT. Its USB port only transfers files (USB DISK MODE), so MIDI goes
+# over a DIN cable.
+[[connection]]
+from = "octatrack-mk2"
+to = "monologue"
+cable = "din"
+channel = 1
+flows = ["notes", "clock", "transport"]

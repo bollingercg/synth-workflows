@@ -15,7 +15,7 @@ The Digitakt is a **class compliant** USB device: Linux sees it with no driver, 
 aconnect -l
 ```
 
-Look for the client **Elektron Digitakt** with the port **Elektron Digitakt MIDI 1**. Use those names with `aconnect`, for example `aconnect "ROLI Piano" "Elektron Digitakt"`. With USB AUDIO/MIDI, `arecord -l` also lists the Digitakt as a sound card.
+Look for the client **Elektron Digitakt** with the port **Elektron Digitakt MIDI 1**. Use those names with `aconnect`, for example `aconnect "ROLI Piano" "Elektron Digitakt"`. With USB AUDIO/MIDI it is also a sound card: see *Record its audio* below.
 
 ## 3. Let it send MIDI
 
@@ -48,6 +48,30 @@ Then play the Digitakt. Knobs and trig presses arrive on the **AUTO CHANNEL** ([
 
 > **Check:** the table comes from captures on a Digitakt over USB, not from the manual, which only lists what the Digitakt receives. All 16 track notes and two MIDI tracks' channels (A on 1, H on 2) were seen. The empty SysEx messages aren't documented: they look like a keep-alive and can be ignored.
 
+## 5. Record its audio
+
+With **USB AUDIO/MIDI** chosen in step 1, the Digitakt is also a stereo sound card at 48 kHz, in both directions.
+
+1. Check it's there:
+
+   ```bash
+   arecord -l
+   ```
+
+   Look for **card N: Digitakt [Elektron Digitakt], device 0: USB Audio** (the card number varies).
+2. In Bitwig, choose the Digitakt as the audio input, or record its PipeWire source **Elektron Digitakt Analog Stereo** (`alsa_input.usb-Elektron_Music_Machines_Elektron_Digitakt_…analog-stereo`).
+3. For a quick test without Bitwig, record while the Digitakt plays:
+
+   ```bash
+   pw-record --target alsa_input.usb-Elektron_Music_Machines_Elektron_Digitakt_000000000001-00.analog-stereo test.wav
+   ```
+
+   Press **Ctrl + C** to stop. Use `pactl list short sources` to find the exact name.
+
+**Level:** the USB audio follows the track levels or ignores them, depending on **[SETTINGS] → AUDIO ROUTING → PRE/POST FADER**. A peak around −19 dBFS from ordinary playing leaves plenty of headroom.
+
+**The other direction:** the computer can play audio *into* the Digitakt's main out. **USB TO MAIN** in the same menu sets how loud.
+
 ---
 
-*Source: Elektron Digitakt User Manual, OS 1.54. Sections 6.8, 8.4, 8.5.1, 15.5.1–15.5.3, 15.9.1 and Appendix B.4. MIDI captures with `aseqdump` over USB, December 2026.*
+*Source: Elektron Digitakt User Manual, OS 1.54. Sections 6.8, 8.4, 8.5.1, 15.5.1–15.5.3, 15.7.4, 15.7.5, 15.9.1 and Appendix B.4. MIDI captures with `aseqdump` and a test recording with `pw-record` over USB, December 2026.*

@@ -60,6 +60,25 @@ This stores the whole loop with no playing, but the skank moves to **beats 2 and
 1. In **SEQ EDIT → [2]**, set **Step Length 16** and **Step Resolution 1/4**. Now 16 steps = 4 bars.
 2. Step-record: **REST, C, REST, C · REST, F, REST, F · REST, G, REST, G · REST, C, REST, C**.
 
+## Optional: let the Octatrack play it (theoretical)
+
+The minilogue isn't in the current rig. This is how it would join the DIN rig: the Octatrack plays the chords from a MIDI track and keeps the tempo.
+
+```routing
+minilogue-in-the-din-rig
+```
+
+1. Connect a spare splitter output to the minilogue's **MIDI IN** with a 5-pin DIN cable.
+2. On the minilogue, press **EDIT MODE** until the display shows **GLOBAL EDIT**, then press **button 4**:
+   - **MIDI Ch:** **12**.
+   - **Clock Source:** **Auto (MIDI)**, so it follows the Octatrack's clock whenever one arrives.
+   - **MIDI Route:** **USB+MIDI**, so the DIN port is used.
+3. Press **button 5** and set **En Rx Transport** to **On**, so start and stop follow the Octatrack. GLOBAL EDIT settings save themselves when you change page.
+4. On the Octatrack, give a free MIDI track channel **12**: press **[MIDI]**, then **[TRACK 2]**, double-press **[SRC]** for NOTE SETUP, set **CHAN** to **12** and press **[YES]**. Program the C–F–G–C skank on that track.
+5. Press **[PLAY]** on the Octatrack.
+
+> **Check:** channel 12 is chosen to stay clear of the Octatrack's audio track channels (1–8) and AUTO CHANNEL. Any free channel works if the two ends match.
+
 ---
 
-*Source: Korg minilogue Owner's Manual (E5). "Playing the Sequencer", "Voice modes", "Sequencer" (step recording) and "SEQ EDIT mode".*
+*Source: Korg minilogue Owner's Manual (E5). "Playing the Sequencer", "Voice modes", "Sequencer" (step recording), "SEQ EDIT mode", "How to enter the Edit mode" and "GLOBAL EDIT mode" (GLOBAL 4, GLOBAL 5). Octatrack MKII User Manual, sections 8.7.2, 8.7.3, 15.1 and 15.4.2.*

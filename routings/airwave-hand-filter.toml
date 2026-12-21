@@ -1,0 +1,18 @@
+name = "Airwave and ROLI Piano into Bitwig"
+
+# The Airwave's own USB cable carries camera images, not MIDI, so it isn't
+# drawn: the airwave driver on the computer turns hand movement into CCs on
+# the virtual port Airwave Expression, and that is what Bitwig sees.
+[[connection]]
+from = "airwave"
+from_port = "Airwave Expression"
+to = "Bitwig Studio"
+cable = "virtual"
+channel = 1
+flows = ["cc"]
+
+[[connection]]
+from = "roli-piano"
+to = "Bitwig Studio"
+cable = "usb"
+flows = ["notes"]

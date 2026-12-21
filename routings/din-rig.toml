@@ -5,8 +5,10 @@ name = "DIN rig: the Octatrack leads, through an Amptone splitter"
 # DIN. An Amptone MIDI splitter copies that one stream to every device, so
 # each device plays only the channel it listens on.
 #
-# Only the devices confirmed so far are drawn; add the splitter's other
-# outputs here as they are confirmed.
+# Channels are left off until the real mapping is written down: each
+# device listens on its own channel, which matches one Octatrack MIDI
+# track. Add the splitter's other outputs, and every device's channel,
+# here.
 
 [[connection]]
 from = "octatrack-mk2"
@@ -20,7 +22,6 @@ from = "MIDI splitter"
 from_port = "Out"
 to = "digitakt"
 cable = "din"
-channel = 4
 flows = ["notes", "clock", "transport"]
 
 [[connection]]
@@ -28,5 +29,4 @@ from = "MIDI splitter"
 from_port = "Out"
 to = "digitone"
 cable = "din"
-channel = 5
 flows = ["notes", "clock", "transport"]

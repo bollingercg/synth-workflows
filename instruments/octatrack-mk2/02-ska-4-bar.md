@@ -93,8 +93,8 @@ In the DIN rig, the other machines' audio runs through the Octatrack, so one pai
 din-rig-audio
 ```
 
-1. Connect the Digitakt's main outputs (L/R) to one of the Octatrack's input pairs, and the Digitone's to the other: for example the Digitakt into **A/B** and the Digitone into **C/D**.
-2. Press **[MIX]** to open the MIXER menu. Turn up **AB DIR** and **CD DIR** with the LEVEL knob: **127** passes each pair to the main outputs at its own level, **0** mutes it.
+1. Connect the Digitakt's main outputs (L/R) to the Octatrack's inputs **A/B**, and the Digitone's to **C/D**.
+2. Press **[MIX]** to open the MIXER menu. Turn up **AB DIR** (Digitakt) and **CD DIR** (Digitone) with the LEVEL knob: **127** passes each pair to the main outputs at its own level, **0** mutes it.
 3. Use **AB GAIN** and **CD GAIN** in the same menu if one machine is too loud or too quiet.
 
 DIR audio skips the Octatrack's track effects. To put a delay or filter on the Digitakt or Digitone, play the input through a **Thru machine** on a spare track instead (manual 16.1.2).

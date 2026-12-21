@@ -5,15 +5,15 @@ name = "DIN rig audio: everything through the Octatrack"
 # audio inputs, and the Octatrack mixes them with its own tracks. Its
 # MIXER menu (AB DIR, CD DIR) or Thru machines set how they're heard.
 #
-# Which input pair (A/B or C/D) each device uses, and where the
-# Octatrack's main outputs go, aren't recorded yet. Add them as ports and
-# a final connection here.
+# The Digitakt feeds input pair A/B and the Digitone C/D. Where the
+# Octatrack's main outputs go isn't recorded yet: add it as a final
+# connection here.
 
 [[connection]]
 from = "digitakt"
 from_port = "Main out"
 to = "octatrack-mk2"
-to_port = "Inputs"
+to_port = "Inputs A/B"
 cable = "audio"
 flows = ["audio"]
 
@@ -21,6 +21,6 @@ flows = ["audio"]
 from = "digitone"
 from_port = "Main out"
 to = "octatrack-mk2"
-to_port = "Inputs"
+to_port = "Inputs C/D"
 cable = "audio"
 flows = ["audio"]

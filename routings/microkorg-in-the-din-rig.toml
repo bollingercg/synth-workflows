@@ -1,0 +1,27 @@
+name = "microKORG in the DIN rig (theoretical)"
+
+# Not part of the current rig: a sketch of how the microKORG would join it.
+# One more splitter output feeds the microKORG's MIDI IN. An Octatrack MIDI
+# track set to channel 14 plays it, and MIDI clock sets the tempo of its
+# arpeggiator (and of the LFOs and delay when their TEMPO SYNC is on).
+# Start/stop isn't shown: the microKORG manual doesn't say it responds to
+# them.
+#
+# Channel 14 avoids the Octatrack's audio track channels (1-8), its AUTO
+# CHANNEL (most likely 11) and the theoretical minilogue (12) and
+# monologue (13).
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["notes", "clock"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "microkorg"
+cable = "din"
+channel = 14
+flows = ["notes", "clock"]

@@ -1,0 +1,49 @@
+name = "DIN rig audio: everything through the Octatrack"
+
+# The audio side of the DIN rig (see the DIN rig routing for MIDI). The
+# Digitakt's and Digitone's main outputs go into the Octatrack MKII's
+# audio inputs, and the Octatrack mixes them with its own tracks. Its
+# MIXER menu (AB DIR, CD DIR) or Thru machines set how they're heard.
+#
+# The Digitakt feeds input pair A/B and the Digitone C/D. The Octatrack's
+# main outputs go to a Focusrite Scarlett USB audio interface, which
+# passes the whole mix to the computer over USB, for Bitwig to record, and
+# out to a pair of monitor speakers. The Scarlett model isn't recorded.
+
+[[connection]]
+from = "digitakt"
+from_port = "Main out"
+to = "octatrack-mk2"
+to_port = "Inputs A/B"
+cable = "audio"
+flows = ["audio"]
+
+[[connection]]
+from = "digitone"
+from_port = "Main out"
+to = "octatrack-mk2"
+to_port = "Inputs C/D"
+cable = "audio"
+flows = ["audio"]
+
+[[connection]]
+from = "octatrack-mk2"
+from_port = "Main out"
+to = "Focusrite Scarlett"
+to_port = "Inputs"
+cable = "audio"
+flows = ["audio"]
+
+[[connection]]
+from = "Focusrite Scarlett"
+to = "Computer"
+cable = "usb"
+flows = ["audio"]
+
+[[connection]]
+from = "Focusrite Scarlett"
+from_port = "Outputs"
+to = "Monitor speakers"
+to_port = "Inputs"
+cable = "audio"
+flows = ["audio"]

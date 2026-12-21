@@ -84,7 +84,7 @@ def load_catalog(root: Path) -> list[Device]:
     if routings:
         pages = [Workflow(slug=r.slug, title=r.name, markdown=r.page()) for r in routings.values()]
         devices.append(
-            Device(slug="routings", name="MIDI routings", maker="", order=10_001,
+            Device(slug="routings", name="MIDI and audio routings", maker="", order=10_001,
                    workflows=sorted(pages, key=lambda w: w.title), kind="routing")
         )
     return devices

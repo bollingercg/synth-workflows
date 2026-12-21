@@ -52,6 +52,10 @@ Then play the Digitakt. Knobs and trig presses arrive on the **AUTO CHANNEL** ([
 
 With **USB AUDIO/MIDI** chosen in step 1, the Digitakt is also a stereo sound card at 48 kHz, in both directions.
 
+```routing
+digitakt-usb-audio
+```
+
 1. Check it's there:
 
    ```bash

@@ -9,6 +9,8 @@ name = "DIN rig: the Octatrack leads, through an Amptone splitter"
 # keys internal. When a MIDI track gets a CHAN, add "notes" to these
 # connections and a channel to the device that listens on it. Add the
 # splitter's other outputs here too.
+#
+# Audio runs through the Octatrack too: see the DIN rig audio routing.
 
 [[connection]]
 from = "octatrack-mk2"

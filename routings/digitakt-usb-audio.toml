@@ -1,0 +1,18 @@
+name = "Digitakt audio over USB"
+
+# With USB CONFIG set to USB AUDIO/MIDI, one USB cable carries the
+# Digitakt's stereo audio to the computer (to record it in Bitwig) and the
+# computer's audio back out of the Digitakt's main output (a click or a
+# backing mix). Both directions were tested on this Digitakt (Dec 2026).
+
+[[connection]]
+from = "digitakt"
+to = "Computer"
+cable = "usb"
+flows = ["audio"]
+
+[[connection]]
+from = "Computer"
+to = "digitakt"
+cable = "usb"
+flows = ["audio"]

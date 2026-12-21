@@ -85,6 +85,21 @@ octatrack-mk2-to-monologue
 
 > **Check:** the manual doesn't say which octave suits the monologue. Start around C2 and move NOTE up or down by ear.
 
+## Optional: hear the Digitakt and Digitone through it
+
+In the DIN rig, the other machines' audio runs through the Octatrack, so one pair of outputs carries the whole band.
+
+```routing
+din-rig-audio
+```
+
+1. Connect the Digitakt's main outputs (L/R) to the Octatrack's inputs **A/B**, and the Digitone's to **C/D**.
+2. Press **[MIX]** to open the MIXER menu. Turn up **AB DIR** (Digitakt) and **CD DIR** (Digitone) with the LEVEL knob: **127** passes each pair to the main outputs at its own level, **0** mutes it.
+3. Use **AB GAIN** and **CD GAIN** in the same menu if one machine is too loud or too quiet.
+4. Connect the Octatrack's **MAIN OUT** (L/R) to the inputs of the Scarlett audio interface. The whole band then plays through the monitor speakers on the Scarlett's outputs, and reaches the computer over the Scarlett's USB cable, ready to record in Bitwig.
+
+DIR audio skips the Octatrack's track effects. To put a delay or filter on the Digitakt or Digitone, play the input through a **Thru machine** on a spare track instead (manual 16.1.2).
+
 ## Optional: play it live instead
 
 1. Press **[FUNC] + [UP]/[DOWN]** to choose the **CHROMATIC** trig mode. The TRIG keys become a two-octave keyboard, with the sample's root on **[TRIG 13]**.
@@ -93,4 +108,4 @@ octatrack-mk2-to-monologue
 
 ---
 
-*Source: Elektron Octatrack MKII User Manual, OS 1.40C. Sections 3.1, 3.2, 4.4, 6.1.4–6.3.2, 8.4.1, 8.5.1, 8.6.6, 8.7.2, 8.9, 10.2.2, 10.2.3, 11.5, 12.3, 12.5, 12.7.1, 12.7.2, 12.15, 15.1 and 15.4.1–15.4.2.*
+*Source: Elektron Octatrack MKII User Manual, OS 1.40C. Sections 3.1, 3.2, 4.4, 6.1.4–6.3.2, 8.4.1, 8.5.1, 8.6.6, 8.7.2, 8.9, 10.2.2, 10.2.3, 11.5, 12.3, 12.5, 12.7.1, 12.7.2, 12.15, 15.1, 15.4.1–15.4.2, 8.8 and 16.1.2.*

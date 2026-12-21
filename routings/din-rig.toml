@@ -1,32 +1,32 @@
 name = "DIN rig: the Octatrack leads, through an Amptone splitter"
 
-# The Octatrack MKII is the brain: its MIDI tracks send notes on separate
-# channels, plus MIDI clock and start/stop, all from MIDI OUT over 5-pin
-# DIN. An Amptone MIDI splitter copies that one stream to every device, so
-# each device plays only the channel it listens on.
+# The Octatrack MKII is the brain: it sends MIDI clock and start/stop from
+# MIDI OUT over 5-pin DIN, and an Amptone MIDI splitter copies that one
+# stream to every device, so they all follow its tempo.
 #
-# Channels are left off until the real mapping is written down: each
-# device listens on its own channel, which matches one Octatrack MIDI
-# track. Add the splitter's other outputs, and every device's channel,
-# here.
+# No notes go out yet. Checked on the Octatrack (December 2026): every MIDI
+# track's CHAN is OFF, and the newest project's AUDIO NOTE OUT keeps trig
+# keys internal. When a MIDI track gets a CHAN, add "notes" to these
+# connections and a channel to the device that listens on it. Add the
+# splitter's other outputs here too.
 
 [[connection]]
 from = "octatrack-mk2"
 to = "MIDI splitter"
 to_port = "MIDI In"
 cable = "din"
-flows = ["notes", "clock", "transport"]
+flows = ["clock", "transport"]
 
 [[connection]]
 from = "MIDI splitter"
 from_port = "Out"
 to = "digitakt"
 cable = "din"
-flows = ["notes", "clock", "transport"]
+flows = ["clock", "transport"]
 
 [[connection]]
 from = "MIDI splitter"
 from_port = "Out"
 to = "digitone"
 cable = "din"
-flows = ["notes", "clock", "transport"]
+flows = ["clock", "transport"]

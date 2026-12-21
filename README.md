@@ -24,6 +24,9 @@ without deleting it. A workflow's title is its first `# ` heading.
 
 Facts in each workflow come from the maker's manual, cited at the bottom.
 Anything the manual does not confirm is marked **Check:**.
+Facts confirmed on the device itself (MIDI captures, USB audio tests, project
+files) and how to find them for a new device are in
+[docs/discovering-device-settings.md](docs/discovering-device-settings.md).
 
 ## reMarkable PDF
 

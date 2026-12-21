@@ -1,0 +1,32 @@
+name = "DIN rig: the Octatrack leads, through an Amptone splitter"
+
+# The Octatrack MKII is the brain: its MIDI tracks send notes on separate
+# channels, plus MIDI clock and start/stop, all from MIDI OUT over 5-pin
+# DIN. An Amptone MIDI splitter copies that one stream to every device, so
+# each device plays only the channel it listens on.
+#
+# Only the devices confirmed so far are drawn; add the splitter's other
+# outputs here as they are confirmed.
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "digitakt"
+cable = "din"
+channel = 4
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "digitone"
+cable = "din"
+channel = 5
+flows = ["notes", "clock", "transport"]

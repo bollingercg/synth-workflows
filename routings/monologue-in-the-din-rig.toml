@@ -1,0 +1,25 @@
+name = "monologue in the DIN rig (theoretical)"
+
+# Not part of the current rig: a sketch of how the monologue would join it.
+# One more splitter output feeds the monologue's MIDI IN. An Octatrack MIDI
+# track set to channel 13 plays the bassline, and clock and start/stop keep
+# the monologue's sequencer in time.
+#
+# Channel 13 avoids the Octatrack's audio track channels (1-8), its AUTO
+# CHANNEL (most likely 11) and channel 12, which the theoretical minilogue
+# routing uses.
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "monologue"
+cable = "din"
+channel = 13
+flows = ["notes", "clock", "transport"]

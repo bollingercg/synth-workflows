@@ -96,7 +96,7 @@ din-rig-audio
 1. Connect the Digitakt's main outputs (L/R) to the Octatrack's inputs **A/B**, and the Digitone's to **C/D**.
 2. Press **[MIX]** to open the MIXER menu. Turn up **AB DIR** (Digitakt) and **CD DIR** (Digitone) with the LEVEL knob: **127** passes each pair to the main outputs at its own level, **0** mutes it.
 3. Use **AB GAIN** and **CD GAIN** in the same menu if one machine is too loud or too quiet.
-4. Connect the Octatrack's **MAIN OUT** (L/R) to the inputs of the Scarlett audio interface. The whole band then reaches the computer over the Scarlett's USB cable, ready to record in Bitwig.
+4. Connect the Octatrack's **MAIN OUT** (L/R) to the inputs of the Scarlett audio interface. The whole band then plays through the monitor speakers on the Scarlett's outputs, and reaches the computer over the Scarlett's USB cable, ready to record in Bitwig.
 
 DIR audio skips the Octatrack's track effects. To put a delay or filter on the Digitakt or Digitone, play the input through a **Thru machine** on a spare track instead (manual 16.1.2).
 

@@ -1,0 +1,63 @@
+name = "USB rig: Bitwig at the centre"
+
+# Every device plugs into the computer by USB (a powered hub helps), and
+# Bitwig passes MIDI between them: USB devices can't talk to each other
+# directly. Bitwig is the master clock here. MIDI channels are left off
+# because they depend on each project.
+#
+# Not in this rig: the Octatrack MKII (its USB port only transfers files)
+# and the microKORG (DIN MIDI only). Both need a USB MIDI interface. The
+# EP-40 is left out until its USB MIDI is confirmed from its manual.
+
+# Controllers and software into Bitwig.
+[[connection]]
+from = "keystep-32"
+to = "Bitwig Studio"
+cable = "usb"
+flows = ["notes"]
+
+[[connection]]
+from = "roli-piano"
+to = "Bitwig Studio"
+cable = "usb"
+flows = ["notes"]
+
+[[connection]]
+from = "airwave"
+from_port = "Airwave Expression"
+to = "Bitwig Studio"
+cable = "virtual"
+channel = 1
+flows = ["cc"]
+
+[[connection]]
+from = "midinous"
+from_port = "Midinous Port"
+to = "Bitwig Studio"
+cable = "virtual"
+flows = ["notes"]
+
+# Bitwig out to the sound makers, with clock and start/stop.
+[[connection]]
+from = "Bitwig Studio"
+to = "digitakt"
+cable = "usb"
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "Bitwig Studio"
+to = "digitone"
+cable = "usb"
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "Bitwig Studio"
+to = "minilogue"
+cable = "usb"
+flows = ["notes", "clock", "transport"]
+
+[[connection]]
+from = "Bitwig Studio"
+to = "monologue"
+cable = "usb"
+flows = ["notes", "clock", "transport"]

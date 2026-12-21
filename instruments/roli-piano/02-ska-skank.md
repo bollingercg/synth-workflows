@@ -21,7 +21,7 @@ roli-piano-to-digitakt-via-computer
    aconnect "ROLI Piano" "Elektron Digitakt"
    ```
 
-   > **Check:** the client names above are examples. Copy the exact names from `aconnect -l`.
+   > **Check:** **Elektron Digitakt** is the Digitakt's real client name (see *Connect to the computer by USB*). The piano's name is an example: copy it from `aconnect -l`.
 
 **Or directly:** piano **MIDI Out** → Digitakt **MIDI IN**.
 

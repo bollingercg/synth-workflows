@@ -6,6 +6,10 @@ Your right hand plays the ska skank on the **ROLI Piano**: a chord on every "and
 
 ## 1. Set up Bitwig
 
+```routing
+airwave-hand-filter
+```
+
 1. Connect the ROLI Piano and start the Airwave driver. See *Connect as a MIDI controller* on both.
 2. Set the project tempo to **140**.
 3. Make an instrument track with **Polysynth**, or any synth. Shape a short stab: fast attack, short decay, no sustain.

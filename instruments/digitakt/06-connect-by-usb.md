@@ -70,8 +70,16 @@ With **USB AUDIO/MIDI** chosen in step 1, the Digitakt is also a stereo sound ca
 
 **Level:** the USB audio follows the track levels or ignores them, depending on **[SETTINGS] → AUDIO ROUTING → PRE/POST FADER**. A peak around −19 dBFS from ordinary playing leaves plenty of headroom.
 
-**The other direction:** the computer can play audio *into* the Digitakt's main out. **USB TO MAIN** in the same menu sets how loud.
+**The other direction:** the computer can play audio *into* the Digitakt and out of its main output, for example a click track or a backing mix from Bitwig. Choose the Digitakt as the audio output, or play to its PipeWire sink:
+
+```bash
+pw-play --target alsa_output.usb-Elektron_Music_Machines_Elektron_Digitakt_000000000001-00.analog-stereo test.wav
+```
+
+**USB TO MAIN** in the same menu adds 0 to +18 dB to that audio.
+
+> **Check:** while the Digitakt is connected, it may become the computer's default sound output, so every other sound goes to it too. Change the default in the sound settings if that's not what you want.
 
 ---
 
-*Source: Elektron Digitakt User Manual, OS 1.54. Sections 6.8, 8.4, 8.5.1, 15.5.1–15.5.3, 15.7.4, 15.7.5, 15.9.1 and Appendix B.4. MIDI captures with `aseqdump` and a test recording with `pw-record` over USB, December 2026.*
+*Source: Elektron Digitakt User Manual, OS 1.54. Sections 6.8, 8.4, 8.5.1, 15.5.1–15.5.3, 15.7.4, 15.7.5, 15.9.1 and Appendix B.4. MIDI captures with `aseqdump` and a test recording with `pw-record` and test playback with `pw-play` over USB, December 2026.*

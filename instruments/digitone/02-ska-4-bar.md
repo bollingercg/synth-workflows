@@ -96,6 +96,19 @@ Stay in GRID RECORDING mode. Hold **[PAGE]** and press **[TRIG 1–4]** to jump 
 2. Hold **[RECORD]** and press **[PLAY]** to live-record. Press **[PLAY]** twice while holding **[RECORD]** to toggle quantize.
 3. **[FUNC] + [PTN]** opens the metronome. Its PREROLL setting gives you a count-in.
 
+## Optional: follow the Octatrack's tempo
+
+In the DIN rig the Octatrack sets the tempo, and the Digitone plays along.
+
+```routing
+digitone-follows-octatrack
+```
+
+1. Connect a splitter output (or the Octatrack's MIDI OUT) to the Digitone's **MIDI IN** with a 5-pin DIN cable.
+2. On the Digitone, press **[SETTINGS]** → **MIDI CONFIG** → **PORT CONFIG**, and set **INPUT FROM** to **MIDI** (or **MIDI+USB**).
+3. In **MIDI CONFIG** → **SYNC**, turn on **CLOCK RECEIVE** and **TRANSPORT RECEIVE**.
+4. Press **[PLAY]** on the Octatrack. The Digitone starts with it, at the Octatrack's tempo; its own TEMPO setting no longer applies.
+
 ---
 
-*Source: Elektron Digitone User Manual, OS 1.44. Sections 7.3, 7.5, 8.5.1, 9.1.1, 9.5.6, 10.2.2–10.2.5, 10.7, 10.8, 10.9.2, 10.9.6, 10.9.7, 11.2.1 and 14.3.4.*
+*Source: Elektron Digitone User Manual, OS 1.44. Sections 7.3, 7.5, 8.5.1, 9.1.1, 9.5.6, 10.2.2–10.2.5, 10.7, 10.8, 10.9.2, 10.9.6, 10.9.7, 11.2.1, 14.3.4, 14.5.1, 14.5.2 and 16.*

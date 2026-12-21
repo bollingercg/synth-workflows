@@ -1,0 +1,19 @@
+name = "Digitone follows the Octatrack's tempo"
+
+# The Digitone's part of the DIN rig: the Octatrack MKII sends MIDI clock
+# and start/stop through the Amptone splitter, and the Digitone follows
+# them. No notes: the Octatrack's MIDI tracks have no CHAN set (Dec 2026).
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["clock", "transport"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "digitone"
+cable = "din"
+flows = ["clock", "transport"]

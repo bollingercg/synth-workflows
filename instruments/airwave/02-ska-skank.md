@@ -40,4 +40,4 @@ Map **Grasp (CC21)** to a delay's mix. Close your left hand into a fist for an e
 
 ---
 
-*Source: the airwave project README and GLOSSARY (`~/git/airwave`). Digitakt User Manual OS 1.54, Appendix B (filter frequency CC74).*
+*Source: the airwave project README and GLOSSARY (`~/git/airwave`). Digitakt User Manual OS 1.54, Appendix B (filter frequency CC74, confirmed on the Digitakt over USB; see *Connect to the computer by USB*).*

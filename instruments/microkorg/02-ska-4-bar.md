@@ -61,6 +61,22 @@ The arpeggiator settings, step on/off pattern included, are saved with the progr
 
 If MIDI CLOCK is External (or Auto with clock coming in), the arpeggiator follows the external tempo and ignores its own TEMPO setting. Then the skank stays in time with the rest of the band.
 
+## Optional: let the Octatrack play it (theoretical)
+
+The microKORG isn't in the current rig. This is how it would join the DIN rig: an Octatrack MIDI track plays the chords, and its clock sets the arpeggiator's tempo.
+
+```routing
+microkorg-in-the-din-rig
+```
+
+1. Connect a spare splitter output to the microKORG's **MIDI IN** with a 5-pin DIN cable.
+2. Turn **EDIT SELECT 2** to **MIDI**. Set **knob 1 (MIDI CH)** to **14** and **CLOCK** to **Auto**, so it follows the Octatrack's clock whenever one arrives.
+3. Save the MIDI settings, or they're lost at power-off: press **[WRITE]**, then **[WRITE]** again.
+4. On the Octatrack, give a free MIDI track channel **14**: press **[MIDI]**, then **[TRACK 5]**, double-press **[SRC]** for NOTE SETUP, set **CHAN** to **14** and press **[YES]**. Program the C–F–G–C chords on that track.
+5. Press **[PLAY]** on the Octatrack. With the arpeggiator on, each held chord plays as the skank at the Octatrack's tempo.
+
+> **Check:** the manual doesn't say whether the microKORG responds to start/stop, so the arpeggiator runs whenever a chord is held rather than starting with the Octatrack. Any free channel works if the two ends match.
+
 ---
 
-*Source: Korg microKORG Owner's Manual (E2). "Using the arpeggiator" (p. 11), "ARPEG. A" (p. 44), "ARPEG. B" (p. 45) and "Saving a program" (p. 58).*
+*Source: Korg microKORG Owner's Manual (E2). "Using the arpeggiator" (p. 11), "ARPEG. A" (p. 44), "ARPEG. B" (p. 45), "MIDI channel setting" (p. 50), "22. MIDI" (p. 51) and "Saving a program" and "Saving GLOBAL, MIDI, and SHIFT function settings" (pp. 57–58). Octatrack MKII User Manual, sections 8.7.2, 8.7.3, 15.1 and 15.4.2.*

@@ -1,0 +1,27 @@
+name = "EP-40 Riddim in the DIN rig (theoretical)"
+
+# Not part of the current rig: the EP-40 is usually played on its own or
+# with ting. This sketches how it would join the DIN rig: a splitter output
+# feeds the EP-40's 3.5 mm MIDI IN through a TRS-to-DIN MIDI cable, an
+# Octatrack MIDI track on channel 15 plays its pads, and MIDI clock keeps
+# its sequencer in time. Start/stop isn't shown: the EP-40 guide doesn't
+# confirm it.
+#
+# Channel 15 avoids the Octatrack's audio track channels (1-8), its AUTO
+# CHANNEL (most likely 11) and the theoretical minilogue (12), monologue
+# (13) and microKORG (14).
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["notes", "clock"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "ep-40-riddim"
+cable = "trs"
+channel = 15
+flows = ["notes", "clock"]

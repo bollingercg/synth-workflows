@@ -85,6 +85,39 @@ To snapshot the loop as a **scene**, press **SHIFT + MAIN**. This saves the curr
 
 Press **FX**, raise the fader, and use **−/+** to pick **delay**. A little delay on the skank (group C) is classic.
 
+## Optional: toast over it with ting
+
+ting, the handheld mic that comes with the EP-40, plugs straight into its audio input, ready for a toast or a chant over the skank.
+
+```routing
+ep-40-with-ting
+```
+
+1. Put 2 AAA batteries in ting (or power it over USB-C) and check that it lights up.
+2. Plug ting's curly 3.5 mm cable into the EP-40's **audio input**.
+3. Push the handle on ting's left side to open the mic, and speak while the pattern plays.
+4. On the EP-40, in main, **knob X** sets ting's input volume and **knob Y** sends it through the EP-40's effects, for a dub echo on the voice.
+5. On ting, the **orange** button changes its own voice effect (echo, echo + spring, pixie, robot). The **white** button plays a sample and the **green** button picks which one.
+
+> **Check:** if ting is too quiet, the guide says to remove its bottom cover and turn up the green trimmer inside.
+
+## Optional: let the Octatrack play it (theoretical)
+
+The EP-40 isn't in the current rig. This is how it would join the DIN rig: an Octatrack MIDI track plays its pads, and the Octatrack's clock sets its tempo.
+
+```routing
+ep-40-in-the-din-rig
+```
+
+1. Connect a spare splitter output to the EP-40's **MIDI IN** with a 3.5 mm TRS-to-DIN MIDI cable.
+2. Press **SHIFT + ERASER** for system settings, and set:
+   - **125**: receive and send on MIDI channel **15** (codes 111–126 are channels 1–16).
+   - **101**: **MIDI clock in**, so the EP-40 follows the Octatrack's tempo.
+3. On the Octatrack, give a free MIDI track channel **15**: press **[MIDI]**, then **[TRACK 6]**, double-press **[SRC]** for NOTE SETUP, set **CHAN** to **15** and press **[YES]**. Its notes 36–83 play the EP-40's pads in groups A–D.
+4. Press **[PLAY]** on the Octatrack.
+
+> **Check:** the guide doesn't say whether the EP-40's TRS MIDI jack is type A or type B, or whether it responds to start/stop. If no notes arrive, try the other TRS adaptor type.
+
 ---
 
-*Source: Teenage Engineering EP-40 guide v2.6: get started, play and record, functions (timing), modes, effects.*
+*Source: Teenage Engineering EP-40 guide v2.6: get started, play and record, functions (timing), modes, effects, hardware overview (1.1, 1.2), how-to (12.2 connect ting, 12.10–12.11 MIDI) and system (14, 14.2). Octatrack MKII User Manual, sections 8.7.2, 8.7.3, 15.1 and 15.4.2.*

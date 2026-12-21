@@ -1,0 +1,14 @@
+name = "EP-40 Riddim with ting"
+
+# The usual setup: the EP-40 on its own, with the ting handheld mic that
+# came with it. ting's curly 3.5 mm line out goes into the EP-40's audio
+# input, so a voice (with ting's own effects) can be played over the beat
+# and sent through the EP-40's effects. No MIDI or sync is involved.
+
+[[connection]]
+from = "ting mic"
+from_port = "Line out"
+to = "ep-40-riddim"
+to_port = "Audio in"
+cable = "audio"
+flows = ["audio"]

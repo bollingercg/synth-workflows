@@ -60,6 +60,22 @@ Hold **MIDI SET** while switching the triode on. The LED flashes quickly to show
 
 > **Check:** the Quick Start doesn't say how to leave wavetable mode. Switching off and on without holding MIDI SET most likely returns to the normal firmware.
 
+## Optional: let the Octatrack play it (theoretical)
+
+The triode isn't in the current rig. This is how it would join the DIN rig: an Octatrack MIDI track plays it through a spare splitter output.
+
+```routing
+triode-in-the-din-rig
+```
+
+1. Connect a spare splitter output to the triode's **MIDI IN** with a 5-pin DIN cable.
+2. Set the triode to channel **8** (step 2 above).
+3. Free channel 8 on the Octatrack: its audio tracks use channels 1–8. Press **[PROJ]**, open **MIDI** → **CHANNELS**, select audio track 8's **TRIG CHANNEL** and turn it down to **OFF**.
+4. Give a free MIDI track channel 8: press **[MIDI]**, then **[TRACK 4]**, double-press **[SRC]** for NOTE SETUP, set **CHAN** to **8** and press **[YES]**.
+5. Program a bassline on that track and press **[PLAY]**. The triode plays it; its LFO keeps its own speed, since it doesn't follow clock.
+
+> **Check:** with audio track 8's TRIG CHANNEL off, that track can no longer be played or controlled over MIDI. Pick a different audio track if track 8 needs it.
+
 ---
 
-*Source: MeeBlip triode Quick Start Instructions, firmware 1.0 (Quick Start guide V1.01, meeblip.com support page): connections, MIDI channel, MIDI response and CC table, controls, wavetable mode. Pitch bend range, channel memory and MIDI clock handling from the triode firmware changelog (github.com/MeeBlip/meeblip-triode, V1.01, V1.10 and V1.20).*
+*Source: MeeBlip triode Quick Start Instructions, firmware 1.0 (Quick Start guide V1.01, meeblip.com support page): connections, MIDI channel, MIDI response and CC table, controls, wavetable mode. Pitch bend range, channel memory and MIDI clock handling from the triode firmware changelog (github.com/MeeBlip/meeblip-triode, V1.01, V1.10 and V1.20). Octatrack MKII User Manual, sections 8.7.3, 15.1 and 15.4.2.*

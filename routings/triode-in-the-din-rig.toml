@@ -1,0 +1,26 @@
+name = "triode in the DIN rig (theoretical)"
+
+# Not part of the current rig: a sketch of how the MeeBlip triode would join
+# it. One more splitter output feeds the triode's MIDI IN, and an Octatrack
+# MIDI track set to channel 8 plays it. The splitter also passes on clock and
+# start/stop, but the triode has nothing that follows tempo, so only notes
+# are shown.
+#
+# The triode only listens on channels 1-8, which the Octatrack's audio tracks
+# use for TRIG CHANNEL. Turn audio track 8's TRIG CHANNEL off to free
+# channel 8, as the Octatrack manual advises (8.7.3).
+
+[[connection]]
+from = "octatrack-mk2"
+to = "MIDI splitter"
+to_port = "MIDI In"
+cable = "din"
+flows = ["notes"]
+
+[[connection]]
+from = "MIDI splitter"
+from_port = "Out"
+to = "meeblip-triode"
+cable = "din"
+channel = 8
+flows = ["notes"]

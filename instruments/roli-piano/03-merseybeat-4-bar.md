@@ -15,7 +15,15 @@ Play the strummed chords of a 4-bar, 140 BPM **Merseybeat** loop on the ROLI Pia
 
 **Directly:** piano **MIDI Out** → minilogue **MIDI IN**.
 
+```routing
+roli-piano-to-minilogue
+```
+
 **Or through the computer**, with both on USB:
+
+```routing
+roli-piano-to-minilogue-via-computer
+```
 
 ```bash
 aconnect -l

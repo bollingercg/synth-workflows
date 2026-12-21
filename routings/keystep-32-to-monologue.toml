@@ -1,0 +1,8 @@
+name = "KeyStep 32 to the monologue"
+
+[[connection]]
+from = "keystep-32"
+to = "monologue"
+cable = "din"
+channel = 1
+flows = ["notes"]

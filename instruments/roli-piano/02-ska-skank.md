@@ -10,6 +10,10 @@ For real three-note chords, send the piano to the **minilogue** instead (see the
 
 **Through the computer (both on USB):**
 
+```routing
+roli-piano-to-digitakt-via-computer
+```
+
 1. Plug both into the computer.
 2. List the ports with `aconnect -l`, then connect them, using the names it shows:
 
@@ -20,6 +24,10 @@ For real three-note chords, send the piano to the **minilogue** instead (see the
    > **Check:** the client names above are examples. Copy the exact names from `aconnect -l`.
 
 **Or directly:** piano **MIDI Out** → Digitakt **MIDI IN**.
+
+```routing
+roli-piano-to-digitakt
+```
 
 ## 2. Set up the Digitakt to listen
 
@@ -49,6 +57,10 @@ Play the piano: **C** gives the stab as recorded, **F** is 5 semitones up, **G**
 ## Other way: real chords on the minilogue
 
 Send the piano to the minilogue's **MIDI In**, and play full triads (C–E–G, F–A–C, G–B–D) on every "and". The minilogue's 4 voices play all three notes.
+
+```routing
+roli-piano-to-minilogue
+```
 
 ---
 

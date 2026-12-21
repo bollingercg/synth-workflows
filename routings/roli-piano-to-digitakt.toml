@@ -1,0 +1,9 @@
+name = "ROLI Piano to the Digitakt, directly"
+
+# The piano's MIDI Out connector isn't confirmed (see Connect as a MIDI
+# controller); the synth end is 5-pin DIN either way, with an adapter if needed.
+[[connection]]
+from = "roli-piano"
+to = "digitakt"
+cable = "din"
+flows = ["notes"]

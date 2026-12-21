@@ -200,6 +200,14 @@ _Avoid_: beat (for the stored pattern)
 **Lane**:
 One drum's row in a groove.
 
+**Routing**:
+A named set of connections between devices, stored once and drawn as a diagram wherever a workflow needs it.
+_Avoid_: setup, signal chain
+
+**Connection**:
+One cable or virtual link from one device's port to another's, carrying notes, clock, transport, CC or audio.
+_Avoid_: route
+
 **Genre**:
 A style of music the app can look up, with its grooves, workflows and book page.
 _Avoid_: style (except for the book's index)

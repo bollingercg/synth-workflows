@@ -51,6 +51,10 @@ Every Path is one square, so every note lasts one beat.
 
 **Midinous Port** is a virtual MIDI port: Bitwig sees it directly, but hardware needs a route.
 
+```routing
+midinous-to-monologue
+```
+
 1. Connect the monologue to the computer by USB.
 2. List the ports, then connect Midinous to the synth, using the exact names shown:
 

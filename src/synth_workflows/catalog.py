@@ -12,6 +12,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import routings as _routings
 from .grooves import expand, load_grooves
 
 
@@ -37,6 +38,7 @@ KINDS = {
     "controller": "MIDI controllers",
     "software": "Software",
     "groove": "Grooves",
+    "routing": "Routings",
 }
 
 
@@ -46,14 +48,20 @@ def load_catalog(root: Path) -> list[Device]:
     Groove blocks in workflows are expanded from the ``grooves/`` folder next
     to ``root``, and the grooves themselves come last as one extra entry of
     kind "groove", so every front end lists them with no code of its own.
+    Routing blocks and the ``routings/`` folder work the same way, after the
+    grooves; routings may name disabled devices too.
     """
     grooves = load_grooves(root.parent / "grooves")
-    devices = []
+    metas = {}
     for folder in sorted(p for p in root.iterdir() if p.is_dir()):
         meta_file = folder / "instrument.toml"
-        if not meta_file.exists():
-            continue
-        meta = tomllib.loads(meta_file.read_text(encoding="utf-8"))
+        if meta_file.exists():
+            metas[folder] = tomllib.loads(meta_file.read_text(encoding="utf-8"))
+    routings = _routings.load_routings(
+        root.parent / "routings", {f.name: m["name"] for f, m in metas.items()}
+    )
+    devices = []
+    for folder, meta in metas.items():
         if not meta.get("enabled", True):
             continue
         devices.append(
@@ -63,7 +71,7 @@ def load_catalog(root: Path) -> list[Device]:
                 maker=meta.get("maker", ""),
                 order=meta.get("order", 100),
                 kind=meta.get("kind", "instrument"),
-                workflows=[_load_workflow(f, grooves) for f in sorted(folder.glob("*.md"))],
+                workflows=[_load_workflow(f, grooves, routings) for f in sorted(folder.glob("*.md"))],
             )
         )
     devices.sort(key=lambda i: (i.order, i.name))
@@ -72,6 +80,12 @@ def load_catalog(root: Path) -> list[Device]:
         devices.append(
             Device(slug="grooves", name="Drum grooves", maker="", order=10_000,
                        workflows=sorted(pages, key=lambda w: w.title), kind="groove")
+        )
+    if routings:
+        pages = [Workflow(slug=r.slug, title=r.name, markdown=r.page()) for r in routings.values()]
+        devices.append(
+            Device(slug="routings", name="MIDI routings", maker="", order=10_001,
+                   workflows=sorted(pages, key=lambda w: w.title), kind="routing")
         )
     return devices
 
@@ -103,8 +117,9 @@ def default_root() -> Path:
     return Path(__file__).resolve().parents[2] / "instruments"
 
 
-def _load_workflow(path: Path, grooves) -> Workflow:
+def _load_workflow(path: Path, grooves, routings) -> Workflow:
     markdown = expand(path.read_text(encoding="utf-8"), grooves)
+    markdown = _routings.expand(markdown, routings)
     heading = re.search(r"^# (.+)$", markdown, re.MULTILINE)
     if heading:
         title = heading.group(1).strip()

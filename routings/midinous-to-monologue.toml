@@ -1,0 +1,17 @@
+name = "Midinous to the monologue"
+
+# Midinous only offers a virtual port; aconnect links it to the port the
+# monologue's USB cable gives the computer.
+[[connection]]
+from = "midinous"
+from_port = "Midinous Port"
+to = "Computer"
+to_port = "monologue"
+cable = "virtual"
+flows = ["notes"]
+
+[[connection]]
+from = "Computer"
+to = "monologue"
+cable = "usb"
+flows = ["notes"]

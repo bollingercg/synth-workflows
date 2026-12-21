@@ -34,18 +34,19 @@ The Digitakt sends nothing over USB until you allow it.
 aseqdump -p "Elektron Digitakt"
 ```
 
-Then play the Digitakt. `aseqdump` counts channels from 0, so its **9** means MIDI channel **10**.
+Then play the Digitakt. Knobs and trig presses arrive on the **AUTO CHANNEL** ([SETTINGS] → MIDI CONFIG → CHANNELS), set to **10** on this Digitakt. `aseqdump` counts channels from 0, so it shows channel 10 as **9**.
 
 | You do | You see |
 |---|---|
 | Turn the filter **FREQ** knob | Control change **CC74** |
 | Turn the filter envelope depth knob | **CC77** |
-| Press a [TRIG] key, or let the sequencer play a trig | Note on and note off, velocity 100, with the note number = **track number − 1** (track 3 sends note 2) |
+| Press a [TRIG] key, or let the sequencer play a trig | Note on and note off on the AUTO CHANNEL, velocity 100, with a fixed note for the track: audio tracks 1–8 send notes 0–7 (track 3 sends note 2), MIDI track A sends note 8 |
+| Play a key on a **MIDI track** | The same track note on the AUTO CHANNEL, **plus** the real pitch on the track's **CHAN** (E4 sends note 64) |
 | Nothing | An empty SysEx message (`F0 F7`) now and then |
 
-**Audio tracks don't send their pitch.** In CHROMATIC mode every key on track 3 still sent note 2. The number names the track, the same way incoming notes 0–7 trigger tracks 1–8. To play a melody on another synth, use a **MIDI track** (A–H): its notes go out on the channel set by **CHAN** on its SRC page.
+**Audio tracks don't send their pitch.** In CHROMATIC mode every key on track 3 still sent note 2. The number names the track, the same way incoming notes 0–7 trigger tracks 1–8. To play a melody on another synth, use a **MIDI track** (A–H): its pitches go out on the channel set by **CHAN** on its SRC page. Set the other synth to that channel, not to the AUTO CHANNEL.
 
-> **Check:** the table comes from captures on a Digitakt over USB, not from the manual, which only lists what the Digitakt receives. Channel 10 is most likely the **AUTO CHANNEL** ([SETTINGS] → MIDI CONFIG → CHANNELS). If your numbers differ, compare those settings.
+> **Check:** the table comes from captures on a Digitakt over USB, not from the manual, which only lists what the Digitakt receives. MIDI tracks B–H were not captured; they most likely continue as notes 9–15. The empty SysEx messages aren't documented: they look like a keep-alive and can be ignored.
 
 ---
 

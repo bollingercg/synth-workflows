@@ -80,6 +80,19 @@ Holding a trig and turning a knob sets a **parameter lock**, a value just for th
 2. Hold **[RECORD]** and press **[PLAY]** to live-record. Press **[PLAY]** twice while holding **[RECORD]** to toggle automatic quantize.
 3. **[FUNC] + [PTN]** opens the metronome, including the PREROLL count-in.
 
+## Optional: follow the Octatrack's tempo
+
+In the DIN rig the Octatrack sets the tempo, and the Digitakt plays along.
+
+```routing
+digitakt-follows-octatrack
+```
+
+1. Connect a splitter output (or the Octatrack's MIDI OUT) to the Digitakt's **MIDI IN** with a 5-pin DIN cable.
+2. On the Digitakt, press **[SETTINGS]** → **MIDI CONFIG** → **PORT CONFIG**, and set **INPUT FROM** to **MIDI** (or **MIDI+USB**).
+3. In **MIDI CONFIG** → **SYNC**, turn on **CLOCK RECEIVE** and **TRANSPORT RECEIVE**.
+4. Press **[PLAY]** on the Octatrack. The Digitakt starts with it, at the Octatrack's tempo; its own TEMPO setting no longer applies.
+
 ---
 
-*Source: Elektron Digitakt User Manual, OS 1.54. Sections 7.1.1, 7.1.3, 8.5.1, 9.7.1, 10.2.2, 10.2.3, 10.7, 10.8, 10.9.5, 10.9.7, 11.2 and 15.1.2.*
+*Source: Elektron Digitakt User Manual, OS 1.54. Sections 7.1.1, 7.1.3, 8.5.1, 9.7.1, 10.2.2, 10.2.3, 10.7, 10.8, 10.9.5, 10.9.7, 11.2, 15.1.2, 15.5.1 and 15.5.2.*

@@ -75,7 +75,7 @@ async def test_d_shows_the_drums_and_returns_to_the_same_step():
         step = body(app)
 
         await pilot.press("d")
-        assert count(app) == "Drums"
+        assert count(app) == "Drums (b plays)"
         assert "●" in body(app)
         await pilot.press("d")
         assert body(app) == step

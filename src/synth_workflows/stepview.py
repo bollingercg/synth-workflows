@@ -93,6 +93,7 @@ class StepView(Screen[None]):
 
     def __init__(self, workflow: Workflow, device: str, link: Callable[[str], str]) -> None:
         super().__init__()
+        self.workflow = workflow
         self.where = f"{device}: {workflow.title}" if device else workflow.title
         self.cards = split_steps(workflow.markdown) or [Card(workflow.markdown)]
         self.link = link
@@ -133,6 +134,8 @@ class StepView(Screen[None]):
             count = f"Step {card.number} of {card.total}"
         else:
             count = {"drums": "Drums", "wiring": "Wiring", "table": "Parts"}.get(card.kind, "Note")
+            if card.kind == "drums" and self.workflow.beat:
+                count = "Drums (b plays)"  # the footer has no room for it at 50 columns
         self.query_one("#count", Static).update(count)
         section = self.query_one("#section", Static)
         section.update(card.section)

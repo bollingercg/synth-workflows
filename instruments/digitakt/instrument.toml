@@ -4,3 +4,9 @@ maker = "Elektron"
 kind = "instrument"
 order = 2
 enabled = true
+
+# How the TUI plays beats on it: the ALSA client name (aconnect -l) and the
+# AUTO CHANNEL, on which notes 0-7 trigger tracks 1-8.
+[midi]
+port = "Elektron Digitakt"
+channel = 10

@@ -11,6 +11,7 @@ from textual.theme import Theme as TextualTheme
 from textual.widgets import Footer, Header, Input, Markdown, OptionList, Tree
 from textual.widgets.option_list import Option
 
+from synth_workflows.beat import Beat, BeatError, Player
 from synth_workflows.catalog import Device, Workflow, group_by_kind, load_catalog
 from synth_workflows.genres import Match, load_genre_index, search
 from synth_workflows.glossary import Term, glossary_markdown, link_terms, load_glossary
@@ -34,6 +35,7 @@ class WorkflowsApp(App):
         ("s", "steps", "Steps"),
         ("o", "links", "Links"),
         ("backspace", "back", "Back"),
+        ("b", "beat", "Beat"),
         ("g", "genres", "Genres"),
         ("t", "next_theme", "Theme"),
         ("q", "quit", "Quit"),
@@ -44,6 +46,7 @@ class WorkflowsApp(App):
         full screen instead of beside it, for a small display."""
         super().__init__()
         self.wall = wall
+        self.player = Player()
         self.current: Workflow | None = None  # the workflow in the page pane, if any
         self._history: list[tuple[str, Workflow | None]] = []
         self.catalog: list[Device] = load_catalog(root)
@@ -97,6 +100,9 @@ class WorkflowsApp(App):
         first = next((n for n in _walk(tree.root) if n.data is not None), None)
         if first is not None:
             tree.move_cursor(first)
+
+    def on_unmount(self) -> None:
+        self.player.stop()
 
     def on_tree_node_highlighted(self, event: Tree.NodeHighlighted) -> None:
         if not self.wall:
@@ -163,6 +169,7 @@ class WorkflowsApp(App):
             self._history.append((doc.source, self.current))
         self.current = workflow
         doc.update(text)
+        self.refresh_bindings()
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
 
     def action_steps(self) -> None:
@@ -188,10 +195,35 @@ class WorkflowsApp(App):
             text, workflow = self._history.pop()
             self._page(text, workflow, remember=False)
 
+    @property
+    def beat(self) -> Beat | None:
+        """The beat of the page on screen, if a device can play it."""
+        if isinstance(self.screen, StepView):
+            return self.screen.workflow.beat
+        if self.full_screen or self.current is None:
+            return None
+        return self.current.beat
+
+    def action_beat(self) -> None:
+        """Play this page's beat on the device, or stop the one playing."""
+        if self.player.playing:
+            self.player.stop()
+            self.notify("Stopped.")
+            return
+        beat = self.beat
+        try:
+            self.player.play(beat)
+        except BeatError as error:
+            self.notify(str(error), severity="error")
+            return
+        self.notify(f"Playing {beat.name} on the {beat.device} at {beat.bpm} BPM. b stops it.")
+
     def check_action(self, action: str, parameters: tuple[object, ...]) -> bool | None:
         """The page pane's own keys mean nothing while pages open full screen."""
         if action in ("steps", "links", "back") and self.full_screen:
             return False
+        if action == "beat":
+            return self.player.playing or self.beat is not None
         return True
 
     def action_genres(self) -> None:

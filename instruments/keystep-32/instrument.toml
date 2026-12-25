@@ -4,3 +4,5 @@ maker = "Arturia"
 kind = "controller"
 order = 8
 enabled = true
+# Audio and MIDI ports for the table's port map, named as in routings/.
+ports = ["MIDI In", "MIDI Out", "USB"]

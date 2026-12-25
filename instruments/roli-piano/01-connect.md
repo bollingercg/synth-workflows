@@ -39,7 +39,7 @@ The ROLI Piano can send **MPE**: each note on its own MIDI channel, so each note
 1. Connect the piano's **MIDI Out** to the synth's **MIDI In**.
 2. Set the synth to listen on the piano's channel.
 
-> **Check:** the MIDI Out port's connector isn't stated publicly. If it's a 3.5 mm jack, you need the matching adapter (TRS type A or B) for the synth's 5-pin DIN socket.
+> **Check:** the MIDI Out port is reported as a 3.5 mm TRS jack (synthanatomy.com), so you need an adapter to the synth's 5-pin DIN socket. Whether it is TRS type A or B isn't confirmed.
 
 ## Factory reset
 

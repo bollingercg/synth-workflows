@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import re
 import tomllib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import routings as _routings
 from .grooves import expand, load_grooves
-from .table import TITLE as TABLE_TITLE, load_table, table_page
+from .table import PORTS_TITLE, TITLE as TABLE_TITLE, load_table, ports_page, table_page
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,8 @@ class Workflow:
     slug: str
     title: str
     markdown: str
+    # The page redrawn for a number of columns, for diagrams that can adapt.
+    fit: Callable[[int], str] | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -62,7 +65,7 @@ def load_catalog(root: Path) -> list[Device]:
             metas[folder] = tomllib.loads(meta_file.read_text(encoding="utf-8"))
     names = {f.name: m["name"] for f, m in metas.items()}
     routings = _routings.load_routings(root.parent / "routings", names)
-    table = load_table(root.parent / "table.toml", names)
+    table = load_table(root.parent / "table.toml", names, routings)
     devices = []
     for folder, meta in metas.items():
         if not meta.get("enabled", True):
@@ -92,10 +95,15 @@ def load_catalog(root: Path) -> list[Device]:
                    workflows=sorted(pages, key=lambda w: w.title), kind="routing")
         )
     if table:
-        page = Workflow(slug="layout", title=TABLE_TITLE, markdown=table_page(table, hardware))
+        ports = {m["name"]: m.get("ports", []) for m in metas.values()}
+        pages = [
+            Workflow(slug="layout", title=TABLE_TITLE, markdown=table_page(table, hardware)),
+            Workflow(slug="ports", title=PORTS_TITLE, markdown=ports_page(table, ports),
+                     fit=lambda width: ports_page(table, ports, width)),
+        ]
         devices.append(
             Device(slug="table", name="Gear table", maker="", order=10_002,
-                   workflows=[page], kind="table")
+                   workflows=pages, kind="table")
         )
     return devices
 

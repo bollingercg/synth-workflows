@@ -30,10 +30,16 @@ files) and how to find them for a new device are in
 
 ## Table layout
 
-`table.toml` says where each device sits on the table, row by row from the back.
-Both front ends draw it as an ASCII map on the *Table layout* page; in the TUI,
-press **l** to see it full screen. Devices missing from the file are listed under the map
-as not placed yet.
+`table.toml` holds one or more layouts of the table (now *Current* and *Planned*),
+each listing the devices row by row from the back. Both front ends draw them as
+ASCII maps on the *Table layout* page; in the TUI, press **l** to see it full
+screen, then **p** for the larger map with each device's ports and what they
+connect to. Devices in no layout are listed as not placed yet, unless they are under
+`off_table`.
+
+The port map (*Table ports and connections*) combines each device's `ports`, from
+its `instrument.toml`, with the `routings` a layout names. A device's port names
+must match the ones its routings use.
 
 ## reMarkable PDF
 

@@ -96,11 +96,11 @@ class WorkflowsApp(App):
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
 
     def action_layout(self) -> None:
-        page = next((w for d in self.catalog if d.kind == "table" for w in d.workflows), None)
-        if page is None:
+        pages = [w for d in self.catalog if d.kind == "table" for w in d.workflows]
+        if pages:
+            self.push_screen(TableLayout(pages))
+        else:
             self.notify("There is no table.toml to draw.")
-            return
-        self.push_screen(TableLayout(page.markdown))
 
     def action_genres(self) -> None:
         self.push_screen(GenreSearch(self.genres), self._show_genre)
@@ -142,22 +142,40 @@ class WorkflowsApp(App):
 
 
 class TableLayout(ModalScreen[None]):
-    """The table map over the whole screen, so the device list can't squeeze it."""
+    """The table maps over the whole screen, so the device list can't squeeze them."""
 
     CSS = """
     TableLayout { background: $background; }
-    TableLayout VerticalScroll { padding: 0 2; }
+    TableLayout Markdown { padding: 0 1; }
+    TableLayout MarkdownFence { margin: 0 0 1 0; }
+    TableLayout MarkdownFence > Label { padding: 0; }
     """
-    BINDINGS = [("escape,l", "dismiss", "Close")]
+    BINDINGS = [("p", "ports", "Map / ports"), ("escape,l", "dismiss", "Close")]
 
-    def __init__(self, markdown: str) -> None:
+    def __init__(self, pages: list[Workflow]) -> None:
         super().__init__()
-        self.markdown = markdown
+        self.pages = pages
+        self.index = 0
 
     def compose(self) -> ComposeResult:
         with VerticalScroll():
-            yield Markdown(self.markdown, open_links=False)
+            yield Markdown(open_links=False)
         yield Footer()
+
+    async def on_resize(self) -> None:
+        await self._draw()
+
+    async def _draw(self) -> None:
+        page = self.pages[self.index]
+        # The page's padding and the scrollbar take four columns.
+        text = page.fit(self.size.width - 4) if page.fit else page.markdown
+        await self.query_one(Markdown).update(text)
+
+    async def action_ports(self) -> None:
+        """Switch between the plain map and the larger one with ports."""
+        self.index = (self.index + 1) % len(self.pages)
+        await self._draw()
+        self.query_one(VerticalScroll).scroll_home(animate=False)
 
 
 class GenreSearch(ModalScreen[Match | None]):

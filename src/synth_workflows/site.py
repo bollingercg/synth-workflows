@@ -51,6 +51,10 @@ select { font: inherit; font-size: .9em; padding: .4rem .6rem; border-radius: 8p
         text-transform: uppercase; color: var(--secondary); }
 .device { margin: 1.5rem 0; }
 .device h2 { margin-bottom: .5rem; }
+main:has(.map) { max-width: 72rem; }
+/* Table maps shrink to the page's width rather than run off it; --cols is the widest line. */
+.map pre { overflow-x: auto; line-height: 1.3;
+           font-size: min(1em, calc((min(100vw, 72rem) - 2.5rem) / (var(--cols) * .56))); }
 .maker { font-weight: 400; opacity: .65; font-size: .8em; }
 .device ul { list-style: none; padding: 0; margin: 0; }
 .device li a { display: block; padding: .9rem 1rem; margin: .5rem 0; border-radius: 10px;
@@ -119,6 +123,9 @@ def build(devices_root: Path, out: Path) -> Path:
         for workflow in device.workflows:
             rel = f"{device.slug}/{workflow.slug}.html"
             body = _md.render(link_terms(workflow.markdown, terms, lambda t: f"../glossary.html#{t}"))
+            if device.kind == "table":
+                cols = max(map(len, "".join(workflow.markdown.split("```")[1::2]).splitlines()))
+                body = f'<div class="map" style="--cols: {cols}">{body}</div>'
             title = f"{workflow.title} · {device.name}"
             back = f'<nav class="back"><a href="../index.html">‹ All workflows</a> · {html.escape(device.name)}</nav>'
             (out / rel).write_text(_page(title, back + body, prefix="../"), encoding="utf-8")

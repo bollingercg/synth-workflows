@@ -4,3 +4,5 @@ maker = "ROLI"
 kind = "controller"
 order = 10
 enabled = true
+# Audio and MIDI ports for the table's port map, named as in routings/.
+ports = ["USB", "Headphones"]

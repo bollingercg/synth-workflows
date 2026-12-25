@@ -4,3 +4,5 @@ maker = "Elektron"
 kind = "instrument"
 order = 4
 enabled = true
+# Audio and MIDI ports for the table's port map, named as in routings/.
+ports = ["MIDI In", "MIDI Out", "MIDI Thru", "Inputs A/B", "Inputs C/D", "Main out", "Cue out", "Headphones"]

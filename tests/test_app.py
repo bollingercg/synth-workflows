@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from textual.containers import VerticalScroll
 from textual.widgets import Markdown, Tree
 
 from synth_workflows.app import WorkflowsApp
@@ -92,3 +93,21 @@ async def test_l_shows_the_table_and_p_its_ports_uncut_on_a_50_column_screen():
         await pilot.press("l")
         await pilot.pause()
         assert app.query_one("#nav", Tree).has_focus
+
+
+async def test_the_wall_list_opens_the_table_maps_unwrapped_on_a_7_inch_screen():
+    app = WorkflowsApp(INSTRUMENTS, wall=True)
+    async with app.run_test(size=(50, 14)) as pilot:
+        ports = next(w for d in app.catalog if d.kind == "table" for w in d.workflows if w.slug == "ports")
+        app.open_workflow(ports)
+        await pilot.pause()
+
+        doc = app.screen.query_one(Markdown)
+        assert doc.source.startswith("# Table ports")
+        for fence in app.screen.query("MarkdownFence"):
+            lines = fence.code.rstrip().splitlines()
+            assert fence.max_scroll_x == 0 and fence.size.height == len(lines)
+
+        await pilot.press("space")
+        await pilot.pause()
+        assert app.screen.query_one(VerticalScroll).scroll_offset.y > 0

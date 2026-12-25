@@ -8,6 +8,24 @@ The same Markdown files feed two front ends:
   deployed to GitHub Pages on every push to `main`. It works offline once visited,
   and can be added to the Home Screen.
 
+## One step at a time
+
+Press **s** on a workflow to see it one step at a time, full screen. For a small
+wall display, `uv run synth-workflows --wall` starts with a full-screen device list
+and opens every workflow this way. Text size is the terminal's font size: 50 columns
+by 14 rows is large type on a 7-inch screen read from 2 feet. No mouse is needed:
+
+| Key | Does |
+|---|---|
+| Space or → | Next step (scrolls first if there is more to read) |
+| Backspace or ← | Previous step |
+| d, w, p | Drum grid, wiring or parts table; the same key returns to your step |
+| o | List the links on this page, to follow one |
+| Esc | Back to the list |
+
+In the normal layout, **o** also lists the page's links and Backspace returns to the
+previous page.
+
 ## Adding or hiding an instrument
 
 Each instrument is a folder under `instruments/`:

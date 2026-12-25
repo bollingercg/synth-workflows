@@ -48,7 +48,7 @@ files) and how to find them for a new device are in
 
 ## Table layout
 
-`table.toml` holds one or more layouts of the table (now *Current* and *Planned*),
+`table.toml` holds one or more layouts of the table (the current one, and one with the Airwave),
 each listing the devices row by row from the back. Both front ends draw them as
 ASCII maps on the *Table layout* page; in the TUI, press **l** to see it full
 screen, then **p** for the larger map with each device's ports and what they

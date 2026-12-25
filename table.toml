@@ -18,7 +18,7 @@
 
 # Devices that are deliberately on no map. Anything else missing from every map
 # is listed as not placed yet.
-off_table = ["ep-40-riddim", "minilogue", "monologue", "microkorg"]
+off_table = ["ep-40-riddim", "minilogue", "monologue", "microkorg", "roli-piano"]
 
 [[layout]]
 name = "Current"
@@ -31,12 +31,12 @@ routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-
 note = "The triode sits on the table itself, under the raised Digitakt and a little to its left. It is less permanent than the rest."
 
 [[layout]]
-name = "Planned"
+name = "Possible: with the Airwave"
 rows = [
   ["airwave"],
   ["digitakt", "octatrack-mk2", "digitone"],
-  ["meeblip-triode", "roli-piano", ""],
+  ["meeblip-triode", "keystep-32", ""],
 ]
 arms = ["digitakt", "digitone"]
-routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "roli-piano-to-octatrack-mk2"]
-note = "The triode sits on the table itself, under the raised Digitakt and a little to its left. It is less permanent than the rest. The ROLI Piano takes the KeyStep's place. The Airwave has to face the piano's centre, within 70 cm of your hands. Behind the Octatrack it stays out of your reach to the controls, but try it there first: the Octatrack may block its view."
+routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-32-to-octatrack-mk2"]
+note = "The Airwave has to face the middle of the KeyStep, within 70 cm of your hands. Behind the Octatrack it stays clear of the controls, but try it there first: the Octatrack may block its view. It needs a computer to turn your gestures into MIDI."

@@ -4,24 +4,29 @@ from pathlib import Path
 from synth_workflows.catalog import default_root
 
 
-def _root_from_args() -> Path:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser()
     parser.add_argument("--instruments", type=Path, default=None, help="instruments folder")
-    return parser.parse_args().instruments or default_root()
+    return parser
 
 
 def main() -> None:
     """Run the terminal app."""
     from synth_workflows.app import WorkflowsApp
 
-    WorkflowsApp(_root_from_args()).run()
+    parser = _parser()
+    parser.add_argument(
+        "--wall", action="store_true", help="full-screen list and one step at a time, for a small display"
+    )
+    args = parser.parse_args()
+    WorkflowsApp(args.instruments or default_root(), wall=args.wall).run()
 
 
 def build_site() -> None:
     """Build the static iPad site into ./site."""
     from synth_workflows.site import build
 
-    out = build(_root_from_args(), Path("site"))
+    out = build(_parser().parse_args().instruments or default_root(), Path("site"))
     print(f"Site written to {out}")
 
 

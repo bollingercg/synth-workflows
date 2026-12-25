@@ -28,7 +28,7 @@ rows = [
 ]
 arms = ["digitakt", "digitone"]
 routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-32-to-octatrack-mk2"]
-note = "The triode's spot is a guess: it is wired to the Digitakt, so it is drawn on that side."
+note = "The triode sits on the table itself, under the raised Digitakt and a little to its left. It is less permanent than the rest."
 
 [[layout]]
 name = "Planned"
@@ -39,4 +39,4 @@ rows = [
 ]
 arms = ["digitakt", "digitone"]
 routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "roli-piano-to-octatrack-mk2"]
-note = "The ROLI Piano takes the KeyStep's place. The Airwave has to face the piano's centre, within 70 cm of your hands. Behind the Octatrack it stays out of your reach to the controls, but try it there first: the Octatrack may block its view."
+note = "The triode sits on the table itself, under the raised Digitakt and a little to its left. It is less permanent than the rest. The ROLI Piano takes the KeyStep's place. The Airwave has to face the piano's centre, within 70 cm of your hands. Behind the Octatrack it stays out of your reach to the controls, but try it there first: the Octatrack may block its view."

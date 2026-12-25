@@ -1,0 +1,12 @@
+name = "KeyStep 32 to the Octatrack MKII"
+
+# In the current rig, from Christopher's memory (December 2026) and not yet
+# checked at the table: the KeyStep plays into the Octatrack, and the Octatrack
+# leads the tempo (see the DIN rig routing), so no clock is drawn here.
+# The KeyStep's MIDI channel isn't recorded.
+
+[[connection]]
+from = "keystep-32"
+to = "octatrack-mk2"
+cable = "din"
+flows = ["notes"]

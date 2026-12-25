@@ -27,7 +27,7 @@ rows = [
   ["meeblip-triode", "keystep-32", ""],
 ]
 arms = ["digitakt", "digitone"]
-routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt"]
+routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-32-to-octatrack-mk2"]
 note = "The triode's spot is a guess: it is wired to the Digitakt, so it is drawn on that side."
 
 [[layout]]
@@ -38,5 +38,5 @@ rows = [
   ["meeblip-triode", "roli-piano", ""],
 ]
 arms = ["digitakt", "digitone"]
-routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt"]
+routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "roli-piano-to-octatrack-mk2"]
 note = "The ROLI Piano takes the KeyStep's place. The Airwave has to face the piano's centre, within 70 cm of your hands. Behind the Octatrack it stays out of your reach to the controls, but try it there first: the Octatrack may block its view."

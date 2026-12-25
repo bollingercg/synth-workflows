@@ -1,0 +1,19 @@
+# Where the devices sit on the table, seen from where you stand.
+#
+# Each row runs left to right; the first row is the back of the table, by the
+# wall, and the last is the edge nearest you. Every row is spread evenly across
+# the table, so rows can hold different numbers of devices. Use "" for a gap.
+# Name a device by its folder under instruments/, or write free text such as
+# "Focusrite Scarlett" for anything else.
+#
+# This is a sketch, not to scale: nothing has been measured. Devices not listed
+# here are named under the map as not placed yet.
+
+rows = [
+  ["digitakt", "octatrack-mk2", "digitone"],
+  ["keystep-32"],
+]
+
+# Devices on adjustable VESA arms attached to the table near the back. The map
+# draws the arm as "||" with its base at "(o)".
+arms = ["digitakt", "digitone"]

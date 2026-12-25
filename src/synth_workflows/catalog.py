@@ -14,6 +14,7 @@ from pathlib import Path
 
 from . import routings as _routings
 from .grooves import expand, load_grooves
+from .table import TITLE as TABLE_TITLE, load_table, table_page
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ KINDS = {
     "software": "Software",
     "groove": "Grooves",
     "routing": "Routings",
+    "table": "Table",
 }
 
 
@@ -49,7 +51,8 @@ def load_catalog(root: Path) -> list[Device]:
     to ``root``, and the grooves themselves come last as one extra entry of
     kind "groove", so every front end lists them with no code of its own.
     Routing blocks and the ``routings/`` folder work the same way, after the
-    grooves; routings may name disabled devices too.
+    grooves; routings may name disabled devices too. The map of the gear table,
+    ``table.toml``, comes last.
     """
     grooves = load_grooves(root.parent / "grooves")
     metas = {}
@@ -57,9 +60,9 @@ def load_catalog(root: Path) -> list[Device]:
         meta_file = folder / "instrument.toml"
         if meta_file.exists():
             metas[folder] = tomllib.loads(meta_file.read_text(encoding="utf-8"))
-    routings = _routings.load_routings(
-        root.parent / "routings", {f.name: m["name"] for f, m in metas.items()}
-    )
+    names = {f.name: m["name"] for f, m in metas.items()}
+    routings = _routings.load_routings(root.parent / "routings", names)
+    table = load_table(root.parent / "table.toml", names)
     devices = []
     for folder, meta in metas.items():
         if not meta.get("enabled", True):
@@ -75,6 +78,7 @@ def load_catalog(root: Path) -> list[Device]:
             )
         )
     devices.sort(key=lambda i: (i.order, i.name))
+    hardware = [d.name for d in devices if d.kind != "software"]
     if grooves:
         pages = [Workflow(slug=g.slug, title=g.name, markdown=g.page()) for g in grooves.values()]
         devices.append(
@@ -86,6 +90,12 @@ def load_catalog(root: Path) -> list[Device]:
         devices.append(
             Device(slug="routings", name="MIDI and audio routings", maker="", order=10_001,
                    workflows=sorted(pages, key=lambda w: w.title), kind="routing")
+        )
+    if table:
+        page = Workflow(slug="layout", title=TABLE_TITLE, markdown=table_page(table, hardware))
+        devices.append(
+            Device(slug="table", name="Gear table", maker="", order=10_002,
+                   workflows=[page], kind="table")
         )
     return devices
 

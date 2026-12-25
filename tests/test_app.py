@@ -12,7 +12,7 @@ async def test_tree_lists_devices_and_shows_workflow():
     async with app.run_test() as pilot:
         tree = app.query_one(Tree)
         groups = [str(node.label) for node in tree.root.children]
-        assert groups == ["Instruments", "MIDI controllers", "Software", "Grooves", "Routings", "Glossary"]
+        assert groups == ["Instruments", "MIDI controllers", "Software", "Grooves", "Routings", "Table", "Glossary"]
         names = [str(node.label) for node in tree.root.children[0].children]
         assert names[0].startswith("EP-40 Riddim")
         assert names[1].startswith("Digitakt")
@@ -62,3 +62,18 @@ async def test_terms_link_to_their_definitions_and_the_glossary():
         await pilot.pause()
         assert doc.source.startswith("# Glossary")
         assert "**Trig**:" in doc.source
+
+
+async def test_l_opens_and_closes_the_table_layout_uncut_on_a_60_column_screen():
+    app = WorkflowsApp(INSTRUMENTS)
+    async with app.run_test(size=(60, 30)) as pilot:
+        await pilot.press("l")
+        await pilot.pause()
+
+        doc = app.screen.query_one(Markdown)
+        assert doc.source.startswith("# Table layout")
+        assert doc.query_one("MarkdownFence").max_scroll_x == 0
+
+        await pilot.press("l")
+        await pilot.pause()
+        assert app.query_one("#nav", Tree).has_focus

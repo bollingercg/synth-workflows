@@ -28,6 +28,13 @@ Facts confirmed on the device itself (MIDI captures, USB audio tests, project
 files) and how to find them for a new device are in
 [docs/discovering-device-settings.md](docs/discovering-device-settings.md).
 
+## Table layout
+
+`table.toml` says where each device sits on the table, row by row from the back.
+Both front ends draw it as an ASCII map on the *Table layout* page; in the TUI,
+press **l** to see it full screen. Devices missing from the file are listed under the map
+as not placed yet.
+
 ## reMarkable PDF
 
 ```bash

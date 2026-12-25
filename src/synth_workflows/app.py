@@ -26,7 +26,7 @@ class WorkflowsApp(App):
     WorkflowsApp.-boxy #page { border: heavy $primary; }
     WorkflowsApp.-boxy Header { background: $primary; text-style: bold; }
     """
-    BINDINGS = [("g", "genres", "Genres"), ("t", "next_theme", "Theme"), ("q", "quit", "Quit")]
+    BINDINGS = [("g", "genres", "Genres"), ("l", "layout", "Table layout"), ("t", "next_theme", "Theme"), ("q", "quit", "Quit")]
 
     def __init__(self, root: Path) -> None:
         super().__init__()
@@ -95,6 +95,13 @@ class WorkflowsApp(App):
         self.query_one("#doc", Markdown).update(text)
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
 
+    def action_layout(self) -> None:
+        page = next((w for d in self.catalog if d.kind == "table" for w in d.workflows), None)
+        if page is None:
+            self.notify("There is no table.toml to draw.")
+            return
+        self.push_screen(TableLayout(page.markdown))
+
     def action_genres(self) -> None:
         self.push_screen(GenreSearch(self.genres), self._show_genre)
 
@@ -132,6 +139,25 @@ class WorkflowsApp(App):
     def _apply_boxy(self, slug: str) -> None:
         boxy = next((t.boxy for t in self._themes if t.slug == slug), False)
         self.set_class(boxy, "-boxy")
+
+
+class TableLayout(ModalScreen[None]):
+    """The table map over the whole screen, so the device list can't squeeze it."""
+
+    CSS = """
+    TableLayout { background: $background; }
+    TableLayout VerticalScroll { padding: 0 2; }
+    """
+    BINDINGS = [("escape,l", "dismiss", "Close")]
+
+    def __init__(self, markdown: str) -> None:
+        super().__init__()
+        self.markdown = markdown
+
+    def compose(self) -> ComposeResult:
+        with VerticalScroll():
+            yield Markdown(self.markdown, open_links=False)
+        yield Footer()
 
 
 class GenreSearch(ModalScreen[Match | None]):

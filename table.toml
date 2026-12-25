@@ -31,7 +31,7 @@ routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-
 note = "The triode sits on the table itself, under the raised Digitakt and a little to its left. It is less permanent than the rest."
 
 [[layout]]
-name = "Possible: with the Airwave"
+name = "Roadmap: with the Airwave"
 rows = [
   ["airwave"],
   ["digitakt", "octatrack-mk2", "digitone"],

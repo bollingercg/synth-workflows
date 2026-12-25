@@ -58,6 +58,19 @@ Facts confirmed on the device itself (MIDI captures, USB audio tests, project
 files) and how to find them for a new device are in
 [docs/discovering-device-settings.md](docs/discovering-device-settings.md).
 
+## Table layout
+
+`table.toml` holds one or more layouts of the table (the current one, and one with the Airwave),
+each listing the devices row by row from the back. Both front ends draw them as
+ASCII maps on the *Table layout* page; in the TUI, press **l** to see it full
+screen, then **p** for the larger map with each device's ports and what they
+connect to. Devices in no layout are listed as not placed yet, unless they are under
+`off_table`.
+
+The port map (*Table ports and connections*) combines each device's `ports`, from
+its `instrument.toml`, with the `routings` a layout names. A device's port names
+must match the ones its routings use.
+
 ## reMarkable PDF
 
 ```bash

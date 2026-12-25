@@ -60,9 +60,21 @@ Hold **MIDI SET** while switching the triode on. The LED flashes quickly to show
 
 > **Check:** the Quick Start doesn't say how to leave wavetable mode. Switching off and on without holding MIDI SET most likely returns to the normal firmware.
 
+## In the current rig: through the Digitakt
+
+The Digitakt plays the triode over MIDI and takes its audio.
+
+```routing
+triode-through-the-digitakt
+```
+
+The notes come from one of the Digitakt's MIDI tracks (9–16), set to the triode's channel.
+
+> **Check:** the triode's channel in this rig, and that the MIDI cable is in the Digitakt's MIDI OUT rather than its MIDI THRU, aren't recorded. THRU only copies what arrives at the Digitakt's MIDI IN, so the Digitakt's own tracks wouldn't play the triode from there.
+
 ## Optional: let the Octatrack play it (theoretical)
 
-The triode isn't in the current rig. This is how it would join the DIN rig: an Octatrack MIDI track plays it through a spare splitter output.
+This is how the triode would join the DIN rig instead: an Octatrack MIDI track plays it through a spare splitter output.
 
 ```routing
 triode-in-the-din-rig
@@ -78,4 +90,4 @@ triode-in-the-din-rig
 
 ---
 
-*Source: MeeBlip triode Quick Start Instructions, firmware 1.0 (Quick Start guide V1.01, meeblip.com support page): connections, MIDI channel, MIDI response and CC table, controls, wavetable mode. Pitch bend range, channel memory and MIDI clock handling from the triode firmware changelog (github.com/MeeBlip/meeblip-triode, V1.01, V1.10 and V1.20). Octatrack MKII User Manual, sections 8.7.3, 15.1 and 15.4.2.*
+*Source: MeeBlip triode Quick Start Instructions, firmware 1.0 (Quick Start guide V1.01, meeblip.com support page): connections, MIDI channel, MIDI response and CC table, controls, wavetable mode. Pitch bend range, channel memory and MIDI clock handling from the triode firmware changelog (github.com/MeeBlip/meeblip-triode, V1.01, V1.10 and V1.20). Octatrack MKII User Manual, sections 8.7.3, 15.1 and 15.4.2. Digitakt User Manual OS1.50, sections 3.2 and 5.3.2.*

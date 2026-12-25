@@ -1,0 +1,20 @@
+name = "triode through the Digitakt"
+
+# In the current rig (December 2026): the Digitakt plays the MeeBlip triode
+# over MIDI and takes its audio, so the triode reaches the Octatrack inside the
+# Digitakt's own mix (see the DIN rig audio routing). The triode's MIDI channel
+# isn't recorded.
+
+[[connection]]
+from = "digitakt"
+to = "meeblip-triode"
+cable = "din"
+flows = ["notes"]
+
+[[connection]]
+from = "meeblip-triode"
+from_port = "Audio out"
+to = "digitakt"
+to_port = "Inputs L/R"
+cable = "audio"
+flows = ["audio"]

@@ -52,13 +52,14 @@ def _document(root: Path, theme: Theme) -> str:
     for device in ordered:
         for i, workflow in enumerate(device.workflows):
             anchor = f"{device.slug}--{workflow.slug}"
+            markdown = workflow.fit(80) if workflow.fit else workflow.markdown
             label_class = "device" if i == 0 else "device again"
             sections.append(
                 f'<section class="workflow" id="{anchor}">'
                 f'<p class="{label_class}" data-name="{html.escape(device.name)}">'
                 f"{html.escape(device.name)} "
                 f'<span class="maker">{html.escape(device.maker)}</span></p>'
-                f"{_md.render(link_terms(workflow.markdown, terms, lambda t: f'#term-{t}'))}</section>"
+                f"{_md.render(link_terms(markdown, terms, lambda t: f'#term-{t}'))}</section>"
             )
     if terms:
         sections.append(

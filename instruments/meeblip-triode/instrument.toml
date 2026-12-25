@@ -4,3 +4,5 @@ maker = "MeeBlip"
 kind = "instrument"
 order = 12
 enabled = true
+# Audio and MIDI ports for the table's port map, named as in routings/.
+ports = ["MIDI In", "Audio out"]

@@ -1,0 +1,42 @@
+# Where the devices sit on the table, seen from where you stand.
+#
+# Each [[layout]] is one map: a name, its rows, and optionally arms and a note.
+#
+# Each row runs left to right; the first row is the back of the table, by the
+# wall, and the last is the edge nearest you. Every row is spread evenly across
+# the table, so rows can hold different numbers of devices. Use "" for a gap.
+# Name a device by its folder under instruments/, or write free text such as
+# "Focusrite Scarlett" for anything else.
+#
+# arms lists devices on adjustable VESA arms attached to the table near the
+# back. The map draws the arm as "||" with its base at "(o)".
+#
+# routings names the files in routings/ that are wired up in that layout. The
+# port map shows what they connect to each device's ports.
+#
+# These are sketches, not to scale: nothing has been measured.
+
+# Devices that are deliberately on no map. Anything else missing from every map
+# is listed as not placed yet.
+off_table = ["ep-40-riddim", "minilogue", "monologue", "microkorg", "roli-piano"]
+
+[[layout]]
+name = "Current"
+rows = [
+  ["digitakt", "octatrack-mk2", "digitone"],
+  ["meeblip-triode", "keystep-32", ""],
+]
+arms = ["digitakt", "digitone"]
+routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-32-to-octatrack-mk2"]
+note = "The triode sits on the table itself, under the raised Digitakt and a little to its left. It is less permanent than the rest."
+
+[[layout]]
+name = "Roadmap: with the Airwave"
+rows = [
+  ["airwave"],
+  ["digitakt", "octatrack-mk2", "digitone"],
+  ["meeblip-triode", "keystep-32", ""],
+]
+arms = ["digitakt", "digitone"]
+routings = ["din-rig", "din-rig-audio", "triode-through-the-digitakt", "keystep-32-to-octatrack-mk2"]
+note = "The Airwave has to face the middle of the KeyStep, within 70 cm of your hands. Behind the Octatrack it stays clear of the controls, but try it there first: the Octatrack may block its view. It needs a computer to turn your gestures into MIDI."

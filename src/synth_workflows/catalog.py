@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import re
 import tomllib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import routings as _routings
 from .beat import Beat
 from .grooves import Groove, expand, load_grooves, used
+from .table import PORTS_TITLE, TITLE as TABLE_TITLE, load_table, ports_page, table_page
 
 
 @dataclass(frozen=True)
@@ -23,6 +25,8 @@ class Workflow:
     title: str
     markdown: str
     beat: Beat | None = None  # the page's groove, when a device can play it over MIDI
+    # The page redrawn for a number of columns, for diagrams that can adapt.
+    fit: Callable[[int], str] | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -41,6 +45,7 @@ KINDS = {
     "software": "Software",
     "groove": "Grooves",
     "routing": "Routings",
+    "table": "Table",
 }
 
 
@@ -51,7 +56,8 @@ def load_catalog(root: Path) -> list[Device]:
     to ``root``, and the grooves themselves come last as one extra entry of
     kind "groove", so every front end lists them with no code of its own.
     Routing blocks and the ``routings/`` folder work the same way, after the
-    grooves; routings may name disabled devices too.
+    grooves; routings may name disabled devices too. The map of the gear table,
+    ``table.toml``, comes last.
     """
     grooves = load_grooves(root.parent / "grooves")
     metas = {}
@@ -59,9 +65,9 @@ def load_catalog(root: Path) -> list[Device]:
         meta_file = folder / "instrument.toml"
         if meta_file.exists():
             metas[folder] = tomllib.loads(meta_file.read_text(encoding="utf-8"))
-    routings = _routings.load_routings(
-        root.parent / "routings", {f.name: m["name"] for f, m in metas.items()}
-    )
+    names = {f.name: m["name"] for f, m in metas.items()}
+    routings = _routings.load_routings(root.parent / "routings", names)
+    table = load_table(root.parent / "table.toml", names, routings)
     beats = {
         g.slug: _beat(g, meta)
         for g in grooves.values()
@@ -83,6 +89,7 @@ def load_catalog(root: Path) -> list[Device]:
             )
         )
     devices.sort(key=lambda i: (i.order, i.name))
+    hardware = [d.name for d in devices if d.kind != "software"]
     if grooves:
         pages = [
             Workflow(slug=g.slug, title=g.name, markdown=g.page(), beat=beats.get(g.slug))
@@ -97,6 +104,17 @@ def load_catalog(root: Path) -> list[Device]:
         devices.append(
             Device(slug="routings", name="MIDI and audio routings", maker="", order=10_001,
                    workflows=sorted(pages, key=lambda w: w.title), kind="routing")
+        )
+    if table:
+        ports = {m["name"]: m.get("ports", []) for m in metas.values()}
+        pages = [
+            Workflow(slug="layout", title=TABLE_TITLE, markdown=table_page(table, hardware)),
+            Workflow(slug="ports", title=PORTS_TITLE, markdown=ports_page(table, ports),
+                     fit=lambda width: ports_page(table, ports, width)),
+        ]
+        devices.append(
+            Device(slug="table", name="Gear table", maker="", order=10_002,
+                   workflows=pages, kind="table")
         )
     return devices
 

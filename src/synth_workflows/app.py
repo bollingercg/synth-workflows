@@ -37,6 +37,7 @@ class WorkflowsApp(App):
         ("backspace", "back", "Back"),
         ("b", "beat", "Beat"),
         ("g", "genres", "Genres"),
+        ("l", "layout", "Table"),
         ("t", "next_theme", "Theme"),
         ("q", "quit", "Quit"),
     ]
@@ -145,7 +146,14 @@ class WorkflowsApp(App):
     def link_terms(self, markdown: str) -> str:
         return link_terms(markdown, self.terms, lambda slug: f"term:{slug}")
 
+    @property
+    def _table_pages(self) -> list[Workflow]:
+        return [w for d in self.catalog if d.kind == "table" for w in d.workflows]
+
     def _push_steps(self, workflow: Workflow) -> None:
+        if workflow in self._table_pages:  # maps, with no steps to split
+            self.push_screen(TableLayout(self._table_pages, self._table_pages.index(workflow)))
+            return
         device = next((d.name for d in self.catalog if workflow in d.workflows), "")
         self.push_screen(StepView(workflow, device, self.link_terms))
 
@@ -171,6 +179,12 @@ class WorkflowsApp(App):
         doc.update(text)
         self.refresh_bindings()
         self.query_one("#page", VerticalScroll).scroll_home(animate=False)
+
+    def action_layout(self) -> None:
+        if self._table_pages:
+            self.push_screen(TableLayout(self._table_pages))
+        else:
+            self.notify("There is no table.toml to draw.")
 
     def action_steps(self) -> None:
         if self.current is None or self.current is self.glossary:
@@ -248,6 +262,50 @@ class WorkflowsApp(App):
     def _apply_boxy(self, slug: str) -> None:
         boxy = next((t.boxy for t in self._themes if t.slug == slug), False)
         self.set_class(boxy, "-boxy")
+
+
+class TableLayout(ModalScreen[None]):
+    """The table maps over the whole screen, so the device list can't squeeze them."""
+
+    CSS = """
+    TableLayout { background: $background; }
+    TableLayout Markdown { padding: 0 1; }
+    TableLayout MarkdownFence { margin: 0 0 1 0; }
+    TableLayout MarkdownFence > Label { padding: 0; }
+    """
+    BINDINGS = [
+        ("space", "page_down", "Scroll"),
+        ("p", "ports", "Map / ports"),
+        ("escape,l,backspace", "dismiss", "Close"),
+    ]
+
+    def __init__(self, pages: list[Workflow], index: int = 0) -> None:
+        super().__init__()
+        self.pages = pages
+        self.index = index
+
+    def compose(self) -> ComposeResult:
+        with VerticalScroll():
+            yield Markdown(open_links=False)
+        yield Footer(show_command_palette=False)
+
+    async def on_resize(self) -> None:
+        await self._draw()
+
+    async def _draw(self) -> None:
+        page = self.pages[self.index]
+        # The page's padding and the scrollbar take four columns.
+        text = page.fit(self.size.width - 4) if page.fit else page.markdown
+        await self.query_one(Markdown).update(text)
+
+    def action_page_down(self) -> None:
+        self.query_one(VerticalScroll).scroll_page_down(animate=False)
+
+    async def action_ports(self) -> None:
+        """Switch between the plain map and the larger one with ports."""
+        self.index = (self.index + 1) % len(self.pages)
+        await self._draw()
+        self.query_one(VerticalScroll).scroll_home(animate=False)
 
 
 class GenreSearch(ModalScreen[Match | None]):

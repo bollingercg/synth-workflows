@@ -4,6 +4,8 @@ maker = "Elektron"
 kind = "instrument"
 order = 2
 enabled = true
+# Audio and MIDI ports for the table's port map, named as in routings/.
+ports = ["MIDI In", "MIDI Out", "MIDI Thru", "Inputs L/R", "Main out", "Headphones"]
 
 # How the TUI plays beats on it: the ALSA client name (aconnect -l) and the
 # AUTO CHANNEL, on which notes 0-7 trigger tracks 1-8.

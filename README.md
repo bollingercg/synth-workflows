@@ -8,6 +8,8 @@ The same Markdown files feed two front ends:
   deployed to GitHub Pages on every push to `main`. It works offline once visited,
   and can be added to the Home Screen.
 
+What may come next is in [ROADMAP.md](ROADMAP.md).
+
 ## One step at a time
 
 Press **s** on a workflow to see it one step at a time, full screen. For a small

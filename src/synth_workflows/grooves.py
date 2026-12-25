@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 HIT, ACCENT, REST = "●", "◉", "·"
@@ -41,6 +41,7 @@ class Groove:
     bpm: str = ""
     notes: str = ""
     source: str = ""
+    play: dict = field(default_factory=dict)  # device, bpm and lane-to-track map, to play it over MIDI
 
     @property
     def bar_length(self) -> int:
@@ -105,6 +106,7 @@ def load_grooves(folder: Path) -> dict[str, Groove]:
             bpm=str(meta.get("bpm", "")),
             notes=meta.get("notes", "").strip(),
             source=meta.get("source", ""),
+            play=meta.get("play", {}),
         )
         _check(groove)
         grooves[groove.slug] = groove
@@ -123,6 +125,11 @@ def expand(markdown: str, grooves: dict[str, Groove]) -> str:
     return _BLOCK.sub(grid, markdown)
 
 
+def used(markdown: str) -> list[str]:
+    """The slugs of the grooves whose blocks appear in ``markdown``, in order."""
+    return [slug.strip() for slug in _BLOCK.findall(markdown)]
+
+
 def _check(groove: Groove) -> None:
     if not groove.groups or set(groove.groups) - set(_COUNTS):
         raise GrooveError(f"{groove.slug}: groups must be sizes 1 to 4, such as [2, 2, 2, 3]")
@@ -137,3 +144,9 @@ def _check(groove: Groove) -> None:
     for lane, pattern in groove.lanes.items():
         if set(pattern) - set(_CELL):
             raise GrooveError(f"{groove.slug}: lane {lane!r} may only use x, X and .")
+    if groove.play:
+        if {"device", "bpm", "tracks"} - set(groove.play):
+            raise GrooveError(f"{groove.slug}: play needs device, bpm and tracks")
+        tracks = groove.play["tracks"]
+        if not tracks or set(tracks) - set(groove.lanes) or set(tracks.values()) - set(range(1, 9)):
+            raise GrooveError(f"{groove.slug}: play.tracks must map its lanes to tracks 1 to 8")

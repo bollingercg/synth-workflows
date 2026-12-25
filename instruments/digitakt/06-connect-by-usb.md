@@ -84,6 +84,19 @@ pw-play --target alsa_output.usb-Elektron_Music_Machines_Elektron_Digitakt_00000
 
 > **Check:** while the Digitakt is connected, it may become the computer's default sound output, so every other sound goes to it too. Change the default in the sound settings if that's not what you want.
 
+## 6. Play the ska beat from the terminal app
+
+The terminal app on the computer can play the ska beat on tracks 1 (kick), 2 (snare) and 3 (hi-hat), with the sounds loaded on them.
+
+1. **[SETTINGS] → MIDI CONFIG → PORT CONFIG:** set **INPUT FROM** to **USB** or **MIDI+USB**, and turn **RECEIVE NOTES** on.
+2. **[SETTINGS] → MIDI CONFIG → CHANNELS:** check that **AUTO CHANNEL** is **10**.
+3. Make sure **LIVE RECORDING** is off, or the Digitakt records the notes into the pattern.
+4. In the app, open *Make a 4-bar ska song* and press **b**. Press **b** again to stop.
+
+The app sends only notes 0–2. It doesn't start the Digitakt's sequencer, so a pattern that is already playing keeps its own tempo.
+
+> **Check:** not yet tried on the Digitakt itself.
+
 ---
 
 *Source: Elektron Digitakt User Manual, OS 1.54. Sections 6.8, 8.4, 8.5.1, 15.5.1–15.5.3, 15.7.4, 15.7.5, 15.9.1 and Appendix B.4. MIDI captures with `aseqdump` and a test recording with `pw-record` and test playback with `pw-play` over USB, December 2026.*

@@ -14,7 +14,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import routings as _routings
-from .grooves import expand, load_grooves
+from .beat import Beat
+from .grooves import Groove, expand, load_grooves, used
 from .table import PORTS_TITLE, TITLE as TABLE_TITLE, load_table, ports_page, table_page
 
 
@@ -23,6 +24,7 @@ class Workflow:
     slug: str
     title: str
     markdown: str
+    beat: Beat | None = None  # the page's groove, when a device can play it over MIDI
     # The page redrawn for a number of columns, for diagrams that can adapt.
     fit: Callable[[int], str] | None = field(default=None, compare=False)
 
@@ -66,6 +68,12 @@ def load_catalog(root: Path) -> list[Device]:
     names = {f.name: m["name"] for f, m in metas.items()}
     routings = _routings.load_routings(root.parent / "routings", names)
     table = load_table(root.parent / "table.toml", names, routings)
+    beats = {
+        g.slug: _beat(g, meta)
+        for g in grooves.values()
+        for folder, meta in metas.items()
+        if folder.name == g.play.get("device") and "midi" in meta and meta.get("enabled", True)
+    }
     devices = []
     for folder, meta in metas.items():
         if not meta.get("enabled", True):
@@ -77,13 +85,16 @@ def load_catalog(root: Path) -> list[Device]:
                 maker=meta.get("maker", ""),
                 order=meta.get("order", 100),
                 kind=meta.get("kind", "instrument"),
-                workflows=[_load_workflow(f, grooves, routings) for f in sorted(folder.glob("*.md"))],
+                workflows=[_load_workflow(f, grooves, routings, beats) for f in sorted(folder.glob("*.md"))],
             )
         )
     devices.sort(key=lambda i: (i.order, i.name))
     hardware = [d.name for d in devices if d.kind != "software"]
     if grooves:
-        pages = [Workflow(slug=g.slug, title=g.name, markdown=g.page()) for g in grooves.values()]
+        pages = [
+            Workflow(slug=g.slug, title=g.name, markdown=g.page(), beat=beats.get(g.slug))
+            for g in grooves.values()
+        ]
         devices.append(
             Device(slug="grooves", name="Drum grooves", maker="", order=10_000,
                        workflows=sorted(pages, key=lambda w: w.title), kind="groove")
@@ -135,8 +146,22 @@ def default_root() -> Path:
     return Path(__file__).resolve().parents[2] / "instruments"
 
 
-def _load_workflow(path: Path, grooves, routings) -> Workflow:
-    markdown = expand(path.read_text(encoding="utf-8"), grooves)
+def _beat(groove: Groove, meta: dict) -> Beat:
+    return Beat(
+        name=groove.name,
+        device=meta["name"],
+        port=meta["midi"]["port"],
+        channel=meta["midi"]["channel"],
+        bpm=groove.play["bpm"],
+        step=groove.step,
+        lanes=tuple((track, groove.lanes[lane]) for lane, track in groove.play["tracks"].items()),
+    )
+
+
+def _load_workflow(path: Path, grooves, routings, beats: dict[str, Beat]) -> Workflow:
+    source = path.read_text(encoding="utf-8")
+    beat = next((beats[slug] for slug in used(source) if slug in beats), None)
+    markdown = expand(source, grooves)
     markdown = _routings.expand(markdown, routings)
     heading = re.search(r"^# (.+)$", markdown, re.MULTILINE)
     if heading:
@@ -144,4 +169,4 @@ def _load_workflow(path: Path, grooves, routings) -> Workflow:
     else:
         words = re.sub(r"^\d+-", "", path.stem).replace("-", " ")
         title = words.capitalize()
-    return Workflow(slug=path.stem, title=title, markdown=markdown)
+    return Workflow(slug=path.stem, title=title, markdown=markdown, beat=beat)

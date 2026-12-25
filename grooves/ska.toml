@@ -6,3 +6,10 @@ notes = "The hi-hat sits on every offbeat (\"and\"), with kick on beats 1 and 3 
 hat   = "..x...x...x...x."
 snare = "....x.......x..."
 kick  = "x.......x......."
+
+# Lets the TUI play this beat (key b) on a device that has [midi] in its
+# instrument.toml. The tracks and tempo match its *Make a 4-bar ska song*.
+[play]
+device = "digitakt"
+bpm = 140
+tracks = { kick = 1, snare = 2, hat = 3 }

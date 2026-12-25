@@ -21,10 +21,22 @@ by 14 rows is large type on a 7-inch screen read from 2 feet. No mouse is needed
 | Backspace or ← | Previous step |
 | d, w, p | Drum grid, wiring or parts table; the same key returns to your step |
 | o | List the links on this page, to follow one |
+| b | Play the ska beat on the Digitakt, on pages that show it; b again stops it |
 | Esc | Back to the list |
 
 In the normal layout, **o** also lists the page's links and Backspace returns to the
 previous page.
+
+## Playing a beat on the Digitakt
+
+On any page with the ska groove, press **b**. The app plays the kick, snare and hi-hat
+on tracks 1, 2 and 3 over USB, using whatever sounds are loaded there, until you press
+**b** again (or for ten minutes). It sends only notes, so it changes nothing on the
+Digitakt as long as the Digitakt isn't in LIVE RECORDING mode. The settings it needs are
+in *Connect to the computer by USB*.
+
+It needs Linux with `aplaymidi` (package `alsa-utils`). A groove can be played when its
+file has a `[play]` table and that device's `instrument.toml` has a `[midi]` table.
 
 ## Adding or hiding an instrument
 

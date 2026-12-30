@@ -36,3 +36,9 @@ name = "Rock"
 aliases = ["Standard rock", "Backbeat"]
 grooves = ["standard-rock"]
 book = ["Rock (Standard Rock Beat)"]
+
+[[genre]]
+name = "Lo-fi hip-hop"
+aliases = ["Lo fi", "Lofi", "Chillhop", "Boom bap"]
+grooves = ["lofi"]
+workflows = "lofi"

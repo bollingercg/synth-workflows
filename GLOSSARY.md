@@ -63,6 +63,9 @@ The same note twelve semitones higher or lower.
 **Triad**:
 A three-note chord built from a root, a third and a fifth.
 
+**Seventh chord**:
+A triad with one more note on top, seven scale notes above the root, such as Dm7 or Cmaj7.
+
 **Chord progression**:
 The order of chords in a song, written in Roman numerals such as I – IV – V.
 _Avoid_: chord changes
@@ -113,6 +116,10 @@ _Avoid_: surf rock
 
 **Karsilama**:
 A Turkish rhythm in 9/8, grouped 2 + 2 + 2 + 3.
+
+**Lo-fi hip-hop**:
+Slow, swung hip-hop beats under seventh chords, made to sound like worn tape or vinyl.
+_Avoid_: lofi (except in file names), chillhop
 
 ## Sequencers
 
@@ -191,7 +198,7 @@ Numbered steps for one task on one device.
 _Avoid_: guide, recipe, tutorial
 
 **Baseline workflow**:
-A workflow that every device gets, adapted to it, so devices can be compared: clear, ska, Merseybeat, surf and Karsilama.
+A workflow that every device gets, adapted to it, so devices can be compared: clear, ska, Merseybeat, surf, Karsilama and lo-fi hip-hop.
 
 **Groove**:
 A drum pattern stored once and drawn as a step grid wherever a workflow needs it.

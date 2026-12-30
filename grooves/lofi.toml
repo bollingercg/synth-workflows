@@ -1,0 +1,8 @@
+name = "Lo-fi hip-hop"
+bpm = "70-90"
+notes = "A lazy boom-bap beat. Snare on 2 and 4; kick on 1, the \"a\" of 2 and the \"and\" of 3; hi-hat on every eighth, accented on the beat, with an extra hit on the \"a\" of 2 and of 4. Swing the 16ths to about 58%: the \"a\" steps land late, and that limp is the style."
+
+[lanes]
+hat   = "X.x.X.xxX.x.X.xx"
+snare = "....x.......x..."
+kick  = "x......x..x....."
